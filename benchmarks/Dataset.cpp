@@ -21,13 +21,6 @@ constexpr int kMaxCameras = 10000;
 constexpr int kMaxPoints = 1000000;
 constexpr int kMaxObservations = 10000000;
 
-void translateFromCenter(Pose& pose, const double (&center)[3]) {
-    for (int row = 0; row < 3; ++row) {
-        const double* r = pose.rotation + 3 * row;
-        pose.translation[row] = -(r[0] * center[0] + r[1] * center[1] + r[2] * center[2]);
-    }
-}
-
 template <class T, size_t N>
 bool readArray(std::istream& in, T (&values)[N]) {
     for (auto& v : values) {
@@ -50,7 +43,7 @@ void writeParameters(std::ostream& out, const Problem& problem) {
     for (const Pose& p : problem.poses) {
         out << p.calibration << ' ' << p.fixed;
         writeArray(out, p.rotation);
-        writeArray(out, p.translation);
+        writeArray(out, p.center);
         out << '\n';
     }
     for (const Point& p : problem.points) {
@@ -70,7 +63,7 @@ void readParameters(std::istream& in, Problem& p, size_t cameras, size_t points,
     p.poses.resize(cameras);
     for (Pose& pose : p.poses) {
         if (!(in >> pose.calibration >> pose.fixed) || pose.calibration >= groups ||
-            !readArray(in, pose.rotation) || !readArray(in, pose.translation))
+            !readArray(in, pose.rotation) || !readArray(in, pose.center))
             throw std::runtime_error("invalid pose in benchmark data");
     }
     p.points.resize(points);
@@ -111,8 +104,9 @@ Dataset simulate(const SceneOptions& s) {
         const double step[6]{-y * 0.045 + 0.08 * uniform(rng), x * 0.045 + 0.08 * uniform(rng),
                              0.12 * uniform(rng), 0, 0, 0};
         Pose pose = updatePose({}, step);
-        const double center[3]{x, y, 0.7 * uniform(rng)};
-        translateFromCenter(pose, center);
+        pose.center[0] = x;
+        pose.center[1] = y;
+        pose.center[2] = 0.7 * uniform(rng);
         pose.calibration = s.scene == Scene::Pinhole ? 0u : unsigned(i % 2);
         pose.fixed = i == 0 || i == s.cameras - 1;
         truth.poses.push_back(pose);
@@ -131,10 +125,7 @@ Dataset simulate(const SceneOptions& s) {
         for (uint32_t i : cameras) {
             const Pose& pose = truth.poses[i];
             double q[3];
-            for (int r = 0; r < 3; ++r) {
-                q[r] = pose.translation[r];
-                for (int c = 0; c < 3; ++c) q[r] += pose.rotation[3 * r + c] * point.xyz[c];
-            }
+            cameraPoint(pose, point.xyz, q);
             Projection pixel;
             if (!project(truth.calibrations[pose.calibration].values, q, pixel, false) ||
                 pixel.pixel[0] < 16 || pixel.pixel[0] > kWidth - 16 ||
@@ -179,7 +170,7 @@ void save(const Dataset& d, const std::string& path) {
     std::ofstream out(path);
     if (!out) throw std::runtime_error("could not open benchmark data for writing: " + path);
     const auto& p = d.initial;
-    out << std::setprecision(17) << "PBABENCH1 " << (d.scene == Scene::Pinhole ? "pinhole" : "brown")
+    out << std::setprecision(17) << "CBABENCH2 " << (d.scene == Scene::Pinhole ? "pinhole" : "brown")
         << ' ' << p.poses.size() << ' ' << p.points.size() << ' ' << p.calibrations.size()
         << ' ' << p.observations.size() << '\n';
     writeParameters(out, d.initial);
@@ -196,7 +187,7 @@ Dataset load(const std::string& path) {
     std::string magic, scene;
     int cameras, points, groups, observations;
     if (!(in >> magic >> scene >> cameras >> points >> groups >> observations) ||
-        magic != "PBABENCH1" || (scene != "pinhole" && scene != "brown") ||
+        magic != "CBABENCH2" || (scene != "pinhole" && scene != "brown") ||
         cameras < 1 || cameras > kMaxCameras || points < 1 || points > kMaxPoints ||
         groups < 1 || groups > cameras || observations < 1 || observations > kMaxObservations)
         throw std::runtime_error("invalid benchmark data header");

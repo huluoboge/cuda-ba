@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 
+#include <cmath>
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -11,12 +12,29 @@ enum Intrinsic : unsigned { Fx, Aspect, Cx, Cy, K1, K2, K3, P1, P2, IntrinsicCou
 
 struct Calibration {
     double values[IntrinsicCount]{1, 1};
+    // Bit i keeps values[i] constant; any combination is allowed.
     uint32_t fixed = 0;
 };
 
+enum class FreeDistortion { None, K1, K1K2, K1K2K3, All };
+
+// Calibration::fixed bits for the distortion terms that `free` keeps constant.
+constexpr uint32_t fixedDistortion(FreeDistortion free) {
+    constexpr uint32_t tangential = (1u << P1) | (1u << P2);
+    switch (free) {
+    case FreeDistortion::None: return tangential | (1u << K1) | (1u << K2) | (1u << K3);
+    case FreeDistortion::K1: return tangential | (1u << K2) | (1u << K3);
+    case FreeDistortion::K1K2: return tangential | (1u << K3);
+    case FreeDistortion::K1K2K3: return tangential;
+    case FreeDistortion::All: return 0;
+    }
+    return 0;
+}
+
 struct Pose {
+    // World-to-camera rotation, row-major. Camera coordinates are R (X - C).
     double rotation[9]{1, 0, 0, 0, 1, 0, 0, 0, 1};
-    double translation[3]{};
+    double center[3]{};
     uint32_t calibration = 0;
     bool fixed = false;
 };
@@ -32,11 +50,19 @@ struct Observation {
     double scale = 1;
 };
 
+// Keeps |C[pose] - C[anchor]| at its initial value. The anchor pose must be fixed, so the
+// pair removes all seven similarity gauge freedoms.
+struct ScaleGauge {
+    int32_t anchor = -1;
+    int32_t pose = -1;
+};
+
 struct Problem {
     std::vector<Calibration> calibrations;
     std::vector<Pose> poses;
     std::vector<Point> points;
     std::vector<Observation> observations;
+    ScaleGauge scale_gauge;
 };
 
 enum class LinearSolver { FullPCG, SchurPCG };
@@ -64,6 +90,7 @@ struct Options {
 struct Summary {
     double initial_cost = 0;
     double final_cost = 0;
+    // For point refinement, the largest per-point LM step counts.
     int accepted_steps = 0;
     int attempted_steps = 0;
     std::string error;
@@ -75,9 +102,61 @@ struct Summary {
     uint64_t device_to_host_bytes = 0;
     uint64_t host_checkpoints = 0;
     uint32_t cg_graph_launches = 0;
+    bool point_refinement = false;
 };
 
-// A nonpositive Huber threshold selects squared loss.
+// A nonpositive Huber threshold selects squared loss. Fixed poses, points and intrinsic
+// components are removed from the linear system. When no camera parameter is free, the
+// solve runs as independent per-point refinement.
 bool solveCuda(Problem& problem, const Options& options, Summary& summary);
+
+// Refines unfixed points with every pose and calibration held constant, regardless of
+// their fixed flags. Uses max_steps, initial_damping, relative_cost_tolerance,
+// huber_pixels, allocation_mode and execution_mode.
+bool refinePointsCuda(Problem& problem, const Options& options, Summary& summary);
+
+// Hamilton quaternions in Eigen coefficient order [x, y, z, w].
+inline void rotationFromQuaternion(const double q[4], double r[9]) {
+    const double n = std::sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2] + q[3] * q[3]);
+    const double x = q[0] / n, y = q[1] / n, z = q[2] / n, w = q[3] / n;
+    r[0] = 1 - 2 * (y * y + z * z);
+    r[1] = 2 * (x * y - z * w);
+    r[2] = 2 * (x * z + y * w);
+    r[3] = 2 * (x * y + z * w);
+    r[4] = 1 - 2 * (x * x + z * z);
+    r[5] = 2 * (y * z - x * w);
+    r[6] = 2 * (x * z - y * w);
+    r[7] = 2 * (y * z + x * w);
+    r[8] = 1 - 2 * (x * x + y * y);
+}
+
+inline void quaternionFromRotation(const double r[9], double q[4]) {
+    const double trace = r[0] + r[4] + r[8];
+    if (trace > 0) {
+        const double s = 2 * std::sqrt(trace + 1);
+        q[3] = 0.25 * s;
+        q[0] = (r[7] - r[5]) / s;
+        q[1] = (r[2] - r[6]) / s;
+        q[2] = (r[3] - r[1]) / s;
+    } else if (r[0] > r[4] && r[0] > r[8]) {
+        const double s = 2 * std::sqrt(1 + r[0] - r[4] - r[8]);
+        q[3] = (r[7] - r[5]) / s;
+        q[0] = 0.25 * s;
+        q[1] = (r[1] + r[3]) / s;
+        q[2] = (r[2] + r[6]) / s;
+    } else if (r[4] > r[8]) {
+        const double s = 2 * std::sqrt(1 + r[4] - r[0] - r[8]);
+        q[3] = (r[2] - r[6]) / s;
+        q[0] = (r[1] + r[3]) / s;
+        q[1] = 0.25 * s;
+        q[2] = (r[5] + r[7]) / s;
+    } else {
+        const double s = 2 * std::sqrt(1 + r[8] - r[0] - r[4]);
+        q[3] = (r[3] - r[1]) / s;
+        q[0] = (r[2] + r[6]) / s;
+        q[1] = (r[5] + r[7]) / s;
+        q[2] = 0.25 * s;
+    }
+}
 
 } // namespace cba

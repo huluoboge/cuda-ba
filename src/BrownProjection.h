@@ -63,6 +63,15 @@ CBA_BROWN_HD inline bool project(const double* k, const double* q, Projection& o
     return true;
 }
 
+CBA_BROWN_HD inline void cameraPoint(const Pose& pose, const double* xyz, double* camera) {
+    const double d[3]{xyz[0] - pose.center[0], xyz[1] - pose.center[1], xyz[2] - pose.center[2]};
+    for (int row = 0; row < 3; ++row)
+        camera[row] = pose.rotation[3 * row] * d[0] + pose.rotation[3 * row + 1] * d[1] +
+                      pose.rotation[3 * row + 2] * d[2];
+}
+
+// Columns: rotation step, center step, intrinsics, point. Fixed flags are ignored here;
+// the solver drops fixed columns from its layout instead.
 template<class Real>
 struct JacobianT {
     Real x[18], y[18];
@@ -70,27 +79,28 @@ struct JacobianT {
 using Jacobian = JacobianT<double>;
 
 template<class Real>
-CBA_BROWN_HD inline void linearize(const Pose& pose, const Point& point,
-                                   const Calibration& calibration, const double* rotated,
+CBA_BROWN_HD inline void linearize(const Pose& pose, const double* camera,
                                    const Projection& projection, double weight,
                                    JacobianT<Real>& jacobian) {
     for (int row = 0; row < 2; ++row) {
         const double* d = projection.xyz[row];
-        const double a = rotated[0], b = rotated[1], c = rotated[2];
+        const double a = camera[0], b = camera[1], c = camera[2];
         Real* values = row == 0 ? jacobian.x : jacobian.y;
-        values[0] = pose.fixed ? 0 : weight * (d[2] * b - d[1] * c);
-        values[1] = pose.fixed ? 0 : weight * (d[0] * c - d[2] * a);
-        values[2] = pose.fixed ? 0 : weight * (d[1] * a - d[0] * b);
+        values[0] = weight * (d[2] * b - d[1] * c);
+        values[1] = weight * (d[0] * c - d[2] * a);
+        values[2] = weight * (d[1] * a - d[0] * b);
         for (int i = 0; i < 3; ++i) {
-            values[i + 3] = pose.fixed ? 0 : weight * d[i];
-            values[i + 15] = point.fixed ? 0 : weight *
+            const double point = weight *
                 (d[0] * pose.rotation[i] + d[1] * pose.rotation[3 + i] + d[2] * pose.rotation[6 + i]);
+            values[i + 3] = -point;
+            values[i + 15] = point;
         }
         for (unsigned i = 0; i < IntrinsicCount; ++i)
-            values[i + 6] = ((calibration.fixed >> i) & 1) ? 0 : weight * projection.intr[row][i];
+            values[i + 6] = weight * projection.intr[row][i];
     }
 }
 
+// Left-multiplies the rotation by exp(step[0..2]) and adds step[3..5] to the center.
 CBA_BROWN_HD inline Pose updatePose(Pose pose, const double* step) {
     if (pose.fixed) return pose;
     const double x = step[0], y = step[1], z = step[2];
@@ -110,7 +120,7 @@ CBA_BROWN_HD inline Pose updatePose(Pose pose, const double* step) {
     };
     Pose out = pose;
     for (int i = 0; i < 3; ++i) {
-        out.translation[i] += step[i + 3];
+        out.center[i] += step[i + 3];
         for (int j = 0; j < 3; ++j)
             out.rotation[3 * i + j] = r[3 * i] * pose.rotation[j] +
                 r[3 * i + 1] * pose.rotation[3 + j] + r[3 * i + 2] * pose.rotation[6 + j];

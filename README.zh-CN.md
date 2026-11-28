@@ -21,10 +21,27 @@ Classic PBA 不会链接进 `cba::cba`。如果分发包含 Classic PBA 的 benc
 ## 模型
 
 内参顺序是 `fx, fy/fx, cx, cy, k1, k2, k3, p1, p2`。切向畸变使用 Bentley
-约定：`p1` 主要影响水平方向，`p2` 主要影响竖直方向。位姿是世界到相机的
-旋转 `R` 和平移 `t`，按行主序存放，相机坐标为 `R X + t`。
+约定：`p1` 主要影响水平方向，`p2` 主要影响竖直方向。位姿由世界到相机的
+旋转 `R`（行主序）和相机中心 `C` 组成，相机坐标为 `R (X - C)`。每一步把 `R`
+左乘 `exp(w)`，并给 `C` 加上增量，所以每个位姿是 6 个自由度。
+`rotationFromQuaternion` 和 `quaternionFromRotation` 负责与 Hamilton 四元数
+互相转换，分量顺序与 Eigen 系数一致，为 `[x, y, z, w]`。
 
-坐标系和尺度由调用者固定。把不需要更新的位姿、三维点或内参分量标成固定即可。
+## 固定参数
+
+固定的参数会直接从线性系统中移除，而不是把雅可比列置零，所以固定得越多，求解越快：
+
+- `Calibration::fixed` 是九个内参的位掩码，任意组合都可以。
+  `fixedDistortion(FreeDistortion::K1K2)` 以及其他模式（`None`、`K1`、
+  `K1K2K3`、`All`）生成常用的"只开前几项"掩码。固定的分量保持原值。需要不同
+  掩码的相机应放在不同的内参组里。
+- `Pose::fixed` 移除一个位姿。做 local BA 时，把窗口外的位姿都固定即可。此时
+  相机雅可比只为自由位姿或自由内参的观测保存。
+- `Point::fixed` 把点从 Schur 消元中移除。
+- `Problem::scale_gauge = {anchor, pose}` 与固定的 `anchor` 一起消除相似变换
+  规范自由度：`pose` 与 anchor 中心的距离保持初值，它的中心只在这个球面上移动。
+- 没有任何位姿或内参是自由的时候，`solveCuda` 对每个点独立做 LM，不走 PCG。
+  `refinePointsCuda` 做同样的事，并且忽略相机的固定标记。
 
 ## 求解
 
@@ -77,6 +94,11 @@ target_link_libraries(my_app PRIVATE cba::cba)
 #include "BrownBundle.h"
 
 cba::Problem problem;
+// Fill calibrations, poses, points and observations, then for example:
+problem.calibrations[0].fixed = cba::fixedDistortion(cba::FreeDistortion::K1K2);
+problem.poses[0].fixed = true;
+problem.scale_gauge = {0, 1};
+
 cba::Options options;
 options.linear_solver = cba::LinearSolver::SchurPCG;
 options.linear_precision = cba::LinearPrecision::Float32;
@@ -90,7 +112,8 @@ if (!cba::solveCuda(problem, options, summary)) {
 ```
 
 `solveCuda` 会就地更新 `problem` 里未固定的位姿、点和内参。`summary` 给出初始
-与最终代价、接受的迭代次数和共轭梯度迭代次数。
+与最终代价、接受的迭代次数和共轭梯度迭代次数。按逐点精化方式求解时，
+`summary.point_refinement` 为 true。
 
 ## Benchmark
 

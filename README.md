@@ -27,11 +27,32 @@ terms in `third_party/pba/COPYING`.
 Intrinsics are ordered `fx, fy/fx, cx, cy, k1, k2, k3, p1, p2`. Tangential
 distortion uses the Bentley convention: `p1` mainly affects the horizontal
 direction and `p2` the vertical direction. A pose is the world-to-camera
-rotation `R` and translation `t`, stored row-major, so camera coordinates are
-`R X + t`.
+rotation `R`, stored row-major, and the camera center `C`, so camera
+coordinates are `R (X - C)`. A step left-multiplies `R` by `exp(w)` and adds
+to `C`, so every pose has six degrees of freedom. `rotationFromQuaternion` and
+`quaternionFromRotation` convert to and from Hamilton quaternions in Eigen
+coefficient order `[x, y, z, w]`.
 
-The caller fixes the coordinate frame and scale. Mark any pose, 3D point or
-intrinsic component that should not change as fixed.
+## Fixed parameters
+
+Fixed parameters are removed from the linear system instead of having their
+Jacobian columns zeroed, so fixing more parameters makes a solve cheaper:
+
+- `Calibration::fixed` is a bit mask over the nine intrinsics, and any
+  combination is allowed. `fixedDistortion(FreeDistortion::K1K2)` and the
+  other modes (`None`, `K1`, `K1K2K3`, `All`) produce the usual "first terms
+  only" masks. Fixed terms keep their values. Cameras that need different
+  masks belong in different calibration groups.
+- `Pose::fixed` removes a pose. For local BA, fix the poses outside the
+  window. Camera Jacobians are then stored only for observations of free
+  poses or free intrinsics.
+- `Point::fixed` removes a point from the Schur elimination.
+- `Problem::scale_gauge = {anchor, pose}` removes the similarity gauge
+  together with a fixed `anchor`: `pose` keeps its initial distance from the
+  anchor's center, and only its center moves on that sphere.
+- When no pose or intrinsic is free, `solveCuda` refines each point with an
+  independent LM, without PCG. `refinePointsCuda` does the same while
+  ignoring the camera fixed flags.
 
 ## Solving
 
@@ -87,6 +108,11 @@ target_link_libraries(my_app PRIVATE cba::cba)
 #include "BrownBundle.h"
 
 cba::Problem problem;
+// Fill calibrations, poses, points and observations, then for example:
+problem.calibrations[0].fixed = cba::fixedDistortion(cba::FreeDistortion::K1K2);
+problem.poses[0].fixed = true;
+problem.scale_gauge = {0, 1};
+
 cba::Options options;
 options.linear_solver = cba::LinearSolver::SchurPCG;
 options.linear_precision = cba::LinearPrecision::Float32;
@@ -102,6 +128,7 @@ if (!cba::solveCuda(problem, options, summary)) {
 `solveCuda` updates the unfixed poses, points and intrinsics in `problem` in
 place. `summary` reports the initial and final cost, the number of accepted
 iterations, and the number of conjugate gradient iterations.
+`summary.point_refinement` is set when the solve ran as per-point refinement.
 
 ## Benchmark
 

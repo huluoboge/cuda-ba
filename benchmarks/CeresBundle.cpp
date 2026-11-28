@@ -40,11 +40,9 @@ struct BrownResidual {
 
     template<typename T>
     bool operator()(const T* pose, const T* point, const T* calibration, T* residual) const {
+        const T relative[3]{point[0] - pose[3], point[1] - pose[4], point[2] - pose[5]};
         T rotated[3];
-        ceres::AngleAxisRotatePoint(pose, point, rotated);
-        rotated[0] += pose[3];
-        rotated[1] += pose[4];
-        rotated[2] += pose[5];
+        ceres::AngleAxisRotatePoint(pose, relative, rotated);
         T pixel[2];
         if (!projectBrown(calibration, rotated, pixel)) return false;
         const T inv_scale = T(1) / T(scale);
@@ -84,7 +82,7 @@ CeresSolveResult solveCeres(Problem& problem, int max_steps, int threads) {
     std::vector<std::array<double, IntrinsicCount>> calibrations(problem.calibrations.size());
     for (size_t i = 0; i < poses.size(); ++i) {
         angleAxis(problem.poses[i].rotation, poses[i].data());
-        for (int j = 0; j < 3; ++j) poses[i][3 + j] = problem.poses[i].translation[j];
+        for (int j = 0; j < 3; ++j) poses[i][3 + j] = problem.poses[i].center[j];
     }
     for (size_t i = 0; i < points.size(); ++i)
         for (int j = 0; j < 3; ++j) points[i][j] = problem.points[i].xyz[j];
@@ -149,7 +147,7 @@ CeresSolveResult solveCeres(Problem& problem, int max_steps, int threads) {
     for (size_t i = 0; i < poses.size(); ++i) {
         if (problem.poses[i].fixed) continue;
         rotationMatrix(poses[i].data(), problem.poses[i].rotation);
-        for (int j = 0; j < 3; ++j) problem.poses[i].translation[j] = poses[i][3 + j];
+        for (int j = 0; j < 3; ++j) problem.poses[i].center[j] = poses[i][3 + j];
     }
     for (size_t i = 0; i < points.size(); ++i) {
         if (problem.points[i].fixed) continue;

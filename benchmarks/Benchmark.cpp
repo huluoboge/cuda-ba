@@ -42,7 +42,18 @@ struct BenchmarkOptions {
     std::string cg_control = "host";
     std::string input;
     std::string output;
+    int free_poses = -1;
+    std::string free_distortion = "all";
 };
+
+FreeDistortion freeDistortion(const std::string& name) {
+    if (name == "none") return FreeDistortion::None;
+    if (name == "k1") return FreeDistortion::K1;
+    if (name == "k1k2") return FreeDistortion::K1K2;
+    if (name == "k1k2k3") return FreeDistortion::K1K2K3;
+    if (name == "all") return FreeDistortion::All;
+    throw std::invalid_argument("invalid free distortion: " + name);
+}
 
 void usage(std::ostream& out) {
     out << "Usage: cba_benchmark [--scene pinhole|brown] [--solver all|classic|legacy-gpu|cuda|joint|frozen|ceres]\n"
@@ -55,7 +66,11 @@ void usage(std::ostream& out) {
         << "                     [--cameras N] [--points N] [--track N] [--seed N]\n"
         << "                     [--noise PX] [--steps N] [--repeats N] [--warmup N] [--threads N]\n"
         << "                     [--input FILE | --output FILE]\n"
+        << "                     [--free-poses N] [--free-distortion none|k1|k1k2|k1k2k3|all]\n"
         << "Pinhole: fixed known calibration, classic CPU double and CUDA.\n"
+        << "--free-poses keeps N central poses free and fixes the rest at the truth (local BA);\n"
+        << "  0 with a fixed calibration runs per-point refinement.\n"
+        << "--free-distortion limits the free distortion terms of jointly solved calibrations.\n"
         << "Brown: two shared calibrations, CUDA with joint or frozen calibration.\n"
         << "ceres is explicit only: SPARSE_SCHUR + CUDA_SPARSE (cuDSS), same squared Brown residual.\n";
 }
@@ -89,6 +104,8 @@ BenchmarkOptions parse(int argc, char** argv) {
         else if (key == "--threads") opt.threads = number<int>(val);
         else if (key == "--input") opt.input = val;
         else if (key == "--output") opt.output = val;
+        else if (key == "--free-poses") opt.free_poses = number<int>(val);
+        else if (key == "--free-distortion") opt.free_distortion = val;
         else {
             set_generation = true;
             if (key == "--cameras") opt.scene.cameras = number<int>(val);
@@ -120,7 +137,24 @@ BenchmarkOptions parse(int argc, char** argv) {
         throw std::invalid_argument("invalid PCG control mode");
     if (opt.preconditioner != "block-jacobi" && opt.linear == "full")
         throw std::invalid_argument("Spirula coarse correction applies only to Schur PCG");
+    if (opt.free_poses < -1) throw std::invalid_argument("expected nonnegative --free-poses");
+    freeDistortion(opt.free_distortion);
     return opt;
+}
+
+void applyConstraints(Problem& p, const Dataset& d, const BenchmarkOptions& opt) {
+    if (opt.free_poses >= 0 && opt.free_poses < int(p.poses.size())) {
+        const int begin = (int(p.poses.size()) - opt.free_poses) / 2;
+        for (int i = 0; i < int(p.poses.size()); ++i)
+            if (i < begin || i >= begin + opt.free_poses) {
+                p.poses[i] = d.truth.poses[i];
+                p.poses[i].fixed = true;
+            }
+    }
+    constexpr uint32_t distortion = fixedDistortion(FreeDistortion::None);
+    const uint32_t fixed = fixedDistortion(freeDistortion(opt.free_distortion));
+    for (auto& k : p.calibrations)
+        if (k.fixed != kFixedIntrinsics) k.fixed = (k.fixed & ~distortion) | fixed;
 }
 
 void checkClassicModel(const Problem& problem) {
@@ -153,7 +187,11 @@ SolveResult runClassic(Problem& problem, const BenchmarkOptions& opt, ParallelBA
         const auto& pose = problem.poses[i];
         auto& cam = cameras[i];
         cam.SetFocalLength(problem.calibrations[pose.calibration].values[Fx]);
-        cam.SetTranslation(pose.translation);
+        double translation[3];
+        for (int r = 0; r < 3; ++r)
+            translation[r] = -(pose.rotation[3 * r] * pose.center[0] + pose.rotation[3 * r + 1] * pose.center[1] +
+                               pose.rotation[3 * r + 2] * pose.center[2]);
+        cam.SetTranslation(translation);
         for (int r = 0; r < 3; ++r)
             for (int c = 0; c < 3; ++c)
                 cam.m[r][c] = static_cast<float>(pose.rotation[3 * r + c]);
@@ -198,10 +236,14 @@ SolveResult runClassic(Problem& problem, const BenchmarkOptions& opt, ParallelBA
         if (problem.poses[i].fixed) continue;
         const auto& cam = cameras[i];
         auto& pose = problem.poses[i];
-        cam.GetTranslation(pose.translation);
+        double translation[3];
+        cam.GetTranslation(translation);
         for (int r = 0; r < 3; ++r)
             for (int c = 0; c < 3; ++c)
                 pose.rotation[3 * r + c] = cam.m[r][c];
+        for (int c = 0; c < 3; ++c)
+            pose.center[c] = -(pose.rotation[c] * translation[0] + pose.rotation[3 + c] * translation[1] +
+                               pose.rotation[6 + c] * translation[2]);
     }
     return {steps, config->GetIterationsCG()};
 }
@@ -260,13 +302,7 @@ SolveResult solveBrown(Problem& p, const BenchmarkOptions& opt) {
 
 double square(double x) { return x * x; }
 
-std::array<double, 3> center(const Pose& p) {
-    std::array<double, 3> c{};
-    for (int i = 0; i < 3; ++i)
-        for (int j = 0; j < 3; ++j)
-            c[i] -= p.rotation[3 * j + i] * p.translation[j];
-    return c;
-}
+std::array<double, 3> center(const Pose& p) { return {p.center[0], p.center[1], p.center[2]}; }
 
 double reprojectionRmse(const Problem& p, const std::vector<Observation>& obs) {
     double sum = 0;
@@ -274,10 +310,7 @@ double reprojectionRmse(const Problem& p, const std::vector<Observation>& obs) {
         const auto& pose = p.poses[o.pose];
         const auto& point = p.points[o.point];
         double q[3];
-        for (int r = 0; r < 3; ++r) {
-            q[r] = pose.translation[r];
-            for (int c = 0; c < 3; ++c) q[r] += pose.rotation[3 * r + c] * point.xyz[c];
-        }
+        cameraPoint(pose, point.xyz, q);
         Projection uv;
         if (!project(p.calibrations[pose.calibration].values, q, uv, false))
             throw std::runtime_error("invalid depth or focal length in solution");
@@ -337,6 +370,7 @@ void benchmark(std::string_view name, Solve solve, const Dataset& dataset, const
     std::vector<Metrics> runs;
     for (int i = -opt.warmup; i < opt.repeats; ++i) {
         Problem p = dataset.initial;
+        applyConstraints(p, dataset, opt);
         if (freeze_calibration)
             for (auto& k : p.calibrations) k.fixed = kFixedIntrinsics;
         const auto start = Clock::now();
@@ -403,7 +437,9 @@ int main(int argc, char** argv) {
                   << " stream=" << opt.stream << " cg_control=" << opt.cg_control
                   << " classic_threads=" << opt.threads
                   << " preconditioner=" << opt.preconditioner
-                  << " allocation=" << opt.allocation << '\n';
+                  << " allocation=" << opt.allocation
+                  << " free_poses=" << (opt.free_poses >= 0 ? std::to_string(opt.free_poses) : "all")
+                  << " free_distortion=" << opt.free_distortion << '\n';
         const auto before = measure(p, dataset, 0, {0});
         std::cout << "initial rmse_px=" << before.reprojection << " center_rmse=" << before.center3d
                   << " point_rmse=" << before.point3d
