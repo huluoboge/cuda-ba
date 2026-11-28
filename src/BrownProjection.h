@@ -1,12 +1,13 @@
+// SPDX-License-Identifier: MIT
 #pragma once
 
-#include "cba/BrownBundle.h"
+#include "BrownBundle.h"
 #include <cmath>
 
 #ifdef __CUDACC__
-#define PBA_BROWN_HD __host__ __device__
+#define CBA_BROWN_HD __host__ __device__
 #else
-#define PBA_BROWN_HD
+#define CBA_BROWN_HD
 #endif
 
 namespace cba {
@@ -17,7 +18,7 @@ struct Projection {
     double intr[2][IntrinsicCount];
 };
 
-PBA_BROWN_HD inline bool project(const double* k, const double* q, Projection& out,
+CBA_BROWN_HD inline bool project(const double* k, const double* q, Projection& out,
                                  bool derivatives) {
     if (!(q[2] > 1e-12) || !(k[Fx] > 0) || !(k[Aspect] > 0)) return false;
 
@@ -69,7 +70,7 @@ struct JacobianT {
 using Jacobian = JacobianT<double>;
 
 template<class Real>
-PBA_BROWN_HD inline void linearize(const Pose& pose, const Point& point,
+CBA_BROWN_HD inline void linearize(const Pose& pose, const Point& point,
                                    const Calibration& calibration, const double* rotated,
                                    const Projection& projection, double weight,
                                    JacobianT<Real>& jacobian) {
@@ -90,7 +91,7 @@ PBA_BROWN_HD inline void linearize(const Pose& pose, const Point& point,
     }
 }
 
-PBA_BROWN_HD inline Pose updatePose(Pose pose, const double* step) {
+CBA_BROWN_HD inline Pose updatePose(Pose pose, const double* step) {
     if (pose.fixed) return pose;
     const double x = step[0], y = step[1], z = step[2];
     const double angle2 = x * x + y * y + z * z;
@@ -119,4 +120,4 @@ PBA_BROWN_HD inline Pose updatePose(Pose pose, const double* step) {
 
 } // namespace cba
 
-#undef PBA_BROWN_HD
+#undef CBA_BROWN_HD

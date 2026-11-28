@@ -1,0 +1,124 @@
+# BA 仿真基准
+
+`cba_benchmark` 生成有视野重叠的相机网格、不同深度的三维点和带噪声的像素观测。初始位姿、三维点和可动内参经过扰动。两台已知位姿的相机固定坐标系和尺度。各求解器收到同一输入。
+
+## 固定内参速度对比
+
+```sh
+./build/cba_benchmark --scene pinhole --cameras 48 --points 5000 \
+  --track 8 --seed 7 --noise 0.2 --threads 8 --steps 50 --repeats 3 \
+  --output build/pinhole-48.pbabench
+```
+
+两边都优化位姿和点，使用已知焦距、方形像素、固定主点和平方损失。经典 PBA 接收减去主点的像素，CPU double 在接口处使用 float 数据。两边的最终像素 RMSE 用同一个评估器计算。迭代上限相同，停止规则各自独立。比较用时前应确认最终误差接近。
+
+新版默认在基准中运行完整 PCG 和隐式 Schur PCG。用 `--linear full` 或
+`--linear schur` 可只跑一种。通过 `-DCBA_ENABLE_LEGACY_CUDA=ON` 构建后，
+针孔场景还会运行原版 CUDA 的两条路径。用 `--solver legacy-gpu` 可单独测原版 GPU。
+原版 CUDA 使用 FP32，新版的默认线性精度为 FP64。比较用时前应核对实测的最终误差。
+
+## 共享内参和畸变恢复
+
+```sh
+./build/cba_benchmark --scene brown --cameras 48 --points 5000 \
+  --track 8 --seed 7 --noise 0.2 --steps 100 --repeats 3 \
+  --output build/brown-48.pbabench
+```
+
+两台虚拟相机各有独立的一组 Brown–Conrady 内参，每组供多张图像共享。新版 CUDA 分别从相同初值运行：`cuda_frozen` 固定给定内参，`cuda_joint` 联合优化位姿、点和共享内参。经典 PBA 的 `SetFocalMask` 会对各相机自己的焦距和启用时的单参数径向畸变加软约束，无法表示这里的共享 Brown 内参块，因此此场景只比较新版的两种模式。
+
+## 重放和判读
+
+```sh
+./build/cba_benchmark --input build/pinhole-48.pbabench --threads 8
+./build/cba_benchmark --input build/brown-48.pbabench --solver joint --steps 100
+```
+
+## Spirula Sim3 粗修正
+
+新版的 `--preconditioner spirula-sim3` 把参考 Spirula 的截断相机 / Sim3 粗空间修正思路接到隐式 Schur PCG 的 block-Jacobi 预条件器上。每个相机簇用 7 维 Sim3 基向量，点消元后构造并分解粗矩阵，再在 PCG 预条件步骤中施加修正。`spirula-sim3-always` 每次线性化都使用粗修正，供消融；默认 `block-jacobi` 不构造粗系统。实现针对这里的左乘位姿增量重新计算基向量，没有复用 Spirula 的旋转更新公式。
+
+这保留了 PBA 的核心路线：按观测并行线性化、消去 3D 点、用 PCG 求相机与共享内参系统；Sim3 是预条件器上的补充。它是独立实现，不是 Spirula 源码的逐行移植，也没有替换整个求解器。粗修正增加簇间耦合，可能减少 CG 轮数；代价是额外矩阵构造、Cholesky 和每轮 PCG 的粗空间求解。是否有收益取决于场景的尺度/位姿低频误差和规模。
+
+在 RTX 5090 D v2 / CUDA 12.8 上，对同一份 300 相机、30k 点、240k 观测、两组共享 Brown 内参的合成数据，50 步上限、3 次重复：
+
+| 配置 | 中位数 | PCG 轮数 | 粗矩阵构建 / 应用 | 像素 RMSE | 设备缓冲 |
+|---|---:|---:|---:|---:|---:|
+| block-Jacobi Schur | 72.61 ms | 328 | 0 / 0 | 0.25434 px | 110.19 MiB |
+| Spirula 自适应 Sim3 | 105.65 ms | 312 | 3 / 214 | 0.25434 px | 181.06 MiB |
+| 每轮都用 Sim3 | 105.34 ms | 257 | 4 / 315 | 0.25434 px | 181.06 MiB |
+
+这个规模下，粗修正没有抵消自身开销：自适应模式多花约 45% 时间，只少 5% 的 CG 轮数；强制模式少 22% 的 CG 轮数，但仍多花约 45% 时间并多用约 71 MiB。它目前是可切换的实验预条件器，不应当作速度默认值。大型、弱约束且以相机簇低频运动为主的 BA 可能更适合它，需用真实数据确认。
+
+`--allocation sync|async-pool` 可对照 `cudaMalloc` 与 CUDA stream-ordered pool 分配。相同的 300 相机 Brown 数据上，Schur 中位数分别为 74.23 ms 和 71.98 ms，误差与解相同；这个约 3% 差异不足以证明稳定加速。分配器模式使用默认 CUDA stream，因此没有隐藏的跨 stream 同步条件。
+
+在相同 300 相机针孔输入、240k 观测、8 CPU 线程、50 步上限和 3 次重复下，测得：旧版 CPU double 526.42 ms；旧版 CUDA 完整 / Schur 28.62 / 26.30 ms；新版 CUDA 完整 / Schur 30.79 / 23.24 ms。所有路径最终像素 RMSE 都是 0.25431 px 左右。新版 Schur 用 62 次 CG，旧版 CUDA Schur 用 142 次；新版设备缓冲约 110.19 MiB，旧版约 50.64 MiB。新版当前使用 FP64，旧版 CUDA 使用 FP32；这个小型合成数据上的相近结果不代表真实数据上的泛化。
+
+新版仍然是 PBA 风格的专用 BA 求解器：按观测并行线性化，Schur 消去每个三维点，以矩阵自由 PCG 解缩减相机/共享内参系统；完整 PCG 路径也保留作对照。它的 CUDA 内核与分配策略由本库控制，能直接表达共享 Brown–Conrady 参数块和固定变量。与通用求解框架相比，收益是问题结构和 GPU 数据流可以按 BA 定制；成本是需要自行维护投影模型、雅可比、预条件器、数值稳定性和测试。
+
+`--solver ceres` 使用同一份输入和平方损失，线性求解强制为 `SPARSE_SCHUR` + `CUDA_SPARSE`（cuDSS）。配置时按 CUDA 主版本选择 `libcudss/<major>`，避免无版本号的 cuDSS 包落到需要 `libcublas.so.13` 的树。位姿用角轴加平移，共享 Brown 内参是独立参数块，固定标记与输入一致。它不包含在 `--solver all` 里。计时包含构建 Ceres 问题、求解和写回。
+
+```sh
+./build/cba_benchmark --scene pinhole --cameras 300 --points 30000 \
+  --track 8 --seed 7 --noise 0.2 --threads 8 --steps 20 --warmup 1 --repeats 3 \
+  --solver ceres
+./build/cba_benchmark --input build/pinhole-300.pbabench --solver cuda --linear schur \
+  --precision fp32 --stream async --cg-control graph --steps 20 --warmup 1 --repeats 3
+```
+
+- **时间**包括适配器打包、求解和结果回传。数据生成、读写以及误差评估在计时之外。`first_ms` 为预热后的第一轮计时，也会报告重复中位数和范围。未预热时，进程第一次调用 CUDA 求解器包括 CUDA 初始化。
+- **迭代和显存**报告累计 PCG 轮数和求解器自报的设备缓冲占用，后者不包括驱动和库的内部开销。
+- **RMSE** 按每条观测的二维像素距离计算。另报相机中心和三维点对仿真真值的欧氏 RMSE。带畸变的场景还报告每组内参和其在归一化网格上的像素映射 RMSE。多阶径向系数可能互相补偿，网格误差也能反映整个投影模型的恢复程度。
+- **输入格式**是文本 `PBABENCH1`。头部依次为场景名、相机数、点数、内参组数和观测数。然后是初始参数与真值参数，均按内参组（掩码及九个参数）、相机（组号、固定标记、行主序 R 和 t）、点（固定标记、XYZ）的顺序写入。末尾每行是相机索引、点索引、u、v 和观测尺度。索引从 0 起。
+- 这是合成场景的受控对比。真实航拍的共视结构、异常观测和初值不同，应单独测量。
+
+## FP32、CUDA stream 和 PCG Graph
+
+- `--precision fp32` 将线性化后的雅可比、残差、PCG 向量、点积及主要矩阵向量运算改为 FP32。投影、LM 代价和参数更新使用 FP64，块 Gram 矩阵、Cholesky、点消元的局部累加和 Sim3 粗系统也保留 FP64。API 默认使用 FP64。
+- `--stream async` 使用独享的非阻塞 CUDA stream，cuBLAS、cuSOLVER、内核和拷贝都遵循同一条 stream 的顺序。初始状态只上传一份，试探状态由 GPU 写入。输入和最终输出来自常规主机内存，实际拷贝能否与主机工作重叠取决于 CUDA 的分页内存处理。每次调用仍同步返回求解结果。
+- `--cg-control graph` 需要 CUDA Toolkit 12.4+ 以及非阻塞 stream。GPU 根据收敛判据结束 PCG，主机将代价和 PCG 状态合并到每个 LM 步的一次回传。启用 Sim3 的 LM 步使用原来的主机分批控制。CUDA 机制见 [NVIDIA Conditional Graph Nodes 文档](https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html#conditional-graph-nodes)。
+- 正规方程和 Cholesky 的块对角存储按块宽度分配。3D 点每块占 6 个元素，位姿占 21 个，共享内参占 45 个。
+- 位姿与内参的雅可比和点雅可比单独存放。Schur 点消元每次只读相关观测的六个点导数。
+- `host_checkpoints` 统计显式等待求解状态和输出的次数。`h2d_bytes` 和 `d2h_bytes` 统计求解器发出的拷贝，不包含 CUDA 库内部的传输。`device_buffers_mib` 统计本库拥有的设备缓冲，包括 Graph 路径的 4 MiB cuBLAS 工作区。
+
+复现 320 万观测的合成数据，其他两档使用相同参数，把相机数和点数改为 300 / 30,000 或 1,200 / 160,000：
+
+```sh
+./build/cba_benchmark --scene brown --cameras 3000 --points 400000 \
+  --track 8 --seed 7 --noise 0.2 --solver joint --linear schur \
+  --steps 1 --repeats 1 --output build/brown-3000.pbabench
+./build/cba_benchmark --input build/brown-3000.pbabench --solver joint --linear schur \
+  --steps 50 --warmup 1 --repeats 5 --precision fp32 --stream async --cg-control graph
+```
+
+### 扩大规模后的消融结果
+
+RTX 5090 D v2，CUDA 12.8.93，驱动 590.48.01，Intel Core Ultra 7 270K Plus。Release 构建，平方损失，两组共享 Brown 内参联合优化，隐式 Schur，block-Jacobi。每档先预热一次，再计时五次。下面每项依次为 FP64 主机分批、FP64 Graph、FP32 主机分批、FP32 Graph 的中位耗时，均使用非阻塞 stream 和同步分配。
+
+- **300 相机，24 万观测**：67.25 / 54.54 / 65.56 / 52.89 ms。像素 RMSE 为 0.25433723。FP32 Graph 加速 1.27×，设备缓冲从 92.57 降到 59.23 MiB。
+- **1,200 相机，128 万观测**：497.64 / 435.35 / 389.99 / 338.68 ms。像素 RMSE 为 0.25443949。FP32 Graph 加速 1.47×，设备缓冲从 493.39 降到 298.25 MiB。
+- **3,000 相机，320 万观测**：1176.72 / 1044.77 / 910.54 / 807.19 ms。像素 RMSE 为 0.25454992。FP32 Graph 加速 1.46×，设备缓冲从 1233.47 降到 739.62 MiB。两者都接受 12 个 LM 步，分别为 294 和 377 次 PCG。相机中心与点的 RMSE 分别约为 0.000303 和 0.002476（场景单位）。
+
+从上一发布提交 `cdc9145` 重新构建并重放最大档，五次运行的 FP64 Schur 中位数为 1688.99 ms，设备缓冲为 1468.00 MiB，最终像素 RMSE 为 0.25454992。包含新布局、精度和控制流改动的 FP32 Graph 整体为 2.09× 加速，设备缓冲约减半。上一提交的五次运行包含一次冷启动，其首轮为 1972.97 ms。
+
+只切换到非阻塞 stream 时，FP64 主机分批在三档的中位数是 67.25 / 497.64 / 1176.72 ms，默认 stream 是 66.09 / 499.87 / 1195.06 ms。单独切换 stream 未显示一致的加速。相对于同步分配，FP32 Graph + 异步内存池的三档中位数为 53.62 / 337.39 / 841.64 ms，也未显示一致的加速。Graph 下使用 FP32 会减少显存访问量。此数据的 PCG 次数增加，端到端收益小于缓冲缩减幅度。
+
+320 万观测下，FP32 主机分批向主机报告 68 次，Graph 报告 14 次。两者每次都上传约 171.20 MB 并返回约 13.11 MB，绝大部分字节属于输入和最终参数。Graph 减少了主机调度和分批末尾的多余 PCG 工作。去掉试探缓冲的重复上传，让参数输入少拷贝约 13.11 MB。紧凑块的额外索引增加约 4.84 MB，两个改动合计使上传减少约 8.28 MB。
+
+保持 FP32 Graph 与其他设置一致，拆分相机和点雅可比之前，三档中位数为 54.72 / 507.40 / 1292.47 ms。拆分后的同轮 A/B 为 53.48 / 318.72 / 807.47 ms，设备缓冲大小和像素 RMSE 一致。块矩阵紧凑存储另外在最大档省了 234.52 MiB，单独改这部分时端到端差异处于计时波动范围内。
+
+### Nsight 分析
+
+320 万观测的 FP32 Graph 路径，启用 CUDA Graph 节点跟踪，包含一次预热和两次实测。拆分雅可比后，每次 Schur 点消元的 GPU 内核中位数从 1.189 ms 降到 0.208 ms，占 GPU 内核时间的比例从 39.8% 降到 10.9%。现在 \(J^\top y\) 占 57.3%，\(Jx\) 占 21.6%，块 Gram 构建占 5.3%。GPU 上传及下载共约 30.3 ms，平均每次求解约 10.1 ms。分析器计时只用于定位成本，端到端数据取自未开启跟踪的实验。
+
+```sh
+nsys profile --sample=none --cpuctxsw=none --trace=cuda --cuda-graph-trace=node \
+  -o build/brown-3000-profile ./build/cba_benchmark --input build/brown-3000.pbabench \
+  --solver joint --linear schur --precision fp32 --cg-control graph --warmup 1 --repeats 2
+nsys stats --report cuda_api_sum,cuda_gpu_kern_sum,cuda_gpu_mem_time_sum build/brown-3000-profile.nsys-rep
+```
+
+### 经典 PBA 与 Spirula
+
+- **针孔，1,200 相机、128 万观测**：经典 PBA CPU double（8 线程）为 2560.12 ms，经典 PBA CUDA FP32 Schur 为 109.72 ms，新版 FP32 Graph Schur 为 108.56 ms。三者最终像素 RMSE 约 0.2544572。两条 GPU 路径耗时接近，经典 PBA 用 269.83 MiB，新版用 298.25 MiB。这里测试固定内参，经典 PBA 的 GPU 实现仍是有效的速度基线。
+- **共享 Brown 内参，同等规模**：参考 Spirula 思路的自有 Sim3 修正把 CG 从 415 次减到 356 次，执行 3 次粗矩阵构建，耗时从 338.68 增至 490.76 ms，设备缓冲从 298.25 增至 674.43 MiB，像素 RMSE 均为 0.25443949。启用粗修正的步使用主机分批 PCG，整体有 45 次主机检查，有 5 步仍用 Graph。此次耗时包括粗修正和控制方式切换，结果反映当前 CUDA 实现的表现。

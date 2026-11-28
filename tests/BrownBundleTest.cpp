@@ -1,4 +1,5 @@
-#include "cba/BrownProjection.h"
+// SPDX-License-Identifier: MIT
+#include "BrownProjection.h"
 
 #include <algorithm>
 #include <array>
@@ -199,7 +200,7 @@ void checkCudaJointSolve() {
     fp32_default.linear_solver = LinearSolver::FullPCG;
     fp32_default.execution_mode = ExecutionMode::DefaultStream;
     checkFloatSolve(fp32_default);
-#ifdef PBA_TEST_CUDA_GRAPH
+#ifdef CBA_TEST_CUDA_GRAPH
     Options graph_options = async_options;
     graph_options.cg_control = CgControl::DeviceGraph;
     const Summary graph = checkFloatSolve(graph_options);

@@ -1,4 +1,5 @@
-#include "cba/BrownProjection.h"
+// SPDX-License-Identifier: MIT
+#include "BrownProjection.h"
 
 #include <cublas_v2.h>
 #include <cusolverDn.h>
