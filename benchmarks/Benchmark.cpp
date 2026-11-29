@@ -34,6 +34,7 @@ struct BenchmarkOptions {
     int warmup = 0;
     int threads = 0;
     std::string solver = "all";
+    std::string ceres_config;
     std::string linear = "both";
     std::string preconditioner = "block-jacobi";
     std::string allocation = "sync";
@@ -56,8 +57,8 @@ FreeDistortion freeDistortion(const std::string& name) {
 }
 
 void usage(std::ostream& out) {
-    out << "Usage: cba_benchmark [--scene pinhole|brown] [--solver all|classic|legacy-gpu|cuda|joint|frozen|ceres]\n"
-        << "                     [--linear full|schur|both]\n"
+    out << "Usage: cba_benchmark [--scene pinhole|brown] [--solver all|classic|legacy-gpu|cuda|joint|frozen|ceres|compare]\n"
+        << "                     [--linear full|schur|both] [--ceres-config sparse-schur-cudss|dense-schur-cuda|sparse-schur-suitesparse|iterative-schur-jacobi]\n"
         << "                     [--preconditioner block-jacobi|spirula-sim3|spirula-sim3-always]\n"
         << "                     [--allocation sync|async-pool]\n"
         << "                     [--precision fp64|fp32]\n"
@@ -72,7 +73,7 @@ void usage(std::ostream& out) {
         << "  0 with a fixed calibration runs per-point refinement.\n"
         << "--free-distortion limits the free distortion terms of jointly solved calibrations.\n"
         << "Brown: two shared calibrations, CUDA with joint or frozen calibration.\n"
-        << "ceres is explicit only: SPARSE_SCHUR + CUDA_SPARSE (cuDSS), same squared Brown residual.\n";
+        << "Ceres presets are explicit: sparse/dense Schur direct Cholesky, SuiteSparse Cholesky, or Iterative Schur PCG.\n";
 }
 
 template <class T>
@@ -92,6 +93,7 @@ BenchmarkOptions parse(int argc, char** argv) {
         if (++i >= argc) throw std::invalid_argument("missing value for " + std::string(key));
         const std::string val = argv[i];
         if (key == "--solver") opt.solver = val;
+        else if (key == "--ceres-config") opt.ceres_config = val;
         else if (key == "--linear") opt.linear = val;
         else if (key == "--preconditioner") opt.preconditioner = val;
         else if (key == "--allocation") opt.allocation = val;
@@ -120,6 +122,8 @@ BenchmarkOptions parse(int argc, char** argv) {
     }
     if (opt.steps < 1 || opt.repeats < 1 || opt.threads < 0 || opt.warmup < 0)
         throw std::invalid_argument("expected positive steps/repeats and nonnegative warmup/threads");
+    if ((opt.solver == "ceres" || opt.solver == "compare") && opt.ceres_config.empty())
+        throw std::invalid_argument("--solver ceres|compare requires an explicit --ceres-config");
     if (!opt.input.empty() && (set_generation || !opt.output.empty()))
         throw std::invalid_argument("--input cannot be combined with generation options or --output");
     if (opt.linear != "both" && opt.linear != "full" && opt.linear != "schur")
@@ -270,9 +274,11 @@ SolveResult solveLegacyGpu(Problem& p, const BenchmarkOptions& opt) {
 
 #ifdef PBA_BENCH_CERES
 SolveResult solveCeresBench(Problem& p, const BenchmarkOptions& opt) {
-    const CeresSolveResult result = solveCeres(p, opt.steps, opt.threads);
+    const CeresSolveResult result = solveCeres(p, opt.steps, opt.threads, opt.ceres_config);
     if (!result.ok) throw std::runtime_error(result.error.empty() ? "Ceres failed" : result.error);
-    return {result.steps, result.linear_iterations};
+    const int64_t cg_iterations = opt.ceres_config == "iterative-schur-jacobi"
+        ? result.linear_iterations : -1;
+    return {result.steps, cg_iterations};
 }
 #endif
 
@@ -413,7 +419,8 @@ int main(int argc, char** argv) {
         const auto& p = dataset.initial;
         const bool pinhole = dataset.scene == Scene::Pinhole;
         const bool all = opt.solver == "all";
-        const bool ceres = opt.solver == "ceres";
+        const bool compare = opt.solver == "compare";
+        const bool ceres = opt.solver == "ceres" || compare;
         if ((pinhole && !all && !ceres && opt.solver != "classic" && opt.solver != "cuda" &&
              opt.solver != "legacy-gpu") ||
             (!pinhole && !all && !ceres && opt.solver != "joint" && opt.solver != "frozen"))
@@ -451,7 +458,8 @@ int main(int argc, char** argv) {
         if (pinhole && (all || opt.solver == "classic"))
             benchmark("classic_cpu_double", solveClassic, dataset, opt, false);
 #ifdef PBA_BENCH_CERES
-        if (ceres) benchmark(pinhole ? "ceres_cudss" : "ceres_cudss_joint", solveCeresBench, dataset, opt, false);
+        if (ceres && !compare)
+            benchmark("ceres_" + opt.ceres_config, solveCeresBench, dataset, opt, false);
 #endif
 #ifdef PBA_BENCH_LEGACY_CUDA
         if (pinhole && (all || opt.solver == "legacy-gpu")) {
@@ -468,9 +476,13 @@ int main(int argc, char** argv) {
                 benchmark(name + "_schur", solveBrown<LinearSolver::SchurPCG>, dataset, opt, freeze);
         };
         const std::string_view prefix = opt.preconditioner == "block-jacobi" ? "cuda" : "spirula";
-        if (pinhole && (all || opt.solver == "cuda")) runCuda(prefix == "cuda" ? "cuda_fixed" : "spirula_fixed", false);
+        if (pinhole && (all || compare || opt.solver == "cuda")) runCuda(prefix == "cuda" ? "cuda_fixed" : "spirula_fixed", false);
         if (!pinhole && (all || opt.solver == "frozen")) runCuda(prefix == "cuda" ? "cuda_frozen" : "spirula_frozen", true);
-        if (!pinhole && (all || opt.solver == "joint")) runCuda(prefix == "cuda" ? "cuda_joint" : "spirula_joint", false);
+        if (!pinhole && (all || compare || opt.solver == "joint")) runCuda(prefix == "cuda" ? "cuda_joint" : "spirula_joint", false);
+#endif
+#ifdef PBA_BENCH_CERES
+        if (compare)
+            benchmark("ceres_" + opt.ceres_config, solveCeresBench, dataset, opt, false);
 #endif
         return 0;
     } catch (const std::exception& e) {

@@ -75,7 +75,7 @@ void rotationMatrix(const double* step, double* rotation) {
 
 } // namespace
 
-CeresSolveResult solveCeres(Problem& problem, int max_steps, int threads) {
+CeresSolveResult solveCeres(Problem& problem, int max_steps, int threads, const std::string& config) {
     CeresSolveResult result;
     std::vector<std::array<double, 6>> poses(problem.poses.size());
     std::vector<std::array<double, 3>> points(problem.points.size());
@@ -117,30 +117,63 @@ CeresSolveResult solveCeres(Problem& problem, int max_steps, int threads) {
     int workers = threads > 0 ? threads : int(std::thread::hardware_concurrency());
     if (workers < 1) workers = 1;
 #if CERES_VERSION_MAJOR < 2 || (CERES_VERSION_MAJOR == 2 && CERES_VERSION_MINOR < 3)
-    result.error = "Ceres 2.3 or newer is required for CUDA_SPARSE";
+    result.error = "Ceres 2.3 or newer is required for the configured CUDA backends";
     return result;
 #else
-    if (!ceres::IsSparseLinearAlgebraLibraryTypeAvailable(ceres::CUDA_SPARSE)) {
-        result.error = "Ceres CUDA_SPARSE (cuDSS) is not available";
-        return result;
-    }
     ceres::Solver::Options options;
-    options.linear_solver_type = ceres::SPARSE_SCHUR;
-    options.preconditioner_type = ceres::JACOBI;
-    options.sparse_linear_algebra_library_type = ceres::CUDA_SPARSE;
     options.max_num_iterations = max_steps;
+    options.max_linear_solver_iterations = 100;
     options.num_threads = workers;
     options.function_tolerance = 1e-8;
     options.gradient_tolerance = 1e-12;
     options.parameter_tolerance = 1e-12;
+    options.eta = 0.1;
     options.minimizer_progress_to_stdout = false;
+    if (config == "sparse-schur-cudss") {
+        if (!ceres::IsSparseLinearAlgebraLibraryTypeAvailable(ceres::CUDA_SPARSE)) {
+            result.error = "Ceres CUDA_SPARSE (cuDSS) is not available";
+            return result;
+        }
+        options.linear_solver_type = ceres::SPARSE_SCHUR;
+        options.sparse_linear_algebra_library_type = ceres::CUDA_SPARSE;
+    } else if (config == "dense-schur-cuda") {
+        if (!ceres::IsDenseLinearAlgebraLibraryTypeAvailable(ceres::CUDA)) {
+            result.error = "Ceres CUDA dense linear algebra is not available";
+            return result;
+        }
+        options.linear_solver_type = ceres::DENSE_SCHUR;
+        options.dense_linear_algebra_library_type = ceres::CUDA;
+    } else if (config == "sparse-schur-suitesparse") {
+        if (!ceres::IsSparseLinearAlgebraLibraryTypeAvailable(ceres::SUITE_SPARSE)) {
+            result.error = "Ceres SuiteSparse is not available";
+            return result;
+        }
+        options.linear_solver_type = ceres::SPARSE_SCHUR;
+        options.sparse_linear_algebra_library_type = ceres::SUITE_SPARSE;
+    } else if (config == "iterative-schur-jacobi") {
+        options.linear_solver_type = ceres::ITERATIVE_SCHUR;
+        options.preconditioner_type = ceres::SCHUR_JACOBI;
+    } else {
+        result.error = "unknown Ceres configuration: " + config;
+        return result;
+    }
     ceres::Solver::Summary summary;
     ceres::Solve(options, &ceres_problem, &summary);
-    if (summary.termination_type == ceres::FAILURE ||
-        summary.linear_solver_type_used != ceres::SPARSE_SCHUR ||
-        summary.sparse_linear_algebra_library_type != ceres::CUDA_SPARSE) {
-        result.error = summary.message.empty() ? "Ceres did not run SPARSE_SCHUR with CUDA_SPARSE"
-                                                : summary.message;
+    if (summary.termination_type == ceres::FAILURE) {
+        result.error = summary.message.empty() ? "Ceres solve failed" : summary.message;
+        return result;
+    }
+    const bool valid =
+        (config == "sparse-schur-cudss" && summary.linear_solver_type_used == ceres::SPARSE_SCHUR &&
+         summary.sparse_linear_algebra_library_type == ceres::CUDA_SPARSE) ||
+        (config == "dense-schur-cuda" && summary.linear_solver_type_used == ceres::DENSE_SCHUR &&
+         summary.dense_linear_algebra_library_type == ceres::CUDA) ||
+        (config == "sparse-schur-suitesparse" && summary.linear_solver_type_used == ceres::SPARSE_SCHUR &&
+         summary.sparse_linear_algebra_library_type == ceres::SUITE_SPARSE) ||
+        (config == "iterative-schur-jacobi" && summary.linear_solver_type_used == ceres::ITERATIVE_SCHUR &&
+         summary.preconditioner_type_used == ceres::SCHUR_JACOBI);
+    if (!valid) {
+        result.error = "Ceres did not use the explicitly requested solver backend";
         return result;
     }
 #endif

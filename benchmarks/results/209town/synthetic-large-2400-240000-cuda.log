@@ -1,0 +1,12 @@
+brown cameras=2400 groups=2 points=240000 observations=1920000 max_lm=50 repeats=3 warmup=1 precision=fp32 stream=async cg_control=graph classic_threads=8 preconditioner=block-jacobi allocation=sync free_poses=all free_distortion=all
+initial rmse_px=60.796519 center_rmse=0.10478149 point_rmse=0.15586332 truth_rmse_px=0.28271913
+truth group=0 grid_rmse_px=0 intrinsics=[980, 1.02, 810, 588, -0.095, 0.023, -0.003, 0.003, -0.005]
+truth group=1 grid_rmse_px=0 intrinsics=[1050, 0.98, 790, 613, -0.068, 0.014, -0.002, -0.004, 0.003]
+initial group=0 grid_rmse_px=63.445958 intrinsics=[1029, 1.038, 822, 580, 0, 0, 0, 0, 0]
+initial group=1 grid_rmse_px=61.157806 intrinsics=[1102.5, 0.998, 802, 605, 0, 0, 0, 0, 0]
+cuda_joint_full median_ms=1299.3604 first_ms=1299.407 min_ms=1299.0958 max_ms=1299.407 rmse_px=0.25427438 center_rmse=0.00042537836 point_rmse=0.0024645927 accepted_lm=21 cg_iterations=819 device_buffers_mib=579.69448 h2d_bytes=127274940 d2h_bytes=7930440 host_checkpoints=23 cg_graph_launches=21
+cuda_joint_full group=0 grid_rmse_px=0.032811849 intrinsics=[980.00046, 1.0199947, 810.02352, 587.98474, -0.094941254, 0.022884339, -0.0029341146, 0.003005751, -0.0050001654]
+cuda_joint_full group=1 grid_rmse_px=0.02726721 intrinsics=[1050.0012, 0.97999504, 790.02111, 612.99185, -0.068000233, 0.014013285, -0.0020105763, -0.0039949128, 0.0030002832]
+cuda_joint_schur median_ms=444.97273 first_ms=445.01204 min_ms=444.914 max_ms=445.01204 rmse_px=0.25427438 center_rmse=0.00042627426 point_rmse=0.0024641714 accepted_lm=12 cg_iterations=366 device_buffers_mib=551.25819 h2d_bytes=120554944 d2h_bytes=7930152 host_checkpoints=14 cg_graph_launches=12
+cuda_joint_schur group=0 grid_rmse_px=0.03194843 intrinsics=[980.00087, 1.0199947, 810.0221, 587.98389, -0.094941131, 0.022884271, -0.0029340808, 0.0030055885, -0.0050002545]
+cuda_joint_schur group=1 grid_rmse_px=0.025677803 intrinsics=[1050.0017, 0.97999499, 790.01933, 612.99094, -0.068000084, 0.014013244, -0.0020105456, -0.0039951818, 0.0030001665]

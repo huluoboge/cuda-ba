@@ -120,10 +120,25 @@ if (!cba::solveCuda(problem, options, summary)) {
 ```sh
 ./build/cba_benchmark --scene pinhole --cameras 48 --points 5000 \
   --track 8 --seed 7 --noise 0.2 --threads 8 --steps 50 --repeats 3
+./build/cba_snapshot_benchmark --input /path/to/insightat/ba_snapshot/run_ID \
+  --report build/insightat-replay.json
 ```
 
+快照基准直接回放 InsightAT 的 v2 因子图，对照保存的 Ceres 参考解检查精度，并输出逐 case 的 CUDA 性能和能力结果。
 更多输入格式、Classic PBA 对比、FP32、CUDA Graph 和参考 Spirula 思路的 Sim3 粗修正说明，
 见 [`benchmarks/README.md`](benchmarks/README.md)。
+
+## 评测报告
+
+- [Benchmark 复现说明](benchmarks/README.md)
+- [209town 技术评测报告](benchmarks/reports/209town.md)
+- [209town 报告索引与 Release 链接](benchmarks/reports/README.md)
+- [209town 快照数据与下载说明](benchmarks/data/209town/README.md)
+
+209town 是一次包含 209 张源影像的无人机航拍数据。InsightAT 在重建过程中
+记录了 417 次可回放的 BA 调用快照。原始快照压缩包通过
+[GitHub Release 附件](https://github.com/huluoboge/cuda-ba/releases/tag/benchmark-209town-2026-11-29)
+分发，不进入 Git 历史。
 
 ## 许可
 

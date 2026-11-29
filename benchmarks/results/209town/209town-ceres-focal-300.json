@@ -1,0 +1,1635 @@
+{
+  "report_version": 1,
+  "mode": "ceres_focal",
+  "steps": 300,
+  "log": "benchmarks/results/209town/209town-ceres-focal-300.log",
+  "ceres_replay": "isat_ba_replay (InsightAT executable used at measurement time; not bundled)",
+  "cases": [
+    {
+      "id": "ba_000003",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000003/problem.isat_ba",
+      "keep": {
+        "objective": 2711.159562877706,
+        "objective_rms": 0.7600676737729468,
+        "residuals": 9386,
+        "fx_px": [
+          7158.408814173446
+        ],
+        "iterations": 25,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 2596.8170458044833,
+        "objective_rms": 0.7439068126694083,
+        "residuals": 9385,
+        "fx_px": [
+          7713.891176487638
+        ],
+        "iterations": 24,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000004",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000004/problem.isat_ba",
+      "keep": {
+        "objective": 2171.743772654188,
+        "objective_rms": 0.682597574845987,
+        "residuals": 9322,
+        "fx_px": [
+          7158.889462537809
+        ],
+        "iterations": 6,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 2046.7392178581222,
+        "objective_rms": 0.6626969922051591,
+        "residuals": 9321,
+        "fx_px": [
+          7741.116851681158
+        ],
+        "iterations": 31,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000005",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000005/problem.isat_ba",
+      "keep": {
+        "objective": 7153.474908628508,
+        "objective_rms": 0.9880201430301744,
+        "residuals": 14656,
+        "fx_px": [
+          7159.266173075612
+        ],
+        "iterations": 19,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 7123.662320072775,
+        "objective_rms": 0.9859928116589709,
+        "residuals": 14655,
+        "fx_px": [
+          7323.150167279883
+        ],
+        "iterations": 19,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000006",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000006/problem.isat_ba",
+      "keep": {
+        "objective": 5649.873867894332,
+        "objective_rms": 0.8836903418637628,
+        "residuals": 14470,
+        "fx_px": [
+          7159.890190887175
+        ],
+        "iterations": 9,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 5569.380145104626,
+        "objective_rms": 0.8774031123671873,
+        "residuals": 14469,
+        "fx_px": [
+          7432.713260448586
+        ],
+        "iterations": 18,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000007",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000007/problem.isat_ba",
+      "keep": {
+        "objective": 10971.762513122343,
+        "objective_rms": 1.0825647480811031,
+        "residuals": 18724,
+        "fx_px": [
+          7160.722047447133
+        ],
+        "iterations": 14,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 10888.9104307887,
+        "objective_rms": 1.0784983671068933,
+        "residuals": 18723,
+        "fx_px": [
+          7366.134858407525
+        ],
+        "iterations": 15,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000008",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000008/problem.isat_ba",
+      "keep": {
+        "objective": 9973.833272778129,
+        "objective_rms": 1.0334848562208947,
+        "residuals": 18676,
+        "fx_px": [
+          7161.553893451204
+        ],
+        "iterations": 5,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 9889.851213023998,
+        "objective_rms": 1.0291521165691273,
+        "residuals": 18675,
+        "fx_px": [
+          7368.281387164276
+        ],
+        "iterations": 15,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000009",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000009/problem.isat_ba",
+      "keep": {
+        "objective": 7838.106348168346,
+        "objective_rms": 0.9223196723759599,
+        "residuals": 18428,
+        "fx_px": [
+          7162.333408553512
+        ],
+        "iterations": 7,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 7763.977289341523,
+        "objective_rms": 0.9179727895565634,
+        "residuals": 18427,
+        "fx_px": [
+          7358.065314991168
+        ],
+        "iterations": 15,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000010",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000010/problem.isat_ba",
+      "keep": {
+        "objective": 20057.162912922886,
+        "objective_rms": 1.1844378912974343,
+        "residuals": 28594,
+        "fx_px": [
+          7161.354305154598
+        ],
+        "iterations": 13,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 20017.877774589466,
+        "objective_rms": 1.1832980594620401,
+        "residuals": 28593,
+        "fx_px": [
+          7083.615341385938
+        ],
+        "iterations": 14,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000011",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000011/problem.isat_ba",
+      "keep": {
+        "objective": 19553.73107342582,
+        "objective_rms": 1.169806151659471,
+        "residuals": 28578,
+        "fx_px": [
+          7160.383332010497
+        ],
+        "iterations": 4,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 19515.1192464375,
+        "objective_rms": 1.1686710477320608,
+        "residuals": 28577,
+        "fx_px": [
+          7083.579376618227
+        ],
+        "iterations": 10,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000012",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000012/problem.isat_ba",
+      "keep": {
+        "objective": 33401.304989585115,
+        "objective_rms": 1.2976740354080358,
+        "residuals": 39670,
+        "fx_px": [
+          7160.3964168490575
+        ],
+        "iterations": 16,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 33401.30080394122,
+        "objective_rms": 1.2976903102693154,
+        "residuals": 39669,
+        "fx_px": [
+          7160.966842219421
+        ],
+        "iterations": 16,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000013",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000013/problem.isat_ba",
+      "keep": {
+        "objective": 20925.92857539376,
+        "objective_rms": 1.0431100847403147,
+        "residuals": 38464,
+        "fx_px": [
+          7160.104286017732
+        ],
+        "iterations": 5,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 20924.104770123664,
+        "objective_rms": 1.0430781867082133,
+        "residuals": 38463,
+        "fx_px": [
+          7148.558053138572
+        ],
+        "iterations": 6,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000014",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000014/problem.isat_ba",
+      "keep": {
+        "objective": 20024.81857297047,
+        "objective_rms": 1.0219992682618173,
+        "residuals": 38344,
+        "fx_px": [
+          7159.730547363677
+        ],
+        "iterations": 3,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 20020.727249027772,
+        "objective_rms": 1.02190818485027,
+        "residuals": 38343,
+        "fx_px": [
+          7141.2141769789
+        ],
+        "iterations": 7,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000015",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000015/problem.isat_ba",
+      "keep": {
+        "objective": 39584.46453845903,
+        "objective_rms": 1.27385758554557,
+        "residuals": 48788,
+        "fx_px": [
+          7187.179951233456
+        ],
+        "iterations": 15,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 36926.06719654379,
+        "objective_rms": 1.2303522533031843,
+        "residuals": 48787,
+        "fx_px": [
+          7355.89172378447
+        ],
+        "iterations": 17,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000016",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000016/problem.isat_ba",
+      "keep": {
+        "objective": 34323.887463188345,
+        "objective_rms": 1.188513267539884,
+        "residuals": 48598,
+        "fx_px": [
+          7210.392212330849
+        ],
+        "iterations": 6,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 32404.832568325626,
+        "objective_rms": 1.1548222921048013,
+        "residuals": 48597,
+        "fx_px": [
+          7354.153892112745
+        ],
+        "iterations": 16,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000017",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000017/problem.isat_ba",
+      "keep": {
+        "objective": 26085.362415808282,
+        "objective_rms": 1.0462522773079463,
+        "residuals": 47660,
+        "fx_px": [
+          7228.134267962753
+        ],
+        "iterations": 5,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 24921.6031630256,
+        "objective_rms": 1.0226582428047175,
+        "residuals": 47659,
+        "fx_px": [
+          7342.874872324196
+        ],
+        "iterations": 10,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000018",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000018/problem.isat_ba",
+      "keep": {
+        "objective": 55394.73455523551,
+        "objective_rms": 1.3434285487897875,
+        "residuals": 61386,
+        "fx_px": [
+          7247.542606933292
+        ],
+        "iterations": 17,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 54270.42455056855,
+        "objective_rms": 1.3297361551300746,
+        "residuals": 61385,
+        "fx_px": [
+          7344.7418894572165
+        ],
+        "iterations": 17,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000019",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000019/problem.isat_ba",
+      "keep": {
+        "objective": 42117.245051558246,
+        "objective_rms": 1.177258333125528,
+        "residuals": 60778,
+        "fx_px": [
+          7262.938327202077
+        ],
+        "iterations": 7,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 41405.16731921347,
+        "objective_rms": 1.1672735380725967,
+        "residuals": 60777,
+        "fx_px": [
+          7340.449608243545
+        ],
+        "iterations": 11,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000020",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000020/problem.isat_ba",
+      "keep": {
+        "objective": 32397.361752560562,
+        "objective_rms": 1.0427395347991901,
+        "residuals": 59592,
+        "fx_px": [
+          7274.626834265677
+        ],
+        "iterations": 5,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 31977.467189402683,
+        "objective_rms": 1.0359688382964614,
+        "residuals": 59591,
+        "fx_px": [
+          7335.065693145069
+        ],
+        "iterations": 7,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000021",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000021/problem.isat_ba",
+      "keep": {
+        "objective": 27993.37322689341,
+        "objective_rms": 0.8958712606825854,
+        "residuals": 69758,
+        "fx_px": [
+          7289.070093482772
+        ],
+        "iterations": 13,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 27569.965706897834,
+        "objective_rms": 0.8890766682596073,
+        "residuals": 69757,
+        "fx_px": [
+          7333.454068611996
+        ],
+        "iterations": 12,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000022",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000022/problem.isat_ba",
+      "keep": {
+        "objective": 21278.84152113716,
+        "objective_rms": 0.783763525122389,
+        "residuals": 69280,
+        "fx_px": [
+          7299.725273409765
+        ],
+        "iterations": 5,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 21046.194305086694,
+        "objective_rms": 0.7794728279744985,
+        "residuals": 69279,
+        "fx_px": [
+          7332.638521817662
+        ],
+        "iterations": 6,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000023",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000023/problem.isat_ba",
+      "keep": {
+        "objective": 19375.2185582399,
+        "objective_rms": 0.7492698222422585,
+        "residuals": 69024,
+        "fx_px": [
+          7307.434357377057
+        ],
+        "iterations": 5,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 19252.70535704266,
+        "objective_rms": 0.7469025881243609,
+        "residuals": 69023,
+        "fx_px": [
+          7331.438478216529
+        ],
+        "iterations": 6,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000024",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000024/problem.isat_ba",
+      "keep": {
+        "objective": 37681.964893820346,
+        "objective_rms": 0.9319915725556959,
+        "residuals": 86764,
+        "fx_px": [
+          7327.392696501555
+        ],
+        "iterations": 15,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 37161.912257795564,
+        "objective_rms": 0.9255433068815507,
+        "residuals": 86763,
+        "fx_px": [
+          7359.662196620676
+        ],
+        "iterations": 14,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000025",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000025/problem.isat_ba",
+      "keep": {
+        "objective": 26380.651264173102,
+        "objective_rms": 0.7837204376739061,
+        "residuals": 85900,
+        "fx_px": [
+          7339.320303030154
+        ],
+        "iterations": 5,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 26193.08593875434,
+        "objective_rms": 0.7809339035801982,
+        "residuals": 85899,
+        "fx_px": [
+          7358.801156485885
+        ],
+        "iterations": 6,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000026",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000026/problem.isat_ba",
+      "keep": {
+        "objective": 25083.668133251533,
+        "objective_rms": 0.7650408752049385,
+        "residuals": 85714,
+        "fx_px": [
+          7346.5493953910345
+        ],
+        "iterations": 5,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 25014.462823185815,
+        "objective_rms": 0.763989237097608,
+        "residuals": 85713,
+        "fx_px": [
+          7358.435519174885
+        ],
+        "iterations": 6,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000027",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000027/problem.isat_ba",
+      "keep": {
+        "objective": 42494.87458127335,
+        "objective_rms": 0.9038397780396822,
+        "residuals": 104036,
+        "fx_px": [
+          7356.047723476558
+        ],
+        "iterations": 19,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 42390.26153589966,
+        "objective_rms": 0.9027309035741427,
+        "residuals": 104035,
+        "fx_px": [
+          7368.587639375598
+        ],
+        "iterations": 19,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000028",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000028/problem.isat_ba",
+      "keep": {
+        "objective": 30474.55377804919,
+        "objective_rms": 0.7698288729845774,
+        "residuals": 102844,
+        "fx_px": [
+          7361.253037007443
+        ],
+        "iterations": 4,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 30441.60043174233,
+        "objective_rms": 0.7694162778292845,
+        "residuals": 102843,
+        "fx_px": [
+          7368.30474392233
+        ],
+        "iterations": 5,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000029",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000029/problem.isat_ba",
+      "keep": {
+        "objective": 30354.72645127792,
+        "objective_rms": 0.7683736536098768,
+        "residuals": 102828,
+        "fx_px": [
+          7364.283645750419
+        ],
+        "iterations": 4,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 30343.435552571118,
+        "objective_rms": 0.7682344717696675,
+        "residuals": 102827,
+        "fx_px": [
+          7368.421609996538
+        ],
+        "iterations": 5,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000030",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000030/problem.isat_ba",
+      "keep": {
+        "objective": 30347.25860999452,
+        "objective_rms": 0.7682791305137098,
+        "residuals": 102828,
+        "fx_px": [
+          7366.04586721852
+        ],
+        "iterations": 4,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 30343.433132773695,
+        "objective_rms": 0.7682344411374764,
+        "residuals": 102827,
+        "fx_px": [
+          7368.455758612291
+        ],
+        "iterations": 5,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000031",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000031/problem.isat_ba",
+      "keep": {
+        "objective": 49079.78129762939,
+        "objective_rms": 0.902777930790278,
+        "residuals": 120440,
+        "fx_px": [
+          7372.001036503107
+        ],
+        "iterations": 12,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 49041.41529712929,
+        "objective_rms": 0.9024287543576088,
+        "residuals": 120439,
+        "fx_px": [
+          7378.9338634130045
+        ],
+        "iterations": 12,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000032",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000032/problem.isat_ba",
+      "keep": {
+        "objective": 35701.426645816166,
+        "objective_rms": 0.7741244064467848,
+        "residuals": 119150,
+        "fx_px": [
+          7375.319683290431
+        ],
+        "iterations": 4,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 35688.85845859424,
+        "objective_rms": 0.773991382602439,
+        "residuals": 119149,
+        "fx_px": [
+          7379.309087956475
+        ],
+        "iterations": 5,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000033",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000033/problem.isat_ba",
+      "keep": {
+        "objective": 35474.19087584496,
+        "objective_rms": 0.77177346484515,
+        "residuals": 119114,
+        "fx_px": [
+          7377.145881126378
+        ],
+        "iterations": 4,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 35470.36965135656,
+        "objective_rms": 0.7717351360970477,
+        "residuals": 119113,
+        "fx_px": [
+          7379.34960018963
+        ],
+        "iterations": 5,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000034",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000034/problem.isat_ba",
+      "keep": {
+        "objective": 35438.76062755295,
+        "objective_rms": 0.7714073887148218,
+        "residuals": 119108,
+        "fx_px": [
+          7378.170374415547
+        ],
+        "iterations": 4,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 35437.5762782737,
+        "objective_rms": 0.7713977367779912,
+        "residuals": 119107,
+        "fx_px": [
+          7379.220609769129
+        ],
+        "iterations": 4,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000035",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000035/problem.isat_ba",
+      "keep": {
+        "objective": 35408.99393987487,
+        "objective_rms": 0.7710962978788138,
+        "residuals": 119104,
+        "fx_px": [
+          7378.739661212877
+        ],
+        "iterations": 3,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 35408.474354165795,
+        "objective_rms": 0.7710938774564231,
+        "residuals": 119103,
+        "fx_px": [
+          7379.524128328237
+        ],
+        "iterations": 4,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000036",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000036/problem.isat_ba",
+      "keep": {
+        "objective": 35408.66905570538,
+        "objective_rms": 0.7710927603940241,
+        "residuals": 119104,
+        "fx_px": [
+          7379.085035689464
+        ],
+        "iterations": 3,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 35408.46851737746,
+        "objective_rms": 0.7710938139022596,
+        "residuals": 119103,
+        "fx_px": [
+          7379.572594234024
+        ],
+        "iterations": 4,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000037",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000037/problem.isat_ba",
+      "keep": {
+        "objective": 61540.666759204316,
+        "objective_rms": 0.953094721814449,
+        "residuals": 135494,
+        "fx_px": [
+          7409.191825571615
+        ],
+        "iterations": 16,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 60946.41011136171,
+        "objective_rms": 0.9484853631392463,
+        "residuals": 135493,
+        "fx_px": [
+          7418.562245739668
+        ],
+        "iterations": 16,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000038",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000038/problem.isat_ba",
+      "keep": {
+        "objective": 46255.04521996561,
+        "objective_rms": 0.830707602000947,
+        "residuals": 134058,
+        "fx_px": [
+          7414.823580770796
+        ],
+        "iterations": 4,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 46233.83531433133,
+        "objective_rms": 0.8305202203994839,
+        "residuals": 134057,
+        "fx_px": [
+          7416.651556175472
+        ],
+        "iterations": 5,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000039",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000039/problem.isat_ba",
+      "keep": {
+        "objective": 81000.84607397919,
+        "objective_rms": 1.0350763623753019,
+        "residuals": 151208,
+        "fx_px": [
+          7431.726663824809
+        ],
+        "iterations": 16,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 80829.44449431867,
+        "objective_rms": 1.033984066503762,
+        "residuals": 151207,
+        "fx_px": [
+          7435.10504150155
+        ],
+        "iterations": 16,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000040",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000040/problem.isat_ba",
+      "keep": {
+        "objective": 60180.83050719018,
+        "objective_rms": 0.8977031502808335,
+        "residuals": 149356,
+        "fx_px": [
+          7434.829303509772
+        ],
+        "iterations": 5,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 60175.02920503354,
+        "objective_rms": 0.8976628860316678,
+        "residuals": 149355,
+        "fx_px": [
+          7435.456225399193
+        ],
+        "iterations": 5,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    },
+    {
+      "id": "ba_000041",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000041/problem.isat_ba",
+      "keep": {
+        "objective": 58367.492890467416,
+        "objective_rms": 0.8849287502362583,
+        "residuals": 149068,
+        "fx_px": [
+          7435.596182973703
+        ],
+        "iterations": 4,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      },
+      "off": {
+        "objective": 58367.130972818566,
+        "objective_rms": 0.8849289748664501,
+        "residuals": 149067,
+        "fx_px": [
+          7435.750469224117
+        ],
+        "iterations": 4,
+        "solver": "DENSE_SCHUR",
+        "library": "CUDA",
+        "threads": 24,
+        "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "id": "ba_000003",
+      "run_id": "run_20261129_095516_54481",
+      "group": 0,
+      "initial_fx_px": 7157.95049582851,
+      "samples": [
+        {
+          "id": "ba_000003",
+          "fixed_fx_px": 6442.155446245659,
+          "delta_percent": -10,
+          "result": {
+            "objective": 3441.4164751837016,
+            "objective_rms": 0.8563799209651182,
+            "residuals": 9385,
+            "fx_px": [
+              6442.155446245659
+            ],
+            "iterations": 26,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000003",
+          "fixed_fx_px": 6800.052971037084,
+          "delta_percent": -5,
+          "result": {
+            "objective": 2959.314555040067,
+            "objective_rms": 0.794133331045804,
+            "residuals": 9385,
+            "fx_px": [
+              6800.052971037084
+            ],
+            "iterations": 20,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000003",
+          "fixed_fx_px": 7157.95049582851,
+          "delta_percent": 0,
+          "result": {
+            "objective": 2711.263276756255,
+            "objective_rms": 0.760122705058952,
+            "residuals": 9385,
+            "fx_px": [
+              7157.95049582851
+            ],
+            "iterations": 26,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000003",
+          "fixed_fx_px": 7372.689010703365,
+          "delta_percent": 3,
+          "result": {
+            "objective": 2636.3651888543977,
+            "objective_rms": 0.7495500605759485,
+            "residuals": 9385,
+            "fx_px": [
+              7372.689010703365
+            ],
+            "iterations": 25,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000003",
+          "fixed_fx_px": 7515.848020619936,
+          "delta_percent": 5,
+          "result": {
+            "objective": 2609.3348870943328,
+            "objective_rms": 0.7456976419939233,
+            "residuals": 9385,
+            "fx_px": [
+              7515.848020619936
+            ],
+            "iterations": 26,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000003",
+          "fixed_fx_px": 7730.586535494791,
+          "delta_percent": 8,
+          "result": {
+            "objective": 2596.8960367688965,
+            "objective_rms": 0.7439181268029563,
+            "residuals": 9385,
+            "fx_px": [
+              7730.586535494791
+            ],
+            "iterations": 28,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000003",
+          "fixed_fx_px": 7873.7455454113615,
+          "delta_percent": 10,
+          "result": {
+            "objective": 2603.8179392907305,
+            "objective_rms": 0.7449089061656947,
+            "residuals": 9385,
+            "fx_px": [
+              7873.7455454113615
+            ],
+            "iterations": 24,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000003",
+          "fixed_fx_px": 8016.904555327932,
+          "delta_percent": 12,
+          "result": {
+            "objective": 2620.8155961813613,
+            "objective_rms": 0.7473363242198424,
+            "residuals": 9385,
+            "fx_px": [
+              8016.904555327932
+            ],
+            "iterations": 26,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000003",
+          "fixed_fx_px": 8231.643070202785,
+          "delta_percent": 15,
+          "result": {
+            "objective": 2662.855717594318,
+            "objective_rms": 0.7533064346355739,
+            "residuals": 9385,
+            "fx_px": [
+              8231.643070202785
+            ],
+            "iterations": 25,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000003",
+          "fixed_fx_px": 8589.54059499421,
+          "delta_percent": 20,
+          "result": {
+            "objective": 2767.8990393286945,
+            "objective_rms": 0.7680207996607227,
+            "residuals": 9385,
+            "fx_px": [
+              8589.54059499421
+            ],
+            "iterations": 23,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ba_000004",
+      "run_id": "run_20261129_095516_54481",
+      "group": 0,
+      "initial_fx_px": 7158.408814173446,
+      "samples": [
+        {
+          "id": "ba_000004",
+          "fixed_fx_px": 6442.567932756102,
+          "delta_percent": -10,
+          "result": {
+            "objective": 2914.373111041267,
+            "objective_rms": 0.7907811702007962,
+            "residuals": 9321,
+            "fx_px": [
+              6442.567932756102
+            ],
+            "iterations": 13,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000004",
+          "fixed_fx_px": 6800.488373464774,
+          "delta_percent": -5,
+          "result": {
+            "objective": 2428.922313464456,
+            "objective_rms": 0.7219224643377522,
+            "residuals": 9321,
+            "fx_px": [
+              6800.488373464774
+            ],
+            "iterations": 11,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000004",
+          "fixed_fx_px": 7158.408814173446,
+          "delta_percent": 0,
+          "result": {
+            "objective": 2171.8599908872184,
+            "objective_rms": 0.682652454902622,
+            "residuals": 9321,
+            "fx_px": [
+              7158.408814173446
+            ],
+            "iterations": 6,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000004",
+          "fixed_fx_px": 7373.16107859865,
+          "delta_percent": 3,
+          "result": {
+            "objective": 2092.3934943804115,
+            "objective_rms": 0.670047242701646,
+            "residuals": 9321,
+            "fx_px": [
+              7373.16107859865
+            ],
+            "iterations": 11,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000004",
+          "fixed_fx_px": 7516.329254882119,
+          "delta_percent": 5,
+          "result": {
+            "objective": 2062.8504428324836,
+            "objective_rms": 0.6653001405177672,
+            "residuals": 9321,
+            "fx_px": [
+              7516.329254882119
+            ],
+            "iterations": 12,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000004",
+          "fixed_fx_px": 7731.081519307323,
+          "delta_percent": 8,
+          "result": {
+            "objective": 2046.7711506657724,
+            "objective_rms": 0.6627021618166216,
+            "residuals": 9321,
+            "fx_px": [
+              7731.081519307323
+            ],
+            "iterations": 13,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000004",
+          "fixed_fx_px": 7874.249695590792,
+          "delta_percent": 10,
+          "result": {
+            "objective": 2051.61986047398,
+            "objective_rms": 0.6634866534559926,
+            "residuals": 9321,
+            "fx_px": [
+              7874.249695590792
+            ],
+            "iterations": 14,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000004",
+          "fixed_fx_px": 8017.4178718742605,
+          "delta_percent": 12,
+          "result": {
+            "objective": 2066.8062721740453,
+            "objective_rms": 0.6659377420725708,
+            "residuals": 9321,
+            "fx_px": [
+              8017.4178718742605
+            ],
+            "iterations": 15,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000004",
+          "fixed_fx_px": 8232.170136299463,
+          "delta_percent": 15,
+          "result": {
+            "objective": 2105.813289031267,
+            "objective_rms": 0.6721925191158713,
+            "residuals": 9321,
+            "fx_px": [
+              8232.170136299463
+            ],
+            "iterations": 17,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        },
+        {
+          "id": "ba_000004",
+          "fixed_fx_px": 8590.090577008135,
+          "delta_percent": 20,
+          "result": {
+            "objective": 2204.6063764390105,
+            "objective_rms": 0.6877795734430718,
+            "residuals": 9321,
+            "fx_px": [
+              8590.090577008135
+            ],
+            "iterations": 21,
+            "solver": "DENSE_SCHUR",
+            "library": "CUDA",
+            "threads": 24,
+            "version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)"
+          }
+        }
+      ]
+    }
+  ]
+}

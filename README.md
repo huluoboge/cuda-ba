@@ -135,11 +135,28 @@ iterations, and the number of conjugate gradient iterations.
 ```sh
 ./build/cba_benchmark --scene pinhole --cameras 48 --points 5000 \
   --track 8 --seed 7 --noise 0.2 --threads 8 --steps 50 --repeats 3
+./build/cba_snapshot_benchmark --input /path/to/insightat/ba_snapshot/run_ID \
+  --report build/insightat-replay.json
 ```
 
+The snapshot benchmark replays InsightAT v2 factor graphs and reports CUDA
+performance, supported constraints and accuracy against the saved Ceres reference.
 For the input format, Classic PBA comparisons, FP32, CUDA Graph and the
 Spirula-inspired Sim3 coarse correction, see
 [`benchmarks/README.md`](benchmarks/README.md) (in Chinese).
+
+## Evaluation reports
+
+- [Benchmark reproduction guide](benchmarks/README.md)
+- [209town technical evaluation report](benchmarks/reports/209town.md)
+- [209town report index and release links](benchmarks/reports/README.md)
+- [209town snapshot data and download instructions](benchmarks/data/209town/README.md)
+
+The 209town source scene is a 209-image UAV survey. InsightAT recorded 417
+individual BA calls as replayable snapshots during reconstruction. The raw
+snapshot archive is distributed as a
+[GitHub Release asset](https://github.com/huluoboge/cuda-ba/releases/tag/benchmark-209town-2026-11-29)
+and is intentionally not stored in Git history.
 
 ## License
 

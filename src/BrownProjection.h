@@ -19,8 +19,8 @@ struct Projection {
 };
 
 CBA_BROWN_HD inline bool project(const double* k, const double* q, Projection& out,
-                                 bool derivatives) {
-    if (!(q[2] > 1e-12) || !(k[Fx] > 0) || !(k[Aspect] > 0)) return false;
+                                 bool derivatives, bool algebraic = false) {
+    if (algebraic ? q[2] == 0 : !(q[2] > 1e-12) || !(k[Fx] > 0) || !(k[Aspect] > 0)) return false;
 
     const double iz = 1 / q[2];
     const double x = q[0] * iz, y = q[1] * iz;

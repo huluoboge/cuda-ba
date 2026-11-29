@@ -1,0 +1,3255 @@
+{
+  "by_kind": {
+    "global": {
+      "cases": 39,
+      "max_case_ms": 122.162119,
+      "max_device_buffer_bytes": 47182431,
+      "measured_cases": 39,
+      "median_case_ms": 63.047907,
+      "references_compared": 39,
+      "statuses": {
+        "passed": 39
+      },
+      "total_case_median_ms": 2537.176832
+    }
+  },
+  "cases": [
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 4692,
+        "points": 1564,
+        "pose_regularization": 0,
+        "poses": 3,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000003/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 2711.1348407923797,
+        "objective_rms": 0.7600642083736805,
+        "pixel_rmse": 1.0862084699395997,
+        "residuals": 9386
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7158.4086824368605,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7157.95049582851,
+          "reference_fx_px": 7158.408814173446
+        }
+      ],
+      "id": "ba_000003",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 5495.424117673978,
+        "objective_rms": 1.0821197676285332,
+        "pixel_rmse": 1.6368242600473395,
+        "residuals": 9386
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.024722085293433338,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 2711.159562877673,
+        "objective_rms": 0.7600676737729423,
+        "pixel_rmse": 1.0862845482202188,
+        "residuals": 9386,
+        "stored_objective_rms": 0.7600676737729425,
+        "stored_residuals": 9386,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 72,
+        "attempted_steps": 77,
+        "cg_graph_launches": 77,
+        "cg_iterations": 918,
+        "device_buffer_bytes": 7271206,
+        "device_to_host_bytes": 52912,
+        "host_checkpoints": 79,
+        "host_to_device_bytes": 382936,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 122.162119,
+        "max_ms": 122.162119,
+        "median_ms": 122.162119,
+        "min_ms": 122.162119,
+        "observations_per_second": 38407.97817202238,
+        "samples_ms": [
+          122.162119
+        ]
+      },
+      "worst_objective_delta_reference": -0.024722085293433338
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 4660,
+        "points": 1560,
+        "pose_regularization": 0,
+        "poses": 3,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000004/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 2171.7428148786444,
+        "objective_rms": 0.6825974243274627,
+        "pixel_rmse": 0.965416819223692,
+        "residuals": 9322
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7158.890647648394,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7158.408814173446,
+          "reference_fx_px": 7158.889462537809
+        }
+      ],
+      "id": "ba_000004",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 2305.4006342157745,
+        "objective_rms": 0.7032887213494153,
+        "pixel_rmse": 0.994707159058106,
+        "residuals": 9322
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.0009577755308782798,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 2171.7437726541752,
+        "objective_rms": 0.682597574845985,
+        "pixel_rmse": 0.9654169870193411,
+        "residuals": 9322,
+        "stored_objective_rms": 0.6825975748459862,
+        "stored_residuals": 9322,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 10,
+        "attempted_steps": 10,
+        "cg_graph_launches": 10,
+        "cg_iterations": 242,
+        "device_buffer_bytes": 7255714,
+        "device_to_host_bytes": 50640,
+        "host_checkpoints": 12,
+        "host_to_device_bytes": 380852,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 14.347374,
+        "max_ms": 14.347374,
+        "median_ms": 14.347374,
+        "min_ms": 14.347374,
+        "observations_per_second": 324798.1128811447,
+        "samples_ms": [
+          14.347374
+        ]
+      },
+      "worst_objective_delta_reference": -0.0009577755308782798
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 7327,
+        "points": 2043,
+        "pose_regularization": 0,
+        "poses": 4,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000005/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 7153.441007333565,
+        "objective_rms": 0.988017801846177,
+        "pixel_rmse": 1.4084965370872182,
+        "residuals": 14656
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7159.266818086046,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7158.889462537809,
+          "reference_fx_px": 7159.266173075611
+        }
+      ],
+      "id": "ba_000005",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 11609.507389225613,
+        "objective_rms": 1.2586766217139915,
+        "pixel_rmse": 1.979360218310895,
+        "residuals": 14656
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.033901295018949895,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 7153.474908628584,
+        "objective_rms": 0.9880201430301796,
+        "pixel_rmse": 1.4089400799544958,
+        "residuals": 14656,
+        "stored_objective_rms": 0.9880201430301755,
+        "stored_residuals": 14656,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 72,
+        "attempted_steps": 72,
+        "cg_graph_launches": 72,
+        "cg_iterations": 661,
+        "device_buffer_bytes": 8677088,
+        "device_to_host_bytes": 68184,
+        "host_checkpoints": 74,
+        "host_to_device_bytes": 567268,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 49.988686,
+        "max_ms": 49.988686,
+        "median_ms": 49.988686,
+        "min_ms": 49.988686,
+        "observations_per_second": 146573.16657613285,
+        "samples_ms": [
+          49.988686
+        ]
+      },
+      "worst_objective_delta_reference": -0.033901295018949895
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 7234,
+        "points": 2036,
+        "pose_regularization": 0,
+        "poses": 4,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000006/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 5649.87637455101,
+        "objective_rms": 0.8836905378954002,
+        "pixel_rmse": 1.250115934953833,
+        "residuals": 14470
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7159.888432508868,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7159.266173075611,
+          "reference_fx_px": 7159.890190887171
+        }
+      ],
+      "id": "ba_000006",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 6016.306645378687,
+        "objective_rms": 0.9118968471061215,
+        "pixel_rmse": 1.289706021391788,
+        "residuals": 14470
+      },
+      "kind": "global",
+      "objective_delta_reference": 0.0025066566031455295,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 5649.873867894406,
+        "objective_rms": 0.8836903418637687,
+        "pixel_rmse": 1.2501135553390983,
+        "residuals": 14470,
+        "stored_objective_rms": 0.8836903418637705,
+        "stored_residuals": 14470,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 14,
+        "attempted_steps": 14,
+        "cg_graph_launches": 14,
+        "cg_iterations": 315,
+        "device_buffer_bytes": 8635316,
+        "device_to_host_bytes": 66104,
+        "host_checkpoints": 16,
+        "host_to_device_bytes": 561528,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 20.368247,
+        "max_ms": 20.368247,
+        "median_ms": 20.368247,
+        "min_ms": 20.368247,
+        "observations_per_second": 355160.6576648447,
+        "samples_ms": [
+          20.368247
+        ]
+      },
+      "worst_objective_delta_reference": 0.0025066566031455295
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 9361,
+        "points": 2425,
+        "pose_regularization": 0,
+        "poses": 5,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000007/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 10971.742203261914,
+        "objective_rms": 1.0825637461113153,
+        "pixel_rmse": 1.6048227001174185,
+        "residuals": 18724
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7160.722091023093,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7159.890190887171,
+          "reference_fx_px": 7160.722047447133
+        }
+      ],
+      "id": "ba_000007",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 14128.859034038096,
+        "objective_rms": 1.2284832168587492,
+        "pixel_rmse": 1.8835903519912705,
+        "residuals": 18724
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.020309860299676075,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 10971.762513122214,
+        "objective_rms": 1.082564748081097,
+        "pixel_rmse": 1.604727816588865,
+        "residuals": 18724,
+        "stored_objective_rms": 1.0825647480811005,
+        "stored_residuals": 18724,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 23,
+        "attempted_steps": 23,
+        "cg_graph_launches": 23,
+        "cg_iterations": 475,
+        "device_buffer_bytes": 9775170,
+        "device_to_host_bytes": 78944,
+        "host_checkpoints": 25,
+        "host_to_device_bytes": 711976,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 32.060181,
+        "max_ms": 32.060181,
+        "median_ms": 32.060181,
+        "min_ms": 32.060181,
+        "observations_per_second": 291982.1319786061,
+        "samples_ms": [
+          32.060181
+        ]
+      },
+      "worst_objective_delta_reference": -0.020309860299676075
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 9337,
+        "points": 2423,
+        "pose_regularization": 0,
+        "poses": 5,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000008/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 9973.826246626482,
+        "objective_rms": 1.0334844921972337,
+        "pixel_rmse": 1.4781196732196664,
+        "residuals": 18676
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7161.559790180191,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7160.722047447133,
+          "reference_fx_px": 7161.553893451204
+        }
+      ],
+      "id": "ba_000008",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 10104.049617174811,
+        "objective_rms": 1.040209462961131,
+        "pixel_rmse": 1.4879133218184468,
+        "residuals": 18676
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.007026151613899856,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 9973.833272778096,
+        "objective_rms": 1.033484856220893,
+        "pixel_rmse": 1.4780847660791936,
+        "residuals": 18676,
+        "stored_objective_rms": 1.033484856220889,
+        "stored_residuals": 18676,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 11,
+        "attempted_steps": 11,
+        "cg_graph_launches": 11,
+        "cg_iterations": 370,
+        "device_buffer_bytes": 9764338,
+        "device_to_host_bytes": 78496,
+        "host_checkpoints": 13,
+        "host_to_device_bytes": 710472,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 23.930917,
+        "max_ms": 23.930917,
+        "median_ms": 23.930917,
+        "min_ms": 23.930917,
+        "observations_per_second": 390164.7396127779,
+        "samples_ms": [
+          23.930917
+        ]
+      },
+      "worst_objective_delta_reference": -0.007026151613899856
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 9213,
+        "points": 2412,
+        "pose_regularization": 0,
+        "poses": 5,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000009/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 7838.0975100531095,
+        "objective_rms": 0.9223191523798355,
+        "pixel_rmse": 1.3044276197519584,
+        "residuals": 18428
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7162.334296267521,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7161.553893451204,
+          "reference_fx_px": 7162.333408553511
+        }
+      ],
+      "id": "ba_000009",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 8333.52152529795,
+        "objective_rms": 0.9510211530147139,
+        "pixel_rmse": 1.3450199913810983,
+        "residuals": 18428
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.008838115247272071,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 7838.106348168357,
+        "objective_rms": 0.9223196723759606,
+        "pixel_rmse": 1.3044248469688966,
+        "residuals": 18428,
+        "stored_objective_rms": 0.9223196723759616,
+        "stored_residuals": 18428,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 13,
+        "attempted_steps": 13,
+        "cg_graph_launches": 13,
+        "cg_iterations": 407,
+        "device_buffer_bytes": 9707518,
+        "device_to_host_bytes": 78208,
+        "host_checkpoints": 15,
+        "host_to_device_bytes": 702764,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 26.050249,
+        "max_ms": 26.050249,
+        "median_ms": 26.050249,
+        "min_ms": 26.050249,
+        "observations_per_second": 353662.6463724013,
+        "samples_ms": [
+          26.050249
+        ]
+      },
+      "worst_objective_delta_reference": -0.008838115247272071
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 14296,
+        "points": 3853,
+        "pose_regularization": 0,
+        "poses": 6,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000010/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 20057.11453887151,
+        "objective_rms": 1.184436462977432,
+        "pixel_rmse": 1.7374428095108214,
+        "residuals": 28594
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7161.352977857523,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7162.333408553511,
+          "reference_fx_px": 7161.354305154598
+        }
+      ],
+      "id": "ba_000010",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 34990.92419332067,
+        "objective_rms": 1.564426803294543,
+        "pixel_rmse": 2.4554455296667914,
+        "residuals": 28594
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.048374051442806376,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 20057.16291292295,
+        "objective_rms": 1.184437891297436,
+        "pixel_rmse": 1.7375629117193512,
+        "residuals": 28594,
+        "stored_objective_rms": 1.1844378912974336,
+        "stored_residuals": 28594,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 26,
+        "attempted_steps": 26,
+        "cg_graph_launches": 26,
+        "cg_iterations": 580,
+        "device_buffer_bytes": 12841916,
+        "device_to_host_bytes": 124840,
+        "host_checkpoints": 28,
+        "host_to_device_bytes": 1103260,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 44.788356,
+        "max_ms": 44.788356,
+        "median_ms": 44.788356,
+        "min_ms": 44.788356,
+        "observations_per_second": 319190.1037850105,
+        "samples_ms": [
+          44.788356
+        ]
+      },
+      "worst_objective_delta_reference": -0.048374051442806376
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 14288,
+        "points": 3853,
+        "pose_regularization": 0,
+        "poses": 6,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000011/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 19553.70393582593,
+        "objective_rms": 1.1698053399028252,
+        "pixel_rmse": 1.6946218010781393,
+        "residuals": 28578
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7160.383909754595,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7161.354305154598,
+          "reference_fx_px": 7160.383332010497
+        }
+      ],
+      "id": "ba_000011",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 19637.19851628513,
+        "objective_rms": 1.1723002217621867,
+        "pixel_rmse": 1.699547344202128,
+        "residuals": 28578
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.027137599645357113,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 19553.731073425577,
+        "objective_rms": 1.1698061516594638,
+        "pixel_rmse": 1.6946692605658453,
+        "residuals": 28578,
+        "stored_objective_rms": 1.1698061516594667,
+        "stored_residuals": 28578,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 12,
+        "attempted_steps": 12,
+        "cg_graph_launches": 12,
+        "cg_iterations": 298,
+        "device_buffer_bytes": 12838844,
+        "device_to_host_bytes": 124392,
+        "host_checkpoints": 14,
+        "host_to_device_bytes": 1102812,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 23.59914,
+        "max_ms": 23.59914,
+        "median_ms": 23.59914,
+        "min_ms": 23.59914,
+        "observations_per_second": 605445.7916686794,
+        "samples_ms": [
+          23.59914
+        ]
+      },
+      "worst_objective_delta_reference": -0.027137599645357113
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 19834,
+        "points": 5475,
+        "pose_regularization": 0,
+        "poses": 7,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000012/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 33401.235036588514,
+        "objective_rms": 1.2976726765354567,
+        "pixel_rmse": 1.9772941383439362,
+        "residuals": 39670
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7160.398324693915,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7160.383332010497,
+          "reference_fx_px": 7160.3964168490575
+        }
+      ],
+      "id": "ba_000012",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 49921.4401570057,
+        "objective_rms": 1.5864538770663237,
+        "pixel_rmse": 2.465467801505959,
+        "residuals": 39670
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.0699529963749228,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 33401.30498958489,
+        "objective_rms": 1.2976740354080314,
+        "pixel_rmse": 1.9772706672969438,
+        "residuals": 39670,
+        "stored_objective_rms": 1.2976740354080356,
+        "stored_residuals": 39670,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 27,
+        "attempted_steps": 27,
+        "cg_graph_launches": 27,
+        "cg_iterations": 435,
+        "device_buffer_bytes": 16299590,
+        "device_to_host_bytes": 176880,
+        "host_checkpoints": 29,
+        "host_to_device_bytes": 1543864,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 41.332896,
+        "max_ms": 41.332896,
+        "median_ms": 41.332896,
+        "min_ms": 41.332896,
+        "observations_per_second": 479859.9159371751,
+        "samples_ms": [
+          41.332896
+        ]
+      },
+      "worst_objective_delta_reference": -0.0699529963749228
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 19231,
+        "points": 5397,
+        "pose_regularization": 0,
+        "poses": 7,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000013/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 20925.924425022542,
+        "objective_rms": 1.043109981297013,
+        "pixel_rmse": 1.475829345213934,
+        "residuals": 38464
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7160.108302421793,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7160.3964168490575,
+          "reference_fx_px": 7160.104286017731
+        }
+      ],
+      "id": "ba_000013",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 22899.32699022927,
+        "objective_rms": 1.0911868764830155,
+        "pixel_rmse": 1.5432114424569743,
+        "residuals": 38464
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.004150371227297001,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 20925.92857539377,
+        "objective_rms": 1.043110084740315,
+        "pixel_rmse": 1.4758153689470437,
+        "residuals": 38464,
+        "stored_objective_rms": 1.043110084740316,
+        "stored_residuals": 38464,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 8,
+        "attempted_steps": 8,
+        "cg_graph_launches": 8,
+        "cg_iterations": 339,
+        "device_buffer_bytes": 16003318,
+        "device_to_host_bytes": 173776,
+        "host_checkpoints": 10,
+        "host_to_device_bytes": 1503888,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 28.781141,
+        "max_ms": 28.781141,
+        "median_ms": 28.781141,
+        "min_ms": 28.781141,
+        "observations_per_second": 668180.597843567,
+        "samples_ms": [
+          28.781141
+        ]
+      },
+      "worst_objective_delta_reference": -0.004150371227297001
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 19171,
+        "points": 5396,
+        "pose_regularization": 0,
+        "poses": 7,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000014/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 20024.79547768427,
+        "objective_rms": 1.0219986789088522,
+        "pixel_rmse": 1.4453701236818457,
+        "residuals": 38344
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7159.683137807712,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7160.104286017731,
+          "reference_fx_px": 7159.730547363677
+        }
+      ],
+      "id": "ba_000014",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 20325.47985454986,
+        "objective_rms": 1.0296430527685987,
+        "pixel_rmse": 1.4561730242292725,
+        "residuals": 38344
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.023095286429452244,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 20024.8185729707,
+        "objective_rms": 1.021999268261823,
+        "pixel_rmse": 1.445369314593506,
+        "residuals": 38344,
+        "stored_objective_rms": 1.021999268261819,
+        "stored_residuals": 38344,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 7,
+        "attempted_steps": 7,
+        "cg_graph_launches": 7,
+        "cg_iterations": 314,
+        "device_buffer_bytes": 15979042,
+        "device_to_host_bytes": 173712,
+        "host_checkpoints": 9,
+        "host_to_device_bytes": 1500452,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 26.89675,
+        "max_ms": 26.89675,
+        "median_ms": 26.89675,
+        "min_ms": 26.89675,
+        "observations_per_second": 712762.6943775734,
+        "samples_ms": [
+          26.89675
+        ]
+      },
+      "worst_objective_delta_reference": -0.023095286429452244
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 24393,
+        "points": 6517,
+        "pose_regularization": 0,
+        "poses": 8,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000015/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 39584.31668363207,
+        "objective_rms": 1.2738552065040578,
+        "pixel_rmse": 1.8946155940959102,
+        "residuals": 48788
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7187.178565494689,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7159.730547363677,
+          "reference_fx_px": 7187.1799512334555
+        }
+      ],
+      "id": "ba_000015",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 87691.5794255335,
+        "objective_rms": 1.8959960857208238,
+        "pixel_rmse": 3.1366477026255657,
+        "residuals": 48788
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.1478548270315514,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 39584.4645384591,
+        "objective_rms": 1.2738575855455712,
+        "pixel_rmse": 1.8941987485199714,
+        "residuals": 48788,
+        "stored_objective_rms": 1.2738575855455678,
+        "stored_residuals": 48788,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 36,
+        "attempted_steps": 36,
+        "cg_graph_launches": 36,
+        "cg_iterations": 591,
+        "device_buffer_bytes": 18909568,
+        "device_to_host_bytes": 210616,
+        "host_checkpoints": 38,
+        "host_to_device_bytes": 1883148,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 59.826083,
+        "max_ms": 59.826083,
+        "median_ms": 59.826083,
+        "min_ms": 59.826083,
+        "observations_per_second": 407731.8583601738,
+        "samples_ms": [
+          59.826083
+        ]
+      },
+      "worst_objective_delta_reference": -0.1478548270315514
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 24298,
+        "points": 6515,
+        "pose_regularization": 0,
+        "poses": 8,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000016/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 34323.82078374426,
+        "objective_rms": 1.188512113104179,
+        "pixel_rmse": 1.6964251244928095,
+        "residuals": 48598
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7210.3939379167105,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7187.1799512334555,
+          "reference_fx_px": 7210.392212330849
+        }
+      ],
+      "id": "ba_000016",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 35392.488679663446,
+        "objective_rms": 1.206872385789413,
+        "pixel_rmse": 1.7266199341834843,
+        "residuals": 48598
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.06667944425862515,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 34323.88746318852,
+        "objective_rms": 1.188513267539887,
+        "pixel_rmse": 1.6963192967068728,
+        "residuals": 48598,
+        "stored_objective_rms": 1.1885132675398877,
+        "stored_residuals": 48598,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 18,
+        "attempted_steps": 18,
+        "cg_graph_launches": 18,
+        "cg_iterations": 464,
+        "device_buffer_bytes": 18871028,
+        "device_to_host_bytes": 209976,
+        "host_checkpoints": 20,
+        "host_to_device_bytes": 1877656,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 44.62137,
+        "max_ms": 44.62137,
+        "median_ms": 44.62137,
+        "min_ms": 44.62137,
+        "observations_per_second": 544537.2923332475,
+        "samples_ms": [
+          44.62137
+        ]
+      },
+      "worst_objective_delta_reference": -0.06667944425862515
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 23829,
+        "points": 6464,
+        "pose_regularization": 0,
+        "poses": 8,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000017/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 26085.345875192153,
+        "objective_rms": 1.046251945595859,
+        "pixel_rmse": 1.475451700715702,
+        "residuals": 47660
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7228.134437054944,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7210.392212330849,
+          "reference_fx_px": 7228.134267962753
+        }
+      ],
+      "id": "ba_000017",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 27963.379553122533,
+        "objective_rms": 1.083260251208064,
+        "pixel_rmse": 1.5319934716563794,
+        "residuals": 47660
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.01654061618319247,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 26085.362415808337,
+        "objective_rms": 1.0462522773079475,
+        "pixel_rmse": 1.4754346562102294,
+        "residuals": 47660,
+        "stored_objective_rms": 1.046252277307945,
+        "stored_residuals": 47660,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 10,
+        "attempted_steps": 10,
+        "cg_graph_launches": 10,
+        "cg_iterations": 419,
+        "device_buffer_bytes": 18647972,
+        "device_to_host_bytes": 208088,
+        "host_checkpoints": 12,
+        "host_to_device_bytes": 1847288,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 38.928378,
+        "max_ms": 38.928378,
+        "median_ms": 38.928378,
+        "min_ms": 38.928378,
+        "observations_per_second": 612124.1424443627,
+        "samples_ms": [
+          38.928378
+        ]
+      },
+      "worst_objective_delta_reference": -0.01654061618319247
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 30692,
+        "points": 7997,
+        "pose_regularization": 0,
+        "poses": 9,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000018/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 55394.607796508295,
+        "objective_rms": 1.343427011717792,
+        "pixel_rmse": 2.072862683742994,
+        "residuals": 61386
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7247.537820323952,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7228.134267962753,
+          "reference_fx_px": 7247.542606933291
+        }
+      ],
+      "id": "ba_000018",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 74101.7789094413,
+        "objective_rms": 1.5537983189879259,
+        "pixel_rmse": 2.4891828619351113,
+        "residuals": 61386
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.12675872665568022,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 55394.73455523495,
+        "objective_rms": 1.3434285487897806,
+        "pixel_rmse": 2.072752445697712,
+        "residuals": 61386,
+        "stored_objective_rms": 1.3434285487897857,
+        "stored_residuals": 61386,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 29,
+        "attempted_steps": 29,
+        "cg_graph_launches": 29,
+        "cg_iterations": 556,
+        "device_buffer_bytes": 22547282,
+        "device_to_host_bytes": 257856,
+        "host_checkpoints": 31,
+        "host_to_device_bytes": 2354968,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 60.607711,
+        "max_ms": 60.607711,
+        "median_ms": 60.607711,
+        "min_ms": 60.607711,
+        "observations_per_second": 506404.2098537593,
+        "samples_ms": [
+          60.607711
+        ]
+      },
+      "worst_objective_delta_reference": -0.12675872665568022
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 30388,
+        "points": 7991,
+        "pose_regularization": 0,
+        "poses": 9,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000019/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 42117.16971516948,
+        "objective_rms": 1.177257280226282,
+        "pixel_rmse": 1.6791190006986763,
+        "residuals": 60778
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7262.947419605188,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7247.542606933291,
+          "reference_fx_px": 7262.938327202077
+        }
+      ],
+      "id": "ba_000019",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 44265.610512208616,
+        "objective_rms": 1.2069103860642485,
+        "pixel_rmse": 1.7214576539033302,
+        "residuals": 60778
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.0753363887197338,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 42117.2450515582,
+        "objective_rms": 1.1772583331255273,
+        "pixel_rmse": 1.6790683820687398,
+        "residuals": 60778,
+        "stored_objective_rms": 1.1772583331255253,
+        "stored_residuals": 60778,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 16,
+        "attempted_steps": 16,
+        "cg_graph_launches": 16,
+        "cg_iterations": 563,
+        "device_buffer_bytes": 22424370,
+        "device_to_host_bytes": 257248,
+        "host_checkpoints": 18,
+        "host_to_device_bytes": 2337432,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 57.67849,
+        "max_ms": 57.67849,
+        "median_ms": 57.67849,
+        "min_ms": 57.67849,
+        "observations_per_second": 526851.5177841862,
+        "samples_ms": [
+          57.67849
+        ]
+      },
+      "worst_objective_delta_reference": -0.0753363887197338
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 29795,
+        "points": 7940,
+        "pose_regularization": 0,
+        "poses": 9,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000020/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 32397.3578042285,
+        "objective_rms": 1.0427394712587992,
+        "pixel_rmse": 1.4731876620823778,
+        "residuals": 59592
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7274.643166604537,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7262.938327202077,
+          "reference_fx_px": 7274.626834265678
+        }
+      ],
+      "id": "ba_000020",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 34495.953427000924,
+        "objective_rms": 1.0759822167688569,
+        "pixel_rmse": 1.521694155861298,
+        "residuals": 59592
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.003948331763240276,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 32397.361752560264,
+        "objective_rms": 1.0427395347991852,
+        "pixel_rmse": 1.4731900879290953,
+        "residuals": 59592,
+        "stored_objective_rms": 1.042739534799185,
+        "stored_residuals": 59592,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 8,
+        "attempted_steps": 8,
+        "cg_graph_launches": 8,
+        "cg_iterations": 434,
+        "device_buffer_bytes": 22152802,
+        "device_to_host_bytes": 255360,
+        "host_checkpoints": 10,
+        "host_to_device_bytes": 2300088,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 44.027461,
+        "max_ms": 44.027461,
+        "median_ms": 44.027461,
+        "min_ms": 44.027461,
+        "observations_per_second": 676736.7302874903,
+        "samples_ms": [
+          44.027461
+        ]
+      },
+      "worst_objective_delta_reference": -0.003948331763240276
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 34878,
+        "points": 8823,
+        "pose_regularization": 0,
+        "poses": 10,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000021/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 27993.138879697963,
+        "objective_rms": 0.8958675107708631,
+        "pixel_rmse": 1.3312093729311336,
+        "residuals": 69758
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7289.070457996096,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7274.626834265678,
+          "reference_fx_px": 7289.07009348277
+        }
+      ],
+      "id": "ba_000021",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 76258.53963605055,
+        "objective_rms": 1.478639247929743,
+        "pixel_rmse": 2.343043086422885,
+        "residuals": 69758
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.23434719553551986,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 27993.3732268935,
+        "objective_rms": 0.8958712606825867,
+        "pixel_rmse": 1.3312262269970496,
+        "residuals": 69758,
+        "stored_objective_rms": 0.895871260682585,
+        "stored_residuals": 69758,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 80,
+        "attempted_steps": 80,
+        "cg_graph_launches": 80,
+        "cg_iterations": 721,
+        "device_buffer_bytes": 24837793,
+        "device_to_host_bytes": 286024,
+        "host_checkpoints": 82,
+        "host_to_device_bytes": 2656000,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 92.601925,
+        "max_ms": 92.601925,
+        "median_ms": 92.601925,
+        "min_ms": 92.601925,
+        "observations_per_second": 376644.43800709327,
+        "samples_ms": [
+          92.601925
+        ]
+      },
+      "worst_objective_delta_reference": -0.23434719553551986
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 34639,
+        "points": 8806,
+        "pose_regularization": 0,
+        "poses": 10,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000022/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 21278.838756972636,
+        "objective_rms": 0.7837634742161542,
+        "pixel_rmse": 1.1077259378871942,
+        "residuals": 69280
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7299.742655789782,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7289.07009348277,
+          "reference_fx_px": 7299.725273409764
+        }
+      ],
+      "id": "ba_000022",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 22229.91366524827,
+        "objective_rms": 0.8010874837481994,
+        "pixel_rmse": 1.133887669418533,
+        "residuals": 69280
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.0027641643937386107,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 21278.84152113703,
+        "objective_rms": 0.7837635251223866,
+        "pixel_rmse": 1.1077293402772175,
+        "residuals": 69280,
+        "stored_objective_rms": 0.7837635251223898,
+        "stored_residuals": 69280,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 8,
+        "attempted_steps": 8,
+        "cg_graph_launches": 8,
+        "cg_iterations": 466,
+        "device_buffer_bytes": 24730061,
+        "device_to_host_bytes": 283176,
+        "host_checkpoints": 10,
+        "host_to_device_bytes": 2641196,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 49.510328,
+        "max_ms": 49.510328,
+        "median_ms": 49.510328,
+        "min_ms": 49.510328,
+        "observations_per_second": 699631.8020757204,
+        "samples_ms": [
+          49.510328
+        ]
+      },
+      "worst_objective_delta_reference": -0.0027641643937386107
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 34511,
+        "points": 8805,
+        "pose_regularization": 0,
+        "poses": 10,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000023/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 19375.20900282536,
+        "objective_rms": 0.7492696374808682,
+        "pixel_rmse": 1.0588332497825927,
+        "residuals": 69024
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7307.448155196531,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7299.725273409764,
+          "reference_fx_px": 7307.434357377056
+        }
+      ],
+      "id": "ba_000023",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 19920.846163811362,
+        "objective_rms": 0.7597467080411259,
+        "pixel_rmse": 1.0744595890668818,
+        "residuals": 69024
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.009555414319038391,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 19375.218558239678,
+        "objective_rms": 0.7492698222422542,
+        "pixel_rmse": 1.0588361561309856,
+        "residuals": 69024,
+        "stored_objective_rms": 0.7492698222422591,
+        "stored_residuals": 69024,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 13,
+        "attempted_steps": 13,
+        "cg_graph_launches": 13,
+        "cg_iterations": 960,
+        "device_buffer_bytes": 24679661,
+        "device_to_host_bytes": 283304,
+        "host_checkpoints": 15,
+        "host_to_device_bytes": 2633940,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 98.546192,
+        "max_ms": 98.546192,
+        "median_ms": 98.546192,
+        "min_ms": 98.546192,
+        "observations_per_second": 350201.2538444915,
+        "samples_ms": [
+          98.546192
+        ]
+      },
+      "worst_objective_delta_reference": -0.009555414319038391
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 43381,
+        "points": 10742,
+        "pose_regularization": 0,
+        "poses": 11,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000024/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 37681.725787961615,
+        "objective_rms": 0.9319886156371884,
+        "pixel_rmse": 1.403691760177693,
+        "residuals": 86764
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7327.392286825216,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7307.434357377056,
+          "reference_fx_px": 7327.392696501556
+        }
+      ],
+      "id": "ba_000024",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 49327.13880934814,
+        "objective_rms": 1.0663215287723666,
+        "pixel_rmse": 1.6603898559757286,
+        "residuals": 86764
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.23910585862904554,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 37681.964893820244,
+        "objective_rms": 0.9319915725556946,
+        "pixel_rmse": 1.4037666142785328,
+        "residuals": 86764,
+        "stored_objective_rms": 0.9319915725556973,
+        "stored_residuals": 86764,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 48,
+        "attempted_steps": 48,
+        "cg_graph_launches": 48,
+        "cg_iterations": 607,
+        "device_buffer_bytes": 29684559,
+        "device_to_host_bytes": 346512,
+        "host_checkpoints": 50,
+        "host_to_device_bytes": 3286592,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 82.243129,
+        "max_ms": 82.243129,
+        "median_ms": 82.243129,
+        "min_ms": 82.243129,
+        "observations_per_second": 527472.6354343839,
+        "samples_ms": [
+          82.243129
+        ]
+      },
+      "worst_objective_delta_reference": -0.23910585862904554
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 42949,
+        "points": 10704,
+        "pose_regularization": 0,
+        "poses": 11,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000025/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 26380.648085976172,
+        "objective_rms": 0.7837203904647234,
+        "pixel_rmse": 1.1070028859043808,
+        "residuals": 85900
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7339.34303312936,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7327.392696501556,
+          "reference_fx_px": 7339.320303030154
+        }
+      ],
+      "id": "ba_000025",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 27893.103227000156,
+        "objective_rms": 0.8058734222501552,
+        "pixel_rmse": 1.1398428447890585,
+        "residuals": 85900
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.0031781969955773093,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 26380.651264173168,
+        "objective_rms": 0.7837204376739071,
+        "pixel_rmse": 1.1070084858863005,
+        "residuals": 85900,
+        "stored_objective_rms": 0.7837204376739076,
+        "stored_residuals": 85900,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 8,
+        "attempted_steps": 8,
+        "cg_graph_launches": 8,
+        "cg_iterations": 534,
+        "device_buffer_bytes": 29486203,
+        "device_to_host_bytes": 344016,
+        "host_checkpoints": 10,
+        "host_to_device_bytes": 3259324,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 62.774316,
+        "max_ms": 62.774316,
+        "median_ms": 62.774316,
+        "min_ms": 62.774316,
+        "observations_per_second": 684181.0908779954,
+        "samples_ms": [
+          62.774316
+        ]
+      },
+      "worst_objective_delta_reference": -0.0031781969955773093
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 42856,
+        "points": 10704,
+        "pose_regularization": 0,
+        "poses": 11,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000026/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 25083.65395248213,
+        "objective_rms": 0.7650406589512847,
+        "pixel_rmse": 1.0813779456439547,
+        "residuals": 85714
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7346.562863458862,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7339.320303030154,
+          "reference_fx_px": 7346.5493953910345
+        }
+      ],
+      "id": "ba_000026",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 25454.372794698353,
+        "objective_rms": 0.7706733062723649,
+        "pixel_rmse": 1.0899092378856885,
+        "residuals": 85714
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.014180769128870452,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 25083.66813325126,
+        "objective_rms": 0.7650408752049344,
+        "pixel_rmse": 1.0813800536866764,
+        "residuals": 85714,
+        "stored_objective_rms": 0.7650408752049386,
+        "stored_residuals": 85714,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 13,
+        "attempted_steps": 13,
+        "cg_graph_launches": 13,
+        "cg_iterations": 985,
+        "device_buffer_bytes": 29449163,
+        "device_to_host_bytes": 344176,
+        "host_checkpoints": 15,
+        "host_to_device_bytes": 3254084,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 112.906042,
+        "max_ms": 112.906042,
+        "median_ms": 112.906042,
+        "min_ms": 112.906042,
+        "observations_per_second": 379572.2464524972,
+        "samples_ms": [
+          112.906042
+        ]
+      },
+      "worst_objective_delta_reference": -0.014180769128870452
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 52017,
+        "points": 12686,
+        "pose_regularization": 0,
+        "poses": 12,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000027/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 42494.69822334408,
+        "objective_rms": 0.9038379025255338,
+        "pixel_rmse": 1.3475615585924252,
+        "residuals": 104036
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7356.047765303343,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7346.5493953910345,
+          "reference_fx_px": 7356.0477234765585
+        }
+      ],
+      "id": "ba_000027",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 50850.57036976209,
+        "objective_rms": 0.9887149229427404,
+        "pixel_rmse": 1.513590762526555,
+        "residuals": 104036
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.17635792944201967,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 42494.87458127352,
+        "objective_rms": 0.9038397780396841,
+        "pixel_rmse": 1.3475327884645376,
+        "residuals": 104036,
+        "stored_objective_rms": 0.9038397780396801,
+        "stored_residuals": 104036,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 32,
+        "attempted_steps": 32,
+        "cg_graph_launches": 32,
+        "cg_iterations": 607,
+        "device_buffer_bytes": 34602141,
+        "device_to_host_bytes": 408312,
+        "host_checkpoints": 34,
+        "host_to_device_bytes": 3926608,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 86.801022,
+        "max_ms": 86.801022,
+        "median_ms": 86.801022,
+        "min_ms": 86.801022,
+        "observations_per_second": 599267.1376611211,
+        "samples_ms": [
+          86.801022
+        ]
+      },
+      "worst_objective_delta_reference": -0.17635792944201967
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 51421,
+        "points": 12620,
+        "pose_regularization": 0,
+        "poses": 12,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000028/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 30474.53459596095,
+        "objective_rms": 0.7698286307016583,
+        "pixel_rmse": 1.0884787927861084,
+        "residuals": 102844
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7361.367277003995,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7356.0477234765585,
+          "reference_fx_px": 7361.253037007442
+        }
+      ],
+      "id": "ba_000028",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 31890.372198414887,
+        "objective_rms": 0.7875086122992361,
+        "pixel_rmse": 1.1137161892318572,
+        "residuals": 102844
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.019182087959052296,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 30474.55377804891,
+        "objective_rms": 0.7698288729845738,
+        "pixel_rmse": 1.0884891528950924,
+        "residuals": 102844,
+        "stored_objective_rms": 0.769828872984574,
+        "stored_residuals": 102844,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 7,
+        "attempted_steps": 7,
+        "cg_graph_launches": 7,
+        "cg_iterations": 479,
+        "device_buffer_bytes": 34316849,
+        "device_to_host_bytes": 405400,
+        "host_checkpoints": 9,
+        "host_to_device_bytes": 3887876,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 63.047907,
+        "max_ms": 63.047907,
+        "median_ms": 63.047907,
+        "min_ms": 63.047907,
+        "observations_per_second": 815586.1541922399,
+        "samples_ms": [
+          63.047907
+        ]
+      },
+      "worst_objective_delta_reference": -0.019182087959052296
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 51413,
+        "points": 12620,
+        "pose_regularization": 0,
+        "poses": 12,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000029/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 30354.71391764555,
+        "objective_rms": 0.7683734949770209,
+        "pixel_rmse": 1.0865680881835593,
+        "residuals": 102828
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7364.365078441118,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7361.253037007442,
+          "reference_fx_px": 7364.28364575042
+        }
+      ],
+      "id": "ba_000029",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 30384.93901326028,
+        "objective_rms": 0.7687559460197964,
+        "pixel_rmse": 1.0871956539997523,
+        "residuals": 102828
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.01253363195064594,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 30354.7264512775,
+        "objective_rms": 0.7683736536098715,
+        "pixel_rmse": 1.0865727892526131,
+        "residuals": 102828,
+        "stored_objective_rms": 0.7683736536098734,
+        "stored_residuals": 102828,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 7,
+        "attempted_steps": 7,
+        "cg_graph_launches": 7,
+        "cg_iterations": 566,
+        "device_buffer_bytes": 34313777,
+        "device_to_host_bytes": 405400,
+        "host_checkpoints": 9,
+        "host_to_device_bytes": 3887428,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 73.573995,
+        "max_ms": 73.573995,
+        "median_ms": 73.573995,
+        "min_ms": 73.573995,
+        "observations_per_second": 698793.0993824652,
+        "samples_ms": [
+          73.573995
+        ]
+      },
+      "worst_objective_delta_reference": -0.01253363195064594
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 51413,
+        "points": 12620,
+        "pose_regularization": 0,
+        "poses": 12,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000030/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 30347.253746387985,
+        "objective_rms": 0.7682790689495402,
+        "pixel_rmse": 1.0864918564321315,
+        "residuals": 102828
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7366.094676487985,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7364.28364575042,
+          "reference_fx_px": 7366.045867218518
+        }
+      ],
+      "id": "ba_000030",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 30350.134248943363,
+        "objective_rms": 0.7683155298650519,
+        "pixel_rmse": 1.0865727909055993,
+        "residuals": 102828
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.00486360676586628,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 30347.25860999475,
+        "objective_rms": 0.7682791305137128,
+        "pixel_rmse": 1.0864935037595536,
+        "residuals": 102828,
+        "stored_objective_rms": 0.7682791305137091,
+        "stored_residuals": 102828,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 7,
+        "attempted_steps": 7,
+        "cg_graph_launches": 7,
+        "cg_iterations": 577,
+        "device_buffer_bytes": 34313777,
+        "device_to_host_bytes": 405400,
+        "host_checkpoints": 9,
+        "host_to_device_bytes": 3887428,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 74.972422,
+        "max_ms": 74.972422,
+        "median_ms": 74.972422,
+        "min_ms": 74.972422,
+        "observations_per_second": 685758.8247582559,
+        "samples_ms": [
+          74.972422
+        ]
+      },
+      "worst_objective_delta_reference": -0.00486360676586628
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 60219,
+        "points": 14449,
+        "pose_regularization": 0,
+        "poses": 13,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000031/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 49079.66186553128,
+        "objective_rms": 0.902776832367209,
+        "pixel_rmse": 1.3495756577716975,
+        "residuals": 120440
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7372.000589439453,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7366.045867218518,
+          "reference_fx_px": 7372.001036503123
+        }
+      ],
+      "id": "ba_000031",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 56809.81142094149,
+        "objective_rms": 0.9712729599614449,
+        "pixel_rmse": 1.4699829307491123,
+        "residuals": 120440
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.11943209779565223,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 49079.78129762907,
+        "objective_rms": 0.902777930790275,
+        "pixel_rmse": 1.3495654678048863,
+        "residuals": 120440,
+        "stored_objective_rms": 0.9027779307902758,
+        "stored_residuals": 120440,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 31,
+        "attempted_steps": 31,
+        "cg_graph_launches": 31,
+        "cg_iterations": 560,
+        "device_buffer_bytes": 39206419,
+        "device_to_host_bytes": 464800,
+        "host_checkpoints": 33,
+        "host_to_device_bytes": 4527872,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 87.971933,
+        "max_ms": 87.971933,
+        "median_ms": 87.971933,
+        "min_ms": 87.971933,
+        "observations_per_second": 684525.1428089001,
+        "samples_ms": [
+          87.971933
+        ]
+      },
+      "worst_objective_delta_reference": -0.11943209779565223
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 59574,
+        "points": 14382,
+        "pose_regularization": 0,
+        "poses": 13,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000032/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 35701.40844837703,
+        "objective_rms": 0.7741242091565798,
+        "pixel_rmse": 1.0947341526498047,
+        "residuals": 119150
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7375.40219177346,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7372.001036503123,
+          "reference_fx_px": 7375.319683290431
+        }
+      ],
+      "id": "ba_000032",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 37224.32755604632,
+        "objective_rms": 0.790462742943849,
+        "pixel_rmse": 1.1178925136173943,
+        "residuals": 119150
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.018197439225332346,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 35701.42664581625,
+        "objective_rms": 0.7741244064467858,
+        "pixel_rmse": 1.0947366924095019,
+        "residuals": 119150,
+        "stored_objective_rms": 0.7741244064467837,
+        "stored_residuals": 119150,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 7,
+        "attempted_steps": 7,
+        "cg_graph_launches": 7,
+        "cg_iterations": 509,
+        "device_buffer_bytes": 38901067,
+        "device_to_host_bytes": 461888,
+        "host_checkpoints": 9,
+        "host_to_device_bytes": 4486312,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 73.476285,
+        "max_ms": 73.476285,
+        "median_ms": 73.476285,
+        "min_ms": 73.476285,
+        "observations_per_second": 810792.2168356769,
+        "samples_ms": [
+          73.476285
+        ]
+      },
+      "worst_objective_delta_reference": -0.018197439225332346
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 59556,
+        "points": 14382,
+        "pose_regularization": 0,
+        "poses": 13,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000033/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 35474.18629418757,
+        "objective_rms": 0.7717734150060751,
+        "pixel_rmse": 1.091434561053176,
+        "residuals": 119114
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7377.194650724622,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7375.319683290431,
+          "reference_fx_px": 7377.145881126377
+        }
+      ],
+      "id": "ba_000033",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 35532.081172431885,
+        "objective_rms": 0.7724029363138073,
+        "pixel_rmse": 1.0923518762494995,
+        "residuals": 119114
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.00458165707095759,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 35474.190875844644,
+        "objective_rms": 0.7717734648451465,
+        "pixel_rmse": 1.091436019285016,
+        "residuals": 119114,
+        "stored_objective_rms": 0.7717734648451479,
+        "stored_residuals": 119114,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 7,
+        "attempted_steps": 7,
+        "cg_graph_launches": 7,
+        "cg_iterations": 530,
+        "device_buffer_bytes": 38894155,
+        "device_to_host_bytes": 461888,
+        "host_checkpoints": 9,
+        "host_to_device_bytes": 4485304,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 75.260031,
+        "max_ms": 75.260031,
+        "median_ms": 75.260031,
+        "min_ms": 75.260031,
+        "observations_per_second": 791336.3734862134,
+        "samples_ms": [
+          75.260031
+        ]
+      },
+      "worst_objective_delta_reference": -0.00458165707095759
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 59553,
+        "points": 14382,
+        "pose_regularization": 0,
+        "poses": 13,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000034/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 35438.7586769911,
+        "objective_rms": 0.7714073674855545,
+        "pixel_rmse": 1.0909353562578015,
+        "residuals": 119108
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7378.200351329041,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7377.145881126377,
+          "reference_fx_px": 7378.170374415547
+        }
+      ],
+      "id": "ba_000034",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 35448.33748792792,
+        "objective_rms": 0.7715116130399102,
+        "pixel_rmse": 1.0910913407656868,
+        "residuals": 119108
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.0019505612726788968,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 35438.76062755237,
+        "objective_rms": 0.7714073887148155,
+        "pixel_rmse": 1.0909358644117622,
+        "residuals": 119108,
+        "stored_objective_rms": 0.7714073887148237,
+        "stored_residuals": 119108,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 7,
+        "attempted_steps": 7,
+        "cg_graph_launches": 7,
+        "cg_iterations": 538,
+        "device_buffer_bytes": 38893003,
+        "device_to_host_bytes": 461888,
+        "host_checkpoints": 9,
+        "host_to_device_bytes": 4485136,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 77.36899,
+        "max_ms": 77.36899,
+        "median_ms": 77.36899,
+        "min_ms": 77.36899,
+        "observations_per_second": 769726.9926878973,
+        "samples_ms": [
+          77.36899
+        ]
+      },
+      "worst_objective_delta_reference": -0.0019505612726788968
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 59551,
+        "points": 14382,
+        "pose_regularization": 0,
+        "poses": 13,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000035/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 35408.97635546117,
+        "objective_rms": 0.7710961064122333,
+        "pixel_rmse": 1.0905000822956066,
+        "residuals": 119104
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7378.857160435801,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7378.170374415547,
+          "reference_fx_px": 7378.739661212877
+        }
+      ],
+      "id": "ba_000035",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 35422.14073882843,
+        "objective_rms": 0.7712394325189199,
+        "pixel_rmse": 1.090706412227841,
+        "residuals": 119104
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.017584414083103184,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 35408.993939875254,
+        "objective_rms": 0.7710962978788181,
+        "pixel_rmse": 1.0905014903386139,
+        "residuals": 119104,
+        "stored_objective_rms": 0.771096297878815,
+        "stored_residuals": 119104,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 7,
+        "attempted_steps": 7,
+        "cg_graph_launches": 7,
+        "cg_iterations": 574,
+        "device_buffer_bytes": 38892235,
+        "device_to_host_bytes": 461888,
+        "host_checkpoints": 9,
+        "host_to_device_bytes": 4485024,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 81.373419,
+        "max_ms": 81.373419,
+        "median_ms": 81.373419,
+        "min_ms": 81.373419,
+        "observations_per_second": 731823.7420993703,
+        "samples_ms": [
+          81.373419
+        ]
+      },
+      "worst_objective_delta_reference": -0.017584414083103184
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 59551,
+        "points": 14382,
+        "pose_regularization": 0,
+        "poses": 13,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000036/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 35408.65996642288,
+        "objective_rms": 0.7710926614255995,
+        "pixel_rmse": 1.0904974507196603,
+        "residuals": 119104
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7379.164471754676,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7378.739661212877,
+          "reference_fx_px": 7379.085035689464
+        }
+      ],
+      "id": "ba_000036",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 35408.83201045858,
+        "objective_rms": 0.771094534720612,
+        "pixel_rmse": 1.0905014920988747,
+        "residuals": 119104
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.009089281949854922,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 35408.66905570483,
+        "objective_rms": 0.7710927603940181,
+        "pixel_rmse": 1.0904980625752274,
+        "residuals": 119104,
+        "stored_objective_rms": 0.7710927603940226,
+        "stored_residuals": 119104,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 7,
+        "attempted_steps": 7,
+        "cg_graph_launches": 7,
+        "cg_iterations": 640,
+        "device_buffer_bytes": 38892235,
+        "device_to_host_bytes": 461888,
+        "host_checkpoints": 9,
+        "host_to_device_bytes": 4485024,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 89.971512,
+        "max_ms": 89.971512,
+        "median_ms": 89.971512,
+        "min_ms": 89.971512,
+        "observations_per_second": 661887.2871670757,
+        "samples_ms": [
+          89.971512
+        ]
+      },
+      "worst_objective_delta_reference": -0.009089281949854922
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 67746,
+        "points": 15680,
+        "pose_regularization": 0,
+        "poses": 14,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000037/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 61540.56144155004,
+        "objective_rms": 0.953093906274509,
+        "pixel_rmse": 1.4024859913314505,
+        "residuals": 135494
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7409.192388214333,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7379.085035689464,
+          "reference_fx_px": 7409.191825571614
+        }
+      ],
+      "id": "ba_000037",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 89386.34379633352,
+        "objective_rms": 1.148657499966216,
+        "pixel_rmse": 1.781419140705175,
+        "residuals": 135494
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.10531765424093464,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 61540.66675920428,
+        "objective_rms": 0.9530947218144487,
+        "pixel_rmse": 1.4024305545739388,
+        "residuals": 135494,
+        "stored_objective_rms": 0.9530947218144518,
+        "stored_residuals": 135494,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 30,
+        "attempted_steps": 30,
+        "cg_graph_launches": 30,
+        "cg_iterations": 767,
+        "device_buffer_bytes": 43117689,
+        "device_to_host_bytes": 504264,
+        "host_checkpoints": 32,
+        "host_to_device_bytes": 5048712,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 122.045593,
+        "max_ms": 122.045593,
+        "median_ms": 122.045593,
+        "min_ms": 122.045593,
+        "observations_per_second": 555087.6384368914,
+        "samples_ms": [
+          122.045593
+        ]
+      },
+      "worst_objective_delta_reference": -0.10531765424093464
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 67028,
+        "points": 15606,
+        "pose_regularization": 0,
+        "poses": 14,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000038/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 46255.00864171508,
+        "objective_rms": 0.8307072735412444,
+        "pixel_rmse": 1.1746084100783476,
+        "residuals": 134058
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7414.8631340137545,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7409.191825571614,
+          "reference_fx_px": 7414.823580770797
+        }
+      ],
+      "id": "ba_000038",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 48017.8755096117,
+        "objective_rms": 0.8463891755539092,
+        "pixel_rmse": 1.1969879493319213,
+        "residuals": 134058
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.03657825049594976,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 46255.04521996558,
+        "objective_rms": 0.8307076020009466,
+        "pixel_rmse": 1.1746113673739331,
+        "residuals": 134058,
+        "stored_objective_rms": 0.8307076020009486,
+        "stored_residuals": 134058,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 8,
+        "attempted_steps": 8,
+        "cg_graph_launches": 8,
+        "cg_iterations": 585,
+        "device_buffer_bytes": 42779965,
+        "device_to_host_bytes": 501192,
+        "host_checkpoints": 10,
+        "host_to_device_bytes": 5002524,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 89.304764,
+        "max_ms": 89.304764,
+        "median_ms": 89.304764,
+        "min_ms": 89.304764,
+        "observations_per_second": 750553.4643146249,
+        "samples_ms": [
+          89.304764
+        ]
+      },
+      "worst_objective_delta_reference": -0.03657825049594976
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 75603,
+        "points": 16942,
+        "pose_regularization": 0,
+        "poses": 15,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000039/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 81000.5143259705,
+        "objective_rms": 1.0350742427377282,
+        "pixel_rmse": 1.5398088081405155,
+        "residuals": 151208
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7431.726289073109,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7414.823580770797,
+          "reference_fx_px": 7431.72666382481
+        }
+      ],
+      "id": "ba_000039",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 100913.99239300465,
+        "objective_rms": 1.1553227022955115,
+        "pixel_rmse": 1.7776408078420636,
+        "residuals": 151208
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.3317480080295354,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 81000.84607397852,
+        "objective_rms": 1.0350763623752977,
+        "pixel_rmse": 1.5397203492724647,
+        "residuals": 151208,
+        "stored_objective_rms": 1.0350763623753034,
+        "stored_residuals": 151208,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 34,
+        "attempted_steps": 34,
+        "cg_graph_launches": 34,
+        "cg_iterations": 634,
+        "device_buffer_bytes": 47182431,
+        "device_to_host_bytes": 544880,
+        "host_checkpoints": 36,
+        "host_to_device_bytes": 5590488,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 111.079858,
+        "max_ms": 111.079858,
+        "median_ms": 111.079858,
+        "min_ms": 111.079858,
+        "observations_per_second": 680618.4429944085,
+        "samples_ms": [
+          111.079858
+        ]
+      },
+      "worst_objective_delta_reference": -0.3317480080295354
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 74677,
+        "points": 16862,
+        "pose_regularization": 0,
+        "poses": 15,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000040/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 60180.82448486868,
+        "objective_rms": 0.8977031053640628,
+        "pixel_rmse": 1.2695962171492858,
+        "residuals": 149356
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7434.833252445676,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7431.72666382481,
+          "reference_fx_px": 7434.829303509773
+        }
+      ],
+      "id": "ba_000040",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 62766.46862007412,
+        "objective_rms": 0.916785019778837,
+        "pixel_rmse": 1.296562775478176,
+        "residuals": 149356
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.006022320514603052,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 60180.830507189195,
+        "objective_rms": 0.8977031502808261,
+        "pixel_rmse": 1.2695944027666406,
+        "residuals": 149356,
+        "stored_objective_rms": 0.8977031502808261,
+        "stored_residuals": 149356,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 8,
+        "attempted_steps": 8,
+        "cg_graph_launches": 8,
+        "cg_iterations": 494,
+        "device_buffer_bytes": 46759555,
+        "device_to_host_bytes": 541488,
+        "host_checkpoints": 10,
+        "host_to_device_bytes": 5532172,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 81.267786,
+        "max_ms": 81.267786,
+        "median_ms": 81.267786,
+        "min_ms": 81.267786,
+        "observations_per_second": 918900.3869257617,
+        "samples_ms": [
+          81.267786
+        ]
+      },
+      "worst_objective_delta_reference": -0.006022320514603052
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 2,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 1,
+        "free_intrinsic_components": 3,
+        "huber_delta": 4.0,
+        "observations": 74533,
+        "points": 16861,
+        "pose_regularization": 0,
+        "poses": 15,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000041/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 58367.46544247888,
+        "objective_rms": 0.8849285421622445,
+        "pixel_rmse": 1.251489988682153,
+        "residuals": 149068
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7435.606915472388,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7434.829303509773,
+          "reference_fx_px": 7435.596182973703
+        }
+      ],
+      "id": "ba_000041",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 58888.36374992383,
+        "objective_rms": 0.8888685273052884,
+        "pixel_rmse": 1.257058351397211,
+        "residuals": 149068
+      },
+      "kind": "global",
+      "objective_delta_reference": -0.02744798970525153,
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 58367.49289046859,
+        "objective_rms": 0.8849287502362672,
+        "pixel_rmse": 1.251490249473837,
+        "residuals": 149068,
+        "stored_objective_rms": 0.884928750236262,
+        "stored_residuals": 149068,
+        "success": true
+      },
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 8,
+        "attempted_steps": 8,
+        "cg_graph_launches": 8,
+        "cg_iterations": 561,
+        "device_buffer_bytes": 46703011,
+        "device_to_host_bytes": 541456,
+        "host_checkpoints": 10,
+        "host_to_device_bytes": 5524020,
+        "path": "full_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 91.083834,
+        "max_ms": 91.083834,
+        "median_ms": 91.083834,
+        "min_ms": 91.083834,
+        "observations_per_second": 818290.1040375617,
+        "samples_ms": [
+          91.083834
+        ]
+      },
+      "worst_objective_delta_reference": -0.02744798970525153
+    }
+  ],
+  "cuda": {
+    "compute_major": 12,
+    "compute_minor": 0,
+    "device": 0,
+    "driver_api_version": 13010,
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "memory_bytes": 25141116928,
+    "runtime_version": 12080
+  },
+  "input": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481",
+  "kind_filter": "global",
+  "limit": 0,
+  "max_images": 15,
+  "mode": "cuda",
+  "options": {
+    "cg_control": "graph",
+    "cg_tolerance": 0.1,
+    "focal_prior": "keep",
+    "linear": "full",
+    "max_cg_iterations": 100,
+    "max_reference_excess": 0.01,
+    "precision": "fp64",
+    "repeats": 1,
+    "steps": 300,
+    "warmup": 0
+  },
+  "report_version": 1,
+  "summary": {
+    "cases": 39,
+    "max_case_ms": 122.162119,
+    "max_device_buffer_bytes": 47182431,
+    "measured_cases": 39,
+    "median_case_ms": 63.047907,
+    "references_compared": 39,
+    "statuses": {
+      "passed": 39
+    },
+    "total_case_median_ms": 2537.176832
+  }
+}

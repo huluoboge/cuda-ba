@@ -3,6 +3,7 @@
 
 #include <cmath>
 #include <cstdint>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -57,12 +58,49 @@ struct ScaleGauge {
     int32_t pose = -1;
 };
 
+struct CalibrationBounds {
+    static constexpr double infinity = std::numeric_limits<double>::infinity();
+    double lower[IntrinsicCount]{-infinity, -infinity, -infinity, -infinity, -infinity,
+                                 -infinity, -infinity, -infinity, -infinity};
+    double upper[IntrinsicCount]{infinity, infinity, infinity, infinity, infinity,
+                                 infinity, infinity, infinity, infinity};
+};
+
+struct FocalPrior {
+    uint32_t calibration;
+    // Residual: sqrt(weight) * (fx - target).
+    double target, weight;
+};
+
+struct CenterDistancePrior {
+    uint32_t first_pose, second_pose;
+    // Residual: sqrt(weight) * (distance - target) / target.
+    double target, weight;
+};
+
+// Tikhonov factors use the input poses and calibrations as their targets.
+struct PoseRegularization {
+    uint32_t pose;
+    double weight;
+};
+
+struct CalibrationRegularization {
+    uint32_t calibration;
+    double weight;
+};
+
 struct Problem {
     std::vector<Calibration> calibrations;
     std::vector<Pose> poses;
     std::vector<Point> points;
     std::vector<Observation> observations;
     ScaleGauge scale_gauge;
+    // Empty or one box per calibration. Bounds apply only to free components.
+    std::vector<CalibrationBounds> calibration_bounds;
+    std::vector<FocalPrior> focal_priors;
+    std::vector<CenterDistancePrior> center_distance_priors;
+    std::vector<PoseRegularization> pose_regularization;
+    std::vector<CalibrationRegularization> calibration_regularization;
 };
 
 enum class LinearSolver { FullPCG, SchurPCG };
@@ -85,6 +123,8 @@ struct Options {
     LinearPrecision linear_precision = LinearPrecision::Float64;
     ExecutionMode execution_mode = ExecutionMode::AsyncStream;
     CgControl cg_control = CgControl::HostBatches;
+    // Evaluate the algebraic Brown projection for any nonzero depth.
+    bool algebraic_projection = false;
 };
 
 struct Summary {
@@ -112,7 +152,7 @@ bool solveCuda(Problem& problem, const Options& options, Summary& summary);
 
 // Refines unfixed points with every pose and calibration held constant, regardless of
 // their fixed flags. Uses max_steps, initial_damping, relative_cost_tolerance,
-// huber_pixels, allocation_mode and execution_mode.
+// huber_pixels, algebraic_projection, allocation_mode and execution_mode.
 bool refinePointsCuda(Problem& problem, const Options& options, Summary& summary);
 
 // Hamilton quaternions in Eigen coefficient order [x, y, z, w].
@@ -130,6 +170,9 @@ inline void rotationFromQuaternion(const double q[4], double r[9]) {
     r[8] = 1 - 2 * (x * x + y * y);
 }
 
+#ifdef __CUDACC__
+__host__ __device__
+#endif
 inline void quaternionFromRotation(const double r[9], double q[4]) {
     const double trace = r[0] + r[4] + r[8];
     if (trace > 0) {

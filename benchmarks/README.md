@@ -1,4 +1,156 @@
-# BA 仿真基准
+# BA 基准
+
+本目录包含合成场景、InsightAT 真实快照回放、结果采集脚本和发布报告。
+
+- [209town 技术评测报告](reports/209town.md)
+- [报告索引](reports/README.md)
+- [209town 数据下载与解压说明](data/209town/README.md)
+- [209town 机器可读结果与原始日志](results/209town/README.md)
+
+209town 是 209 张影像的无人机航拍数据。InsightAT 在一次重建过程中记录了
+417 次 BA 调用；原始快照约 3.9 GiB，通过
+[GitHub Release](https://github.com/huluoboge/cuda-ba/releases/tag/benchmark-209town-2026-11-29)
+分发，不放入 Git 历史。
+
+## 回放 InsightAT 真实数据
+
+`cba_snapshot_benchmark` 读取 InsightAT 的 IDC v1 容器和 BA 因子图 schema v2。输入可为单个
+`problem.isat_ba`、单个 case 目录或含多个 case 的目录。目录内按路径顺序递归回放，可用
+`--kind two_view|global|local|fixed_pose_points` 和 `--limit N` 选取子集。
+构建此工具需要 nlohmann_json 3.7 或更新版本（Ubuntu 软件包 `nlohmann-json3-dev`）。
+关闭 Classic PBA 时仍可构建此工具。
+
+```sh
+run=benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481
+
+# 在 CPU 上验证输入和参考解
+./build/cba_snapshot_benchmark --input "$run" --check --report benchmarks/results/209town/209town-check.json
+
+# 回放整个 run，并为每个 case 预热一次、计时三次
+./build/cba_snapshot_benchmark --input "$run" --linear schur --precision fp32 \
+  --cg-control graph --warmup 1 --repeats 3 --report benchmarks/results/209town/209town-fp32-graph.json
+
+# 单独回放局部窗口或某个 case
+./build/cba_snapshot_benchmark --input "$run" --kind local --limit 5
+./build/cba_snapshot_benchmark --input "$run/ba_000417/problem.isat_ba"
+```
+
+- **能力**覆盖共享 Brown–Conrady 内参、逐参数固定掩码、固定位姿与点、内参上下界、观测噪声和二维 Huber 损失，以及焦距、相机中心距离和两种 Tikhonov 因子。求解继承快照里的规范约束。位姿和内参都固定时，自动走逐点精化。报告按 BA 类型统计状态，并列出每个 case 使用的约束和求解路径。
+- **效果**由 CPU 对输入、CUDA 输出和保存的 Ceres 解独立重算。报告含完整目标函数、按标量残差计算的 `objective_rms`、按二维观测距离计算的未加权 `pixel_rmse`，以及 CUDA 输出与参考解的目标函数差。CUDA 输出检查固定量和上下界。默认容许在参考目标函数上增加 1%，可用 `--max-reference-excess` 调整。没有成功参考解的 case 仍检查 CUDA 目标函数和约束。
+- **性能**报告每个 case 的多次计时、中位耗时、迭代轮数、求解器设备缓冲和传输字节数。计时从调用 `solveCuda` 到参数回传，包含打包、CUDA 内存分配和求解，快照读取、初值复制及 CPU 指标计算在计时之外。快照保存了 Ceres 的解和误差，未记录 Ceres 耗时。
+- **自动评测**使用 `--report FILE.json` 保存逐 case 和分类汇总。批量回放遇到不支持、读取失败、求解失败或精度未达门槛的 case 会继续，最后返回 1。命令行或环境级错误返回 2。schema v1 和未识别的因子或损失会返回 `unsupported`。
+
+### Markdown 报告和 Ceres 对照
+
+已有 CUDA JSON 时，可以直接生成 Markdown 和耗时图。报告脚本使用 Python 3、NumPy 和 Matplotlib 3.6+。将 Markdown 和同名的 `-assets` 目录一起保留，图片会通过相对路径显示。
+
+```sh
+python3 benchmarks/snapshot_report.py \
+  --cuda-report benchmarks/results/209town/209town-fp32-graph.json \
+  --cuda-report benchmarks/results/209town/209town-fp32-host.json \
+  --cuda-report benchmarks/results/209town/209town-fp64-graph.json \
+  --cuda-report benchmarks/results/209town/209town-fp64-host.json \
+  --output benchmarks/reports/209town.md
+```
+
+提供已编译的 InsightAT `isat_ba_replay` 可采集原生 Ceres 计时。每种 BA 类型内按影像数、点数和观测数排序，等间距取样，`--per-kind 0` 回放所有可计时 case。采集脚本需要 `stdbuf`，会保留回放日志，校验初始代价、残差维数和最终误差，并报告实际 Ceres 后端及线程数。
+
+```sh
+replay=/path/to/InsightAT/build/isat_ba_replay
+python3 benchmarks/collect_ceres_timing.py \
+  --cuda-report benchmarks/results/209town/209town-fp32-graph.json --ceres-replay "$replay" \
+  --per-kind 0 --warmup 1 --repeats 3 \
+  --output benchmarks/results/209town/209town-ceres-all.json
+
+./benchmarks/regenerate_209town_report.sh
+```
+
+Ceres 时间来自原生 `ceres::Solve` 的 Total，涵盖预处理和求解。CUDA 时间涵盖打包、分配、求解和结果回传。报告分别展示完整 CUDA 分布和同一批配对 case 的分布，并标明两个计时范围。提供 FP32/FP64、Host/Graph 四种 Schur 配置时，还会按 BA 类型对同一快照做成对比较，分别汇总控制方式和数值精度的影响。
+
+### 少影像焦距先验消融
+
+用 `--max-images` 选小图组，用 `--focal-prior keep|off` 保留或移除焦距先验。两次运行使用相同初值和其余约束。测试记录每组焦距，关闭先验时按修改后的目标函数检查下降。Ceres 消融工具在临时快照副本中求解和采集最终内参。可对单个 case 固定不同的焦距值，观察其余变量重新优化后的代价变化。
+
+```sh
+for prior in keep off; do
+  ./build/cba_snapshot_benchmark --input "$run" --kind global --max-images 15 \
+    --linear schur --precision fp64 --cg-control graph --steps 300 \
+    --focal-prior "$prior" --warmup 0 --repeats 1 \
+    --report "benchmarks/results/209town/focal-schur-$prior.json"
+done
+python3 benchmarks/collect_ceres_focal.py --ceres-replay "$replay" \
+  --keep benchmarks/results/209town/focal-schur-keep.json \
+  --off benchmarks/results/209town/focal-schur-off.json \
+  --profile ba_000004 --output benchmarks/results/209town/ceres-focal-sample.json
+
+python3 benchmarks/snapshot_report.py \
+  --cuda-report benchmarks/results/209town/209town-fp32-graph.json \
+  --focal-report benchmarks/results/209town/focal-schur-keep.json \
+  --focal-report benchmarks/results/209town/focal-schur-off.json \
+  --ceres-focal-report benchmarks/results/209town/ceres-focal-sample.json \
+  --output benchmarks/reports/209town-focal-ablation.md
+```
+
+`--linear full` 的 FullPCG 在完整阻尼正规方程上迭代，隐式应用 Gauss–Newton Hessian。`--linear schur` 的 SchurPCG 先消去点，在位姿和共享内参的隐式 Schur 补上迭代，再回代三维点。相机和内参都固定的 case 自动使用独立逐点 LM。
+
+诊断固定迭代预算下的差距时，可以用 `--cg-tolerance` 和 `--max-cg-iterations` 跑同一批无先验 case，将额外 JSON 逐个作为 `--tuning-report` 加入 Markdown。报告将每个 case 的最终目标函数与同一步数上限的 Ceres 结果配对。
+
+### 报告随仓库维护
+
+209town 的原始 BA 快照解压到 `benchmarks/data/209town/`，跑出的 JSON 和原始日志放在 `benchmarks/results/209town/`，可发布的 Markdown 与图表放在 `benchmarks/reports/`。原始快照通过 GitHub Release 分发，不进入 Git 历史；结果 JSON、日志、报告和图表可以随仓库保存。这些是数据与实验记录，不放在 CMake 的 `build/` 目录。已保存的报告可以直接用仓库中的结果文件重建：
+
+```sh
+./benchmarks/regenerate_209town_report.sh
+```
+
+脚本读取 `benchmarks/results/209town/`，更新 `benchmarks/reports/209town.md` 和同目录下的 `209town-assets/`。生成后应检查报告、图表、结果 JSON 和原始日志；输入快照按照 [数据下载说明](data/209town/README.md) 获取。
+
+### 规模扩展评测
+
+真实快照报告按 BA 任务和观测数分档，还单独按影像数呈现全局 BA 的耗时分布，逐条列出 200 张及以上的全局 BA。每个快照记录一次 BA 调用及这次问题的影像数、点数、观测数。cuda-ba 和 InsightAT Ceres 回放同一个快照后，才能直接比较该快照的两个耗时。使用 `--per-kind 0` 回放全部快照。只需抽样时，可使用 `--per-kind 16 --scale-by observations`，按各任务内部的观测数排序并选取样本。
+
+```sh
+cmake -S . -B build/scaling -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CUDA_ARCHITECTURES=120 -DCBA_ENABLE_CERES=ON -DCBA_ENABLE_CLASSIC_PBA=ON
+cmake --build build/scaling --parallel --target cba_benchmark
+
+python3 benchmarks/synthetic_scaling.py --benchmark build/scaling/cba_benchmark \
+  --warmup 1 --repeats 3 --threads 8 --output benchmarks/results/209town/synthetic.json
+python3 benchmarks/collect_ceres_timing.py \
+  --cuda-report benchmarks/results/209town/209town-fp32-graph.json --ceres-replay "$replay" \
+  --scale-by observations --per-kind 0 --output benchmarks/results/209town/209town-ceres-all.json
+./benchmarks/regenerate_209town_report.sh
+```
+
+`snapshot_report.py` 输出可独立阅读的中文技术评测报告：开头汇总核心结论，随后说明 BA 目标、数据范围、求解器、软硬件、计时边界和评价指标，再按表格与图呈现真实快照质量、耗时分布、Ceres 对比、规模扩展和焦距先验消融。报告把 209town 的真实快照与单独生成的合成压力测试明确分开，并在附录链接机器可读结果和原始日志。
+
+快照保存 BA 输入、原始参考解和残差指标。Ceres 的基准耗时取自 InsightAT 的 `isat_ba_replay` 重新调用求解器时打印的 `Total`。快照 v2 不保存原始耗时和后端选择。默认回放按 InsightAT 当前配置选择后端。
+
+对照 InsightAT 的稀疏路径时，可以从现有的 Unix Makefiles 构建生成一个局部回放程序。该程序与原回放链接同一份 InsightAT 求解库，将切换门限设为 1，触发 `SPARSE_SCHUR`，再由 InsightAT 选择稀疏库。`--require-backend` 检查每次运行实际使用 cuDSS。`--case-id` 可多次指定要对照的快照。生成报告时将稀疏结果传给 `--ceres-sparse-report`。
+
+```sh
+python3 benchmarks/build_insight_sparse_replay.py --insight-build "$insightat_build" \
+  --output build/scaling/isat_ba_replay_sparse
+python3 benchmarks/collect_ceres_timing.py --cuda-report benchmarks/results/209town/209town-fp32-graph.json \
+  --ceres-replay build/scaling/isat_ba_replay_sparse --case-id ba_000407 \
+  --require-backend SPARSE_SCHUR:CUDA_SPARSE \
+  --output benchmarks/results/209town/209town-ceres-sparse.json
+```
+
+合成压力测试默认从 300 张影像和 3 万点逐次翻倍到 4,800 张影像和 48 万点，每点 8 条观测。它是单独生成的 Brown BA 负载，209town 数据仍为 209 张影像；合成规模用于观察求解器随规模扩大的趋势。每档生成同一初值与观测，运行 CUDA FullPCG、SchurPCG，以及下列显式 Ceres 配置：`DENSE_SCHUR + CUDA`（GPU 稠密 Cholesky）、`SPARSE_SCHUR + CUDA_SPARSE`（cuDSS 稀疏 Cholesky）、`SPARSE_SCHUR + SuiteSparse`（CPU CHOLMOD）和 `ITERATIVE_SCHUR + SCHUR_JACOBI`（Ceres PCG）。所有 Ceres 配置均用 double 参数、显式 LM/收敛和线性迭代上限、指定 CPU 线程数；不读取 InsightAT 运行时配置，也不依赖 Ceres 的默认后端。`cba_benchmark --solver ceres|compare` 必须显式传 `--ceres-config`。扩展脚本支持多次指定 `--tier CAMERAS:POINTS`，以及只测 CUDA 的 `--without-ceres`。报告对照终点像素 RMSE，并生成耗时、吞吐量和 CUDA 设备缓冲曲线。要生成独立的合成规模报告，可只传 `--scaling-report` 和 `--output` 给报告脚本。
+
+合成规模压力测试的完整配置矩阵、各档耗时、精度和未完成路径记录在[209town 技术评测报告第 6 节](reports/209town.md)；逐例数据和原始日志保存在 `benchmarks/results/209town/`。
+
+### 209town 实测
+
+`run_20261129_095516_54481` 的 417 个 case 均通过 CPU 参考解验证和两种 CUDA 配置的效果检查。测试使用 RTX 5090 D v2、驱动 590.48.01、CUDA 12.8.93 和 Release 构建。两种配置均使用 Schur、50 步上限、每例预热一次并计时三次。用上述命令复现 FP32 Graph，将 `--precision fp32 --cg-control graph` 改为 `--precision fp64 --cg-control host` 即可复现 FP64 host。
+
+- 全部 case 的中位耗时合计为 **15.40 s（FP32 Graph）**和 **22.14 s（FP64 host）**。峰值求解器设备缓冲分别为 **105.95 MiB** 和 **156.87 MiB**。
+- 按类型取各 case 耗时中位数，FP32 Graph / FP64 host 分别为两视图 **3.70 / 5.65 ms**（2 例），全局 **45.01 / 60.35 ms**（248 例），局部 **12.19 / 28.92 ms**（108 例），固定相机逐点精化 **10.58 / 10.17 ms**（59 例）。
+- 全部计时样本中，CUDA 目标函数最大高出参考 **0.0021%**。全局 case `ba_000414` 有 351,823 条观测，FP32 Graph 耗时 **136.12 ms**，最终像素 RMSE **1.30809 px**。固定相机 case `ba_000417` 有 1,132,936 条观测，逐点精化耗时 **18.50 ms**，最终像素 RMSE **1.01959 px**。
+- 这轮实测覆盖共享内参、局部固定变量、内参上下界、Huber、焦距和距离先验。观测噪声加权及 Tikhonov 因子由 `./build/cba_snapshot_test --cuda` 的小型数据验证。
+
+## 仿真场景
 
 `cba_benchmark` 生成有视野重叠的相机网格、不同深度的三维点和带噪声的像素观测。初始位姿、三维点和可动内参经过扰动。两台已知位姿的相机固定坐标系和尺度。各求解器收到同一输入。
 

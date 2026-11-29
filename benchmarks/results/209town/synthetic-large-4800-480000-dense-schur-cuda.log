@@ -1,0 +1,9 @@
+brown cameras=4800 groups=2 points=480000 observations=3840000 max_lm=50 repeats=3 warmup=1 precision=fp32 stream=async cg_control=graph classic_threads=8 preconditioner=block-jacobi allocation=sync free_poses=all free_distortion=all
+initial rmse_px=60.873098 center_rmse=0.10317662 point_rmse=0.15600671 truth_rmse_px=0.28282758
+truth group=0 grid_rmse_px=0 intrinsics=[980, 1.02, 810, 588, -0.095, 0.023, -0.003, 0.003, -0.005]
+truth group=1 grid_rmse_px=0 intrinsics=[1050, 0.98, 790, 613, -0.068, 0.014, -0.002, -0.004, 0.003]
+initial group=0 grid_rmse_px=63.445958 intrinsics=[1029, 1.038, 822, 580, 0, 0, 0, 0, 0]
+initial group=1 grid_rmse_px=61.157806 intrinsics=[1102.5, 0.998, 802, 605, 0, 0, 0, 0, 0]
+ceres_dense-schur-cuda median_ms=59006.76 first_ms=59087.847 min_ms=58989.207 max_ms=59087.847 rmse_px=0.25435229 center_rmse=0.00039376553 point_rmse=0.0024914728 accepted_lm=7
+ceres_dense-schur-cuda group=0 grid_rmse_px=0.025425938 intrinsics=[979.99517, 1.0200029, 809.98896, 587.98039, -0.095021842, 0.023038371, -0.0030203233, 0.0029993421, -0.0050037425]
+ceres_dense-schur-cuda group=1 grid_rmse_px=0.022876689 intrinsics=[1049.9964, 0.98000083, 789.98596, 612.98539, -0.068015899, 0.014019247, -0.0020062106, -0.0040007558, 0.0029966545]

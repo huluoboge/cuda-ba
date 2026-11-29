@@ -1,0 +1,219 @@
+{
+  "by_kind": {
+    "global": {
+      "cases": 2,
+      "max_case_ms": 107.417751,
+      "max_device_buffer_bytes": 6958122,
+      "measured_cases": 2,
+      "median_case_ms": 73.0810085,
+      "references_compared": 2,
+      "statuses": {
+        "passed": 2
+      },
+      "total_case_median_ms": 146.162017
+    }
+  },
+  "cases": [
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 0,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 4692,
+        "points": 1564,
+        "pose_regularization": 0,
+        "poses": 3,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000003/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 2596.7940025921707,
+        "objective_rms": 0.7439035120825069,
+        "pixel_rmse": 1.0690360698519568,
+        "residuals": 9385
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7713.744287162264,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7157.95049582851,
+          "reference_fx_px": 7158.408814173446
+        }
+      ],
+      "id": "ba_000003",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 5495.424117673978,
+        "objective_rms": 1.0821774176521552,
+        "pixel_rmse": 1.6368242600473395,
+        "residuals": 9385
+      },
+      "kind": "global",
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 2711.159562877673,
+        "objective_rms": 0.7600676737729423,
+        "pixel_rmse": 1.0862845482202188,
+        "residuals": 9386,
+        "stored_objective_rms": 0.7600676737729425,
+        "stored_residuals": 9386,
+        "success": true
+      },
+      "removed_focal_priors": 1,
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 47,
+        "attempted_steps": 50,
+        "cg_graph_launches": 50,
+        "cg_iterations": 703,
+        "device_buffer_bytes": 6958122,
+        "device_to_host_bytes": 52048,
+        "host_checkpoints": 52,
+        "host_to_device_bytes": 370316,
+        "path": "schur_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 107.417751,
+        "max_ms": 107.417751,
+        "median_ms": 107.417751,
+        "min_ms": 107.417751,
+        "observations_per_second": 43679.93144820171,
+        "samples_ms": [
+          107.417751
+        ]
+      }
+    },
+    {
+      "capabilities": {
+        "bounded_intrinsic_components": 1,
+        "calibration_regularization": 0,
+        "calibrations": 1,
+        "center_distance_priors": 1,
+        "fixed_points": 0,
+        "fixed_poses": 1,
+        "focal_priors": 0,
+        "free_intrinsic_components": 2,
+        "huber_delta": 4.0,
+        "observations": 4660,
+        "points": 1560,
+        "pose_regularization": 0,
+        "poses": 3,
+        "shared_calibrations": 1,
+        "weighted_observations": 0
+      },
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000004/problem.isat_ba",
+      "final": {
+        "nonpositive_depth_observations": 0,
+        "objective": 2049.2279267050917,
+        "objective_rms": 0.6630997691705732,
+        "pixel_rmse": 0.9376374093515335,
+        "residuals": 9321
+      },
+      "focal_lengths": [
+        {
+          "final_fx_px": 7675.701600125238,
+          "free": true,
+          "group": 0,
+          "initial_fx_px": 7158.408814173446,
+          "reference_fx_px": 7158.889462537809
+        }
+      ],
+      "id": "ba_000004",
+      "initial": {
+        "nonpositive_depth_observations": 0,
+        "objective": 2305.4006342157745,
+        "objective_rms": 0.7033264463713734,
+        "pixel_rmse": 0.994707159058106,
+        "residuals": 9321
+      },
+      "kind": "global",
+      "reference": {
+        "is_ceres": true,
+        "nonpositive_depth_observations": 0,
+        "objective": 2171.7437726541752,
+        "objective_rms": 0.682597574845985,
+        "pixel_rmse": 0.9654169870193411,
+        "residuals": 9322,
+        "stored_objective_rms": 0.6825975748459862,
+        "stored_residuals": 9322,
+        "success": true
+      },
+      "removed_focal_priors": 1,
+      "run_id": "run_20261129_095516_54481",
+      "solver": {
+        "accepted_steps": 36,
+        "attempted_steps": 50,
+        "cg_graph_launches": 50,
+        "cg_iterations": 709,
+        "device_buffer_bytes": 6943510,
+        "device_to_host_bytes": 51920,
+        "host_checkpoints": 52,
+        "host_to_device_bytes": 368344,
+        "path": "schur_pcg"
+      },
+      "stage": "incremental_global_ba",
+      "status": "passed",
+      "timing": {
+        "first_ms": 38.744266,
+        "max_ms": 38.744266,
+        "median_ms": 38.744266,
+        "min_ms": 38.744266,
+        "observations_per_second": 120275.8622398473,
+        "samples_ms": [
+          38.744266
+        ]
+      }
+    }
+  ],
+  "cuda": {
+    "compute_major": 12,
+    "compute_minor": 0,
+    "device": 0,
+    "driver_api_version": 13010,
+    "gpu": "NVIDIA GeForce RTX 5090 D v2",
+    "memory_bytes": 25141116928,
+    "runtime_version": 12080
+  },
+  "input": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481",
+  "kind_filter": "global",
+  "limit": 0,
+  "max_images": 3,
+  "mode": "cuda",
+  "options": {
+    "cg_control": "graph",
+    "cg_tolerance": 0.001,
+    "focal_prior": "off",
+    "linear": "schur",
+    "max_cg_iterations": 300,
+    "max_reference_excess": 0.01,
+    "precision": "fp64",
+    "repeats": 1,
+    "steps": 50,
+    "warmup": 0
+  },
+  "report_version": 1,
+  "summary": {
+    "cases": 2,
+    "max_case_ms": 107.417751,
+    "max_device_buffer_bytes": 6958122,
+    "measured_cases": 2,
+    "median_case_ms": 73.0810085,
+    "references_compared": 2,
+    "statuses": {
+      "passed": 2
+    },
+    "total_case_median_ms": 146.162017
+  }
+}

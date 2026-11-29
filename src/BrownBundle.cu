@@ -120,6 +120,28 @@ struct Inputs {
     int nobs;
 };
 
+enum class PriorType { Intrinsic, CenterDistance, Rotation, Center };
+
+struct PriorColumns {
+    int offset = -1, first = 0, width = 0;
+    size_t gram_offset = 0;
+};
+
+struct PriorRow {
+    PriorType type;
+    uint32_t a, b;
+    int component;
+    double target, scale;
+    double reference_quaternion[4]{};
+    PriorColumns columns[2]{};
+};
+
+template<class Real>
+struct PriorJacobian {
+    double residual;
+    Real values[2][3]{};
+};
+
 struct Adjacency {
     std::vector<Block> blocks;
     std::vector<Tile> tiles;
@@ -219,6 +241,71 @@ struct Adjacency {
         }
     }
 };
+
+std::vector<PriorRow> cameraPriors(const Problem& problem, const HostLayout& layout,
+                                  const Adjacency& adjacency) {
+    if (problem.focal_priors.empty() && problem.center_distance_priors.empty() &&
+        problem.pose_regularization.empty() && problem.calibration_regularization.empty()) return {};
+    std::vector<const Block*> by_column(layout.camera_columns);
+    for (int i = 0; i < adjacency.camera_blocks; ++i) {
+        const Block& b = adjacency.blocks[i];
+        by_column[b.offset] = &b;
+    }
+    auto columns = [&](int offset, int first, int width) -> PriorColumns {
+        if (offset < 0) return {};
+        return {offset + first, first, width, by_column[offset]->gram_offset};
+    };
+    auto centers = [&](uint32_t pose) {
+        const CameraSlot& c = layout.camera[pose];
+        return columns(c.pose, 3, c.pose_width - 3);
+    };
+    auto intrinsic = [&](uint32_t calibration, int parameter, double target, double weight) {
+        PriorRow row{PriorType::Intrinsic, calibration, 0, parameter, target, std::sqrt(weight)};
+        const GroupSlot& group = layout.group[calibration];
+        for (int j = 0; j < group.width; ++j)
+            if (group.index[j] == parameter) row.columns[0] = columns(group.offset, j, 1);
+        return row;
+    };
+    std::vector<PriorRow> rows;
+    for (const auto& prior : problem.focal_priors)
+        if (prior.weight > 0) rows.push_back(intrinsic(prior.calibration, Fx, prior.target, prior.weight));
+    for (const auto& prior : problem.center_distance_priors) {
+        if (prior.weight == 0) continue;
+        PriorRow row{PriorType::CenterDistance, prior.first_pose, prior.second_pose, 0,
+                     prior.target, std::sqrt(prior.weight) / prior.target};
+        row.columns[0] = centers(row.a);
+        row.columns[1] = centers(row.b);
+        rows.push_back(row);
+    }
+    for (const auto& prior : problem.pose_regularization) {
+        if (prior.weight == 0 || problem.poses[prior.pose].fixed) continue;
+        const auto& pose = problem.poses[prior.pose];
+        double q[4];
+        quaternionFromRotation(pose.rotation, q);
+        const double scale = std::sqrt(prior.weight);
+        for (int k = 0; k < 4; ++k) {
+            PriorRow row{PriorType::Rotation, prior.pose, 0, k, q[k], scale};
+            std::copy_n(q, 4, row.reference_quaternion);
+            row.columns[0] = columns(layout.pose[prior.pose], 0, 3);
+            rows.push_back(row);
+        }
+        for (int k = 0; k < 3; ++k) {
+            PriorRow row{PriorType::Center, prior.pose, 0, k, pose.center[k], scale};
+            row.columns[0] = centers(prior.pose);
+            rows.push_back(row);
+        }
+    }
+    for (const auto& prior : problem.calibration_regularization) {
+        if (prior.weight == 0) continue;
+        const auto& group = layout.group[prior.calibration];
+        for (int j = 0; j < group.width; ++j) {
+            const int k = group.index[j];
+            rows.push_back(intrinsic(prior.calibration, k,
+                                     problem.calibrations[prior.calibration].values[k], prior.weight));
+        }
+    }
+    return rows;
+}
 
 void check(cudaError_t status) {
     if (status != cudaSuccess) throw std::runtime_error(cudaGetErrorString(status));
@@ -372,7 +459,7 @@ __device__ void gaugeTangent(const double* anchor, const double* center, double 
 }
 
 template<class Real>
-__global__ void evaluate(Inputs b, double huber, DeviceJacobian<Real> jacobian, Pixel<Real>* residual,
+__global__ void evaluate(Inputs b, double huber, bool algebraic, DeviceJacobian<Real> jacobian, Pixel<Real>* residual,
                          double* costs) {
     const int i = blockIdx.x * blockDim.x + threadIdx.x;
     if (i >= b.nobs) return;
@@ -383,7 +470,7 @@ __global__ void evaluate(Inputs b, double huber, DeviceJacobian<Real> jacobian, 
     double xyz[3];
     cameraPoint(pose, point.xyz, xyz);
     Projection projection;
-    if (!project(calibration.values, xyz, projection, residual != nullptr)) {
+    if (!project(calibration.values, xyz, projection, residual != nullptr, algebraic)) {
         costs[i] = CUDART_INF;
         return;
     }
@@ -527,6 +614,109 @@ __global__ void reduceTiles(const Block* blocks, const Real* partial, Real* out)
 __device__ int packed(int row, int col) { return row * (row + 1) / 2 + col; }
 
 template<class Real>
+__device__ void priorCenterJacobian(Inputs input, uint32_t pose, const PriorColumns& columns,
+                                    const double (&gradient)[3], Real (&result)[3]) {
+    if (columns.width == 0) return;
+    if (int(pose) == input.layout.gauge_pose) {
+        double e[2][3];
+        gaugeTangent(input.poses[input.layout.gauge_anchor].center, input.poses[pose].center, e);
+        for (int t = 0; t < 2; ++t)
+            result[t] = Real(e[t][0] * gradient[0] + e[t][1] * gradient[1] + e[t][2] * gradient[2]);
+    } else {
+        for (int k = 0; k < 3; ++k) result[k] = Real(gradient[k]);
+    }
+}
+
+template<class Real>
+__global__ void evaluatePriors(Inputs input, const PriorRow* rows, int count, double* cost,
+                               PriorJacobian<Real>* jacobian) {
+    const int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= count) return;
+    const PriorRow& row = rows[i];
+    PriorJacobian<Real> j{};
+    double value = 0;
+    switch (row.type) {
+    case PriorType::Intrinsic:
+        value = input.calibrations[row.a].values[row.component];
+        j.values[0][0] = Real(row.scale);
+        break;
+    case PriorType::CenterDistance: {
+        const double* a = input.poses[row.a].center;
+        const double* b = input.poses[row.b].center;
+        double d[3]{a[0] - b[0], a[1] - b[1], a[2] - b[2]};
+        value = norm3d(d[0], d[1], d[2]);
+        if (jacobian && value > 0) {
+            for (double& v : d) v *= row.scale / value;
+            priorCenterJacobian(input, row.a, row.columns[0], d, j.values[0]);
+            for (double& v : d) v = -v;
+            priorCenterJacobian(input, row.b, row.columns[1], d, j.values[1]);
+        }
+        break;
+    }
+    case PriorType::Rotation: {
+        double q[4], dot = 0;
+        quaternionFromRotation(input.poses[row.a].rotation, q);
+        for (int k = 0; k < 4; ++k) dot += q[k] * row.reference_quaternion[k];
+        if (dot < 0)
+            for (double& v : q) v = -v;
+        value = q[row.component];
+        if (jacobian) {
+            // Derivative of exp(step / 2) * q for a left SO(3) perturbation.
+            const double dq[4][3]{{q[3], q[2], -q[1]}, {-q[2], q[3], q[0]},
+                                   {q[1], -q[0], q[3]}, {-q[0], -q[1], -q[2]}};
+            for (int k = 0; k < 3; ++k) j.values[0][k] = Real(0.5 * row.scale * dq[row.component][k]);
+        }
+        break;
+    }
+    case PriorType::Center: {
+        value = input.poses[row.a].center[row.component];
+        if (jacobian) {
+            double d[3]{};
+            d[row.component] = row.scale;
+            priorCenterJacobian(input, row.a, row.columns[0], d, j.values[0]);
+        }
+        break;
+    }
+    }
+    j.residual = row.scale * (value - row.target);
+    cost[i] = 0.5 * j.residual * j.residual;
+    if (jacobian) jacobian[i] = j;
+}
+
+template<class Real>
+__global__ void priorGram(const PriorRow* rows, const PriorJacobian<Real>* jacobian, int count,
+                          double* gram) {
+    const int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= count) return;
+    for (int b = 0; b < 2; ++b) {
+        const auto& c = rows[i].columns[b];
+        const auto& values = jacobian[i].values[b];
+        for (int r = 0; r < c.width; ++r)
+            for (int k = 0; k <= r; ++k)
+                atomicAdd(gram + c.gram_offset + packed(c.first + r, c.first + k),
+                          double(values[r]) * values[k]);
+    }
+}
+
+template<class Real>
+__global__ void addPriorNormal(const PriorRow* rows, const PriorJacobian<Real>* jacobian, int count,
+                                const Real* step, Real* output) {
+    const int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= count) return;
+    const auto& row = rows[i];
+    const auto& j = jacobian[i];
+    Real value = step ? 0 : Real(j.residual);
+    if (step) {
+        for (int b = 0; b < 2; ++b)
+            for (int k = 0; k < row.columns[b].width; ++k)
+                value += j.values[b][k] * step[row.columns[b].offset + k];
+    }
+    for (int b = 0; b < 2; ++b)
+        for (int k = 0; k < row.columns[b].width; ++k)
+            atomicAdd(output + row.columns[b].offset + k, j.values[b][k] * value);
+}
+
+template<class Real>
 __global__ void blockGramTile(const Tile* tiles, const Block* blocks, const int* adjacency,
                               DeviceJacobian<Real> jac, double* partial) {
     const Tile t = tiles[blockIdx.x];
@@ -608,7 +798,7 @@ __device__ void solvePointBlock(const double* l, double (&v)[3]) {
 
 // Cost of one point's track; with h and g, also its 3x3 Gauss-Newton system.
 __device__ double pointSystem(const Inputs& b, const int* edges, int begin, int end,
-                              const double* xyz, double huber, double* h, double* g) {
+                              const double* xyz, double huber, bool algebraic, double* h, double* g) {
     double cost = 0;
     if (h) {
         for (int k = 0; k < kPointGram; ++k) h[k] = 0;
@@ -620,7 +810,7 @@ __device__ double pointSystem(const Inputs& b, const int* edges, int begin, int 
         double q[3];
         cameraPoint(pose, xyz, q);
         Projection projection;
-        if (!project(b.calibrations[pose.calibration].values, q, projection, h != nullptr))
+        if (!project(b.calibrations[pose.calibration].values, q, projection, h != nullptr, algebraic))
             return CUDART_INF;
         const double inv_scale = 1 / o.scale;
         const double x = (projection.pixel[0] - o.u) * inv_scale;
@@ -666,14 +856,14 @@ __device__ bool factorPoint(const double* h, double lambda, double* l) {
 
 // Independent LM per point with every camera held constant.
 __global__ void refinePointTracks(Inputs b, const int* ids, const int* ranges, const int* edges, int n,
-                                  double huber, int max_steps, double damping, double tolerance,
+                                  double huber, bool algebraic, int max_steps, double damping, double tolerance,
                                   int* steps) {
     const int t = blockIdx.x * blockDim.x + threadIdx.x;
     if (t >= n) return;
     const int begin = ranges[t], end = ranges[t + 1];
     Point& point = b.points[ids[t]];
     double xyz[3]{point.xyz[0], point.xyz[1], point.xyz[2]}, h[kPointGram], g[3];
-    double cost = pointSystem(b, edges, begin, end, xyz, huber, h, g);
+    double cost = pointSystem(b, edges, begin, end, xyz, huber, algebraic, h, g);
     int accepted = 0, attempted = 0;
     while (isfinite(cost) && cost > 0 && attempted < max_steps &&
            g[0] * g[0] + g[1] * g[1] + g[2] * g[2] > 1e-24) {
@@ -683,7 +873,7 @@ __global__ void refinePointTracks(Inputs b, const int* ids, const int* ranges, c
             double v[3]{-g[0], -g[1], -g[2]};
             solvePointBlock(l, v);
             for (int k = 0; k < 3; ++k) trial[k] = xyz[k] + v[k];
-            trial_cost = pointSystem(b, edges, begin, end, trial, huber, nullptr, nullptr);
+            trial_cost = pointSystem(b, edges, begin, end, trial, huber, algebraic, nullptr, nullptr);
         }
         if (trial_cost < cost) {
             const double relative = 1 - trial_cost / cost;
@@ -691,7 +881,7 @@ __global__ void refinePointTracks(Inputs b, const int* ids, const int* ranges, c
             ++accepted;
             damping = fmax(1e-12, damping / 3);
             if (relative <= tolerance) break;
-            cost = pointSystem(b, edges, begin, end, xyz, huber, h, g);
+            cost = pointSystem(b, edges, begin, end, xyz, huber, algebraic, h, g);
         } else if (damping >= 1e12) {
             break;
         } else {
@@ -965,7 +1155,53 @@ __global__ void cgDirection(int n, const Cg<Real>* state, const Real* z, Real* p
 }
 
 template<class Real>
-__global__ void trialParameters(Inputs accepted, Inputs trial, int npoints, const Real* delta) {
+__global__ void activateBounds(Inputs state, const CalibrationBounds* bounds, Real* rhs,
+                               uint8_t* active) {
+    const int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= state.layout.groups) return;
+    const GroupSlot& g = state.layout.group[i];
+    for (int j = 0; j < g.width; ++j) {
+        const int k = g.index[j], col = g.offset + j;
+        const double x = state.calibrations[i].values[k];
+        const double lower = bounds[i].lower[k], upper = bounds[i].upper[k];
+        const bool blocked = lower == upper || (x <= lower && rhs[col] < 0) ||
+                             (x >= upper && rhs[col] > 0);
+        active[col] = blocked;
+        if (blocked) rhs[col] = 0;
+    }
+}
+
+template<class Real>
+__global__ void zeroActiveBounds(const GroupSlot* groups, int count, const uint8_t* active,
+                                 Real* vector) {
+    const int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= count) return;
+    const GroupSlot& g = groups[i];
+    for (int j = 0; j < g.width; ++j)
+        if (active[g.offset + j]) vector[g.offset + j] = 0;
+}
+
+__device__ double boundedValue(double x, const CalibrationBounds& bounds, int k) {
+    return isfinite(x) ? fmin(bounds.upper[k], fmax(bounds.lower[k], x)) : x;
+}
+
+template<class Real>
+__global__ void projectCalibrationStep(Inputs state, const CalibrationBounds* bounds, Real* delta) {
+    const int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= state.layout.groups) return;
+    const GroupSlot& g = state.layout.group[i];
+    for (int j = 0; j < g.width; ++j) {
+        const int k = g.index[j], col = g.offset + j;
+        const double x = state.calibrations[i].values[k];
+        const double trial = x + delta[col];
+        const double clipped = boundedValue(trial, bounds[i], k);
+        if (clipped != trial) delta[col] = Real(clipped - x);
+    }
+}
+
+template<class Real>
+__global__ void trialParameters(Inputs accepted, Inputs trial, int npoints, const Real* delta,
+                                const CalibrationBounds* bounds) {
     const int i = blockIdx.x * blockDim.x + threadIdx.x;
     const Layout& l = accepted.layout;
     if (i < l.poses) {
@@ -995,7 +1231,12 @@ __global__ void trialParameters(Inputs accepted, Inputs trial, int npoints, cons
     if (i < l.groups) {
         Calibration c = accepted.calibrations[i];
         const GroupSlot& g = l.group[i];
-        for (int j = 0; j < g.width; ++j) c.values[g.index[j]] += delta[g.offset + j];
+        for (int j = 0; j < g.width; ++j) {
+            const int k = g.index[j];
+            double x = c.values[k] + delta[g.offset + j];
+            if (bounds) x = boundedValue(x, bounds[i], k);
+            c.values[k] = x;
+        }
         trial.calibrations[i] = c;
     }
     if (i < npoints) {
@@ -1059,6 +1300,38 @@ void validate(const Problem& p, const Options& o) {
         if (obs.pose >= p.poses.size() || obs.point >= p.points.size() ||
             !std::isfinite(obs.u) || !std::isfinite(obs.v) || !(obs.scale > 0) || !std::isfinite(obs.scale))
             throw std::invalid_argument("invalid BA observation");
+    if (!p.calibration_bounds.empty() && p.calibration_bounds.size() != p.calibrations.size())
+        throw std::invalid_argument("expected one bounds box per calibration");
+    for (size_t i = 0; i < p.calibration_bounds.size(); ++i) {
+        const auto& c = p.calibrations[i];
+        const auto& bounds = p.calibration_bounds[i];
+        for (unsigned k = 0; k < IntrinsicCount; ++k) {
+            if ((c.fixed >> k) & 1) continue;
+            if (!std::isfinite(c.values[k]) ||
+                !(c.values[k] >= bounds.lower[k] && c.values[k] <= bounds.upper[k]))
+                throw std::invalid_argument("initial free calibration parameter is outside its bounds");
+        }
+    }
+    auto validWeight = [](double w) { return std::isfinite(w) && w >= 0; };
+    for (const auto& prior : p.focal_priors)
+        if (prior.calibration >= p.calibrations.size() || !std::isfinite(prior.target) ||
+            !validWeight(prior.weight))
+            throw std::invalid_argument("invalid focal prior");
+    for (const auto& prior : p.center_distance_priors)
+        if (prior.first_pose >= p.poses.size() || prior.second_pose >= p.poses.size() ||
+            prior.first_pose == prior.second_pose || !(prior.target > 0) ||
+            !std::isfinite(prior.target) || !validWeight(prior.weight))
+            throw std::invalid_argument("invalid center distance prior");
+    for (const auto& prior : p.pose_regularization)
+        if (prior.pose >= p.poses.size() || !validWeight(prior.weight))
+            throw std::invalid_argument("invalid pose regularization");
+    for (const auto& prior : p.calibration_regularization)
+        if (prior.calibration >= p.calibrations.size() || !validWeight(prior.weight))
+            throw std::invalid_argument("invalid calibration regularization");
+    const uint64_t max_prior_rows = p.focal_priors.size() + p.center_distance_priors.size() +
+        7ull * p.pose_regularization.size() + IntrinsicCount * uint64_t(p.calibration_regularization.size());
+    if (max_prior_rows + p.observations.size() > INT_MAX - kThreads)
+        throw std::invalid_argument("too many BA residuals");
     const ScaleGauge& g = p.scale_gauge;
     if (g.pose != -1 || g.anchor != -1) {
         const int64_t nposes = int64_t(p.poses.size());
@@ -1073,6 +1346,24 @@ void validate(const Problem& p, const Options& o) {
         if (!(d2 > 0) || !std::isfinite(d2))
             throw std::invalid_argument("scale gauge poses must have distinct finite centers");
     }
+}
+
+double fixedCameraPriorCost(const Problem& problem) {
+    double cost = 0;
+    for (const auto& prior : problem.focal_priors) {
+        if (prior.weight == 0) continue;
+        const double d = problem.calibrations[prior.calibration].values[Fx] - prior.target;
+        cost += 0.5 * prior.weight * d * d;
+    }
+    for (const auto& prior : problem.center_distance_priors) {
+        if (prior.weight == 0) continue;
+        const auto& a = problem.poses[prior.first_pose].center;
+        const auto& b = problem.poses[prior.second_pose].center;
+        const double distance = std::hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+        const double d = (distance - prior.target) / prior.target;
+        cost += 0.5 * prior.weight * d * d;
+    }
+    return cost;
 }
 
 double gaugeDistance(const Problem& p) {
@@ -1211,19 +1502,22 @@ void refinePoints(Problem& problem, const Options& opt, Summary& summary) {
         ++summary.host_checkpoints;
     };
     const Inputs input = s.view(ptr(obs), Layout{}, nobs);
+    const double prior_cost = fixedCameraPriorCost(problem);
     auto totalCost = [&] {
-        evaluate<double><<<grid(nobs), kThreads, 0, stream>>>(input, opt.huber_pixels, {}, nullptr, ptr(cost));
+        evaluate<double><<<grid(nobs), kThreads, 0, stream>>>(
+            input, opt.huber_pixels, opt.algebraic_projection, {}, nullptr, ptr(cost));
         check(cublasDasum(blas.handle, nobs, ptr(cost), 1, ptr(total)));
         double value = 0;
         read(&value, ptr(total), sizeof(value));
-        return value;
+        return value + prior_cost;
     };
     summary.initial_cost = totalCost();
     if (!std::isfinite(summary.initial_cost)) throw std::runtime_error("invalid initial reprojection");
     if (!ids.empty())
         refinePointTracks<<<grid(int(ids.size())), kThreads, 0, stream>>>(
             input, ptr(point_ids), ptr(point_ranges), ptr(point_edges), int(ids.size()),
-            opt.huber_pixels, opt.max_steps, opt.initial_damping, opt.relative_cost_tolerance, ptr(steps));
+            opt.huber_pixels, opt.algebraic_projection, opt.max_steps, opt.initial_damping,
+            opt.relative_cost_tolerance, ptr(steps));
     summary.final_cost = totalCost();
     int counts[2]{};
     read(counts, ptr(steps), sizeof(counts));
@@ -1316,6 +1610,8 @@ void solve(Problem& problem, const Options& opt, const HostLayout& host_layout, 
         Buffer<GroupSlot> group_slots(queue, ngroups);
         Buffer<ObservationColumns> observation_camera(queue, camera_columns.size());
         Buffer<int> observation_point(queue, point_columns.size());
+        Buffer<CalibrationBounds> bounds(queue, problem.calibration_bounds.size());
+        Buffer<uint8_t> active_bounds(queue, bounds.size() ? host_layout.camera_columns : 0);
         a.upload(problem);
         obs.upload(problem.observations);
         camera_slots.upload(host_layout.camera);
@@ -1323,8 +1619,9 @@ void solve(Problem& problem, const Options& opt, const HostLayout& host_layout, 
         group_slots.upload(host_layout.group);
         observation_camera.upload(camera_columns);
         observation_point.upload(point_columns);
+        bounds.upload(problem.calibration_bounds);
         summary.host_to_device_bytes = bufferBytes(a.poses, a.calibrations, a.points, obs, camera_slots,
-            point_slots, group_slots, observation_camera, observation_point);
+            point_slots, group_slots, observation_camera, observation_point, bounds);
         const int gauge = problem.scale_gauge.pose;
         const Layout layout{ptr(camera_slots), ptr(group_slots), ptr(point_slots), ptr(observation_camera),
                             ptr(observation_point), nposes, ngroups, ncam, gauge, problem.scale_gauge.anchor,
@@ -1354,7 +1651,13 @@ void solve(Problem& problem, const Options& opt, const HostLayout& host_layout, 
         Buffer<double> gram_partial(queue, size_t(nt) * kGramStride);
         const DeviceJacobian<Real> jac{ptr(camera_x), ptr(camera_y), ptr(point_x), ptr(point_y), ncam, nobs};
         Buffer<Pixel<Real>> resid(queue, nobs), jv(queue, nobs);
-        Buffer<double> cost(queue, nobs), gram(queue, adjacency.gram_size), lower(queue, gram.size());
+        const auto prior_rows = cameraPriors(problem, host_layout, adjacency);
+        const int npriors = int(prior_rows.size());
+        Buffer<PriorRow> priors(queue, npriors);
+        Buffer<PriorJacobian<Real>> prior_jac(queue, npriors);
+        priors.upload(prior_rows);
+        summary.host_to_device_bytes += bufferBytes(priors);
+        Buffer<double> cost(queue, nobs + npriors), gram(queue, adjacency.gram_size), lower(queue, gram.size());
         Buffer<Real> damp(queue, n);
         Buffer<Real> gradient(queue, schur ? 0 : n), x(queue, n), r(queue, nsolve);
         Buffer<Real> z(queue, nsolve), p(queue, nsolve), ap(queue, nsolve);
@@ -1373,7 +1676,7 @@ void solve(Problem& problem, const Options& opt, const HostLayout& host_layout, 
         auto updateBufferSummary = [&] {
             summary.device_buffer_bytes = bufferBytes(a.poses, a.calibrations, a.points,
             b.poses, b.calibrations, b.points, obs, camera_slots, point_slots, group_slots,
-            observation_camera, observation_point,
+            observation_camera, observation_point, bounds, active_bounds, priors, prior_jac,
             blocks, tiles, edges, point_ranges,
             camera_x, camera_y, point_x, point_y, tile_partial, gram_partial,
             resid, jv, cost, gram, lower, damp, gradient, x, r, z, p, ap, cg, coarse_runs,
@@ -1399,7 +1702,7 @@ void solve(Problem& problem, const Options& opt, const HostLayout& host_layout, 
         auto* result = ptr(progress);
         auto* host = host_progress.data;
         auto accumulateCost = [&] {
-            check(cublasDasum(blas.handle, nobs, ptr(cost), 1, &result->cost));
+            check(cublasDasum(blas.handle, nobs + npriors, ptr(cost), 1, &result->cost));
         };
         auto dot = [&](Buffer<Real>& x1, Buffer<Real>& x2, Real* out) {
             check(blasDot(blas.handle, nsolve, ptr(x1), ptr(x2), out));
@@ -1411,6 +1714,24 @@ void solve(Problem& problem, const Options& opt, const HostLayout& host_layout, 
             reduceTiles<<<cg_blocks, kThreads, 0, stream>>>(ptr(blocks), ptr(tile_partial), ptr(y));
         };
         auto view = [&](State& state) { return state.view(ptr(obs), layout, nobs); };
+        auto evaluateState = [&](State& state, bool linearize) {
+            evaluate<Real><<<grid(nobs), kThreads, 0, stream>>>(
+                view(state), opt.huber_pixels, opt.algebraic_projection,
+                linearize ? jac : DeviceJacobian<Real>{}, linearize ? ptr(resid) : nullptr, ptr(cost));
+            if (npriors)
+                evaluatePriors<Real><<<grid(npriors), kThreads, 0, stream>>>(
+                    view(state), ptr(priors), npriors, ptr(cost) + nobs, linearize ? ptr(prior_jac) : nullptr);
+        };
+        auto addPriors = [&](const Real* direction, Buffer<Real>& out) {
+            if (npriors)
+                addPriorNormal<<<grid(npriors), kThreads, 0, stream>>>(
+                    ptr(priors), ptr(prior_jac), npriors, direction, ptr(out));
+        };
+        auto applyBoundMask = [&](Buffer<Real>& vector) {
+            if (bounds.size())
+                zeroActiveBounds<<<grid(ngroups), kThreads, 0, stream>>>(
+                    ptr(group_slots), ngroups, ptr(active_bounds), ptr(vector));
+        };
         // The linear operator only uses each pose's immutable calibration index.
         const Inputs linear_input = view(a);
         // Observations of fixed points pass through elimination unchanged.
@@ -1437,7 +1758,7 @@ void solve(Problem& problem, const Options& opt, const HostLayout& host_layout, 
             coarseProlong<<<grid(nposes), kThreads, 0, stream>>>(ptr(coarse_basis), ptr(camera_slots),
                 nposes, coarse_cluster_size, ptr(coarse_rhs), ptr(z));
         };
-        evaluate<Real><<<grid(nobs), kThreads, 0, stream>>>(view(a), opt.huber_pixels, {}, nullptr, ptr(cost));
+        evaluateState(a, false);
         accumulateCost();
         read(&host->cost, &result->cost, sizeof(host->cost));
         summary.initial_cost = summary.final_cost = host->cost;
@@ -1452,10 +1773,16 @@ void solve(Problem& problem, const Options& opt, const HostLayout& host_layout, 
         for (int step = 0; step < opt.max_steps && summary.final_cost > 0; ++step) {
             ++summary.attempted_steps;
             if (relinearize) {
-                evaluate<Real><<<grid(nobs), kThreads, 0, stream>>>(view(a), opt.huber_pixels, jac, ptr(resid), ptr(cost));
-                if (!schur) adjoint(resid, gradient);
+                evaluateState(a, true);
+                if (!schur) {
+                    adjoint(resid, gradient);
+                    addPriors(nullptr, gradient);
+                }
                 if (nt) blockGramTile<<<nt, 64, 0, stream>>>(ptr(tiles), ptr(blocks), ptr(edges), jac, ptr(gram_partial));
                 reduceGram<<<nb, 64, 0, stream>>>(ptr(blocks), nb, ptr(gram_partial), ptr(gram));
+                if (npriors)
+                    priorGram<<<grid(npriors), kThreads, 0, stream>>>(
+                        ptr(priors), ptr(prior_jac), npriors, ptr(gram));
                 relinearize = false;
             }
             factor<<<grid(nb), kThreads, 0, stream>>>(ptr(blocks), nb, ptr(gram), damping, ptr(lower), ptr(damp));
@@ -1531,14 +1858,19 @@ void solve(Problem& problem, const Options& opt, const HostLayout& host_layout, 
             if (schur) {
                 projectPoints(resid);
                 adjoint(jv, r);
+                addPriors(nullptr, r);
             }
             initializeRhs<<<grid(nsolve), kThreads, 0, stream>>>(nsolve, schur ? ptr(r) : ptr(gradient), ptr(r));
+            if (bounds.size())
+                activateBounds<<<grid(ngroups), kThreads, 0, stream>>>(
+                    view(a), ptr(bounds), ptr(r), ptr(active_bounds));
             clear(x, stream);
             precondition<<<grid(cg_blocks), kThreads, 0, stream>>>(ptr(blocks), cg_blocks, ptr(lower), ptr(r), ptr(z));
             if (coarse_active) {
                 coarseApply(r);
                 ++summary.coarse_applications;
             }
+            applyBoundMask(z);
             check(blasCopy(blas.handle, nsolve, ptr(z), ptr(p)));
             auto* cg_state = ptr(cg);
             dot(r, z, &cg_state->rho);
@@ -1552,7 +1884,9 @@ void solve(Problem& problem, const Options& opt, const HostLayout& host_layout, 
                     forward<true><<<grid(nobs), kThreads, 0, stream>>>(linear_input, jac, ptr(p), ptr(jv));
                 }
                 adjoint(jv, ap);
+                addPriors(ptr(p), ap);
                 addDiagonal<<<grid(nsolve), kThreads, 0, stream>>>(nsolve, ptr(damp), ptr(p), ptr(ap));
+                applyBoundMask(ap);
                 dot(p, ap, &cg_state->denominator);
                 cgAlpha<<<1, 1, 0, stream>>>(cg_state);
                 cgUpdate<<<grid(nsolve), kThreads, 0, stream>>>(nsolve, cg_state, ptr(p), ptr(ap), ptr(x), ptr(r));
@@ -1561,6 +1895,7 @@ void solve(Problem& problem, const Options& opt, const HostLayout& host_layout, 
                     coarseApply(r);
                     ++summary.coarse_applications;
                 }
+                applyBoundMask(z);
                 dot(r, r, &cg_state->residual2);
                 dot(r, z, &cg_state->next_rho);
                 cgBeta<<<1, 1, 0, stream>>>(cg_state);
@@ -1584,10 +1919,15 @@ void solve(Problem& problem, const Options& opt, const HostLayout& host_layout, 
                     }
                 }
             }
+            // Recover the point step for the camera step that will actually be applied.
+            if (bounds.size())
+                projectCalibrationStep<<<grid(ngroups), kThreads, 0, stream>>>(
+                    view(a), ptr(bounds), ptr(x));
             if (schur) backSubstitute();
 
-            trialParameters<<<grid(update), kThreads, 0, stream>>>(view(a), view(b), all_points, ptr(x));
-            evaluate<Real><<<grid(nobs), kThreads, 0, stream>>>(view(b), opt.huber_pixels, {}, nullptr, ptr(cost));
+            trialParameters<<<grid(update), kThreads, 0, stream>>>(
+                view(a), view(b), all_points, ptr(x), ptr(bounds));
+            evaluateState(b, false);
             accumulateCost();
             check(blasDot(blas.handle, n, ptr(x), ptr(x), &result->step_norm2));
             reportCg<<<1, 1, 0, stream>>>(cg_state, result);

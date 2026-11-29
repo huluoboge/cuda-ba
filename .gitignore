@@ -1,1 +1,8 @@
 build/
+__pycache__/
+
+# Local credentials and environment files.
+.aws
+
+# The 209town raw snapshot is distributed as a GitHub Release asset.
+benchmarks/data/209town/ba_snapshot/run_*/

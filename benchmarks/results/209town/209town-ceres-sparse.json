@@ -1,0 +1,1245 @@
+{
+  "report_version": 1,
+  "mode": "insightat_ceres",
+  "input": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481",
+  "cuda_report": "benchmarks/results/209town/209town-fp32-graph.json",
+  "ceres_replay": "benchmarks/results/209town/isat_ba_replay_sparse",
+  "timing_scope": "ceres::Solver::Summary::total_time_in_seconds",
+  "log": "benchmarks/results/209town/209town-ceres-sparse.log",
+  "steps": 50,
+  "warmup": 1,
+  "repeats": 3,
+  "per_kind": 12,
+  "scale_by": "poses",
+  "replay_exit_code": 0,
+  "cases": [
+    {
+      "id": "ba_000009",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000009/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 8333.522,
+          "iterations": 7,
+          "total_s": 0.047981,
+          "objective_rms": 0.92232,
+          "residuals": 18428
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 8333.522,
+          "iterations": 7,
+          "total_s": 0.046703,
+          "objective_rms": 0.92232,
+          "residuals": 18428
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 8333.522,
+          "iterations": 7,
+          "total_s": 0.045432,
+          "objective_rms": 0.92232,
+          "residuals": 18428
+        }
+      ],
+      "median_ms": 46.703,
+      "min_ms": 45.432,
+      "max_ms": 47.981,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000016",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000016/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 35392.49,
+          "iterations": 6,
+          "total_s": 0.098295,
+          "objective_rms": 1.18851,
+          "residuals": 48598
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 35392.49,
+          "iterations": 6,
+          "total_s": 0.094505,
+          "objective_rms": 1.18851,
+          "residuals": 48598
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 35392.49,
+          "iterations": 6,
+          "total_s": 0.09784,
+          "objective_rms": 1.18851,
+          "residuals": 48598
+        }
+      ],
+      "median_ms": 97.84,
+      "min_ms": 94.50500000000001,
+      "max_ms": 98.29499999999999,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000030",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000030/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 30350.13,
+          "iterations": 4,
+          "total_s": 0.134658,
+          "objective_rms": 0.768279,
+          "residuals": 102828
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 30350.13,
+          "iterations": 4,
+          "total_s": 0.131624,
+          "objective_rms": 0.768279,
+          "residuals": 102828
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 30350.13,
+          "iterations": 4,
+          "total_s": 0.134879,
+          "objective_rms": 0.768279,
+          "residuals": 102828
+        }
+      ],
+      "median_ms": 134.658,
+      "min_ms": 131.624,
+      "max_ms": 134.879,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000042",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000042/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 101719.4,
+          "iterations": 17,
+          "total_s": 0.729409,
+          "objective_rms": 0.999171,
+          "residuals": 165094
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 101719.4,
+          "iterations": 17,
+          "total_s": 0.743657,
+          "objective_rms": 0.999171,
+          "residuals": 165094
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 101719.4,
+          "iterations": 17,
+          "total_s": 0.729182,
+          "objective_rms": 0.999171,
+          "residuals": 165094
+        }
+      ],
+      "median_ms": 729.409,
+      "min_ms": 729.182,
+      "max_ms": 743.657,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000059",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000059/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 124439.4,
+          "iterations": 2,
+          "total_s": 0.209716,
+          "objective_rms": 0.970732,
+          "residuals": 263836
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 124439.4,
+          "iterations": 2,
+          "total_s": 0.208382,
+          "objective_rms": 0.970732,
+          "residuals": 263836
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 124439.4,
+          "iterations": 2,
+          "total_s": 0.204533,
+          "objective_rms": 0.970732,
+          "residuals": 263836
+        }
+      ],
+      "median_ms": 208.382,
+      "min_ms": 204.533,
+      "max_ms": 209.716,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000070",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000070/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 156952.0,
+          "iterations": 2,
+          "total_s": 0.257803,
+          "objective_rms": 0.96735,
+          "residuals": 332336
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 156952.0,
+          "iterations": 2,
+          "total_s": 0.264222,
+          "objective_rms": 0.96735,
+          "residuals": 332336
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 156952.0,
+          "iterations": 2,
+          "total_s": 0.253147,
+          "objective_rms": 0.96735,
+          "residuals": 332336
+        }
+      ],
+      "median_ms": 257.803,
+      "min_ms": 253.14700000000002,
+      "max_ms": 264.22200000000004,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000086",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000086/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 208289.2,
+          "iterations": 2,
+          "total_s": 0.356037,
+          "objective_rms": 0.971152,
+          "residuals": 437634
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 208289.2,
+          "iterations": 2,
+          "total_s": 0.332932,
+          "objective_rms": 0.971152,
+          "residuals": 437634
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 208289.2,
+          "iterations": 2,
+          "total_s": 0.337331,
+          "objective_rms": 0.971152,
+          "residuals": 437634
+        }
+      ],
+      "median_ms": 337.331,
+      "min_ms": 332.932,
+      "max_ms": 356.037,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000106",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000106/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 278768.8,
+          "iterations": 3,
+          "total_s": 0.581356,
+          "objective_rms": 0.987307,
+          "residuals": 568018
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 278768.8,
+          "iterations": 3,
+          "total_s": 0.563437,
+          "objective_rms": 0.987307,
+          "residuals": 568018
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 278768.8,
+          "iterations": 3,
+          "total_s": 0.594711,
+          "objective_rms": 0.987307,
+          "residuals": 568018
+        }
+      ],
+      "median_ms": 581.356,
+      "min_ms": 563.437,
+      "max_ms": 594.711,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000138",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000138/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 77131.63,
+          "iterations": 3,
+          "total_s": 0.238312,
+          "objective_rms": 0.879298,
+          "residuals": 198266
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 77131.63,
+          "iterations": 3,
+          "total_s": 0.243082,
+          "objective_rms": 0.879298,
+          "residuals": 198266
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 77131.63,
+          "iterations": 3,
+          "total_s": 0.248334,
+          "objective_rms": 0.879298,
+          "residuals": 198266
+        }
+      ],
+      "median_ms": 243.082,
+      "min_ms": 238.31199999999998,
+      "max_ms": 248.334,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000189",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000189/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 101842.1,
+          "iterations": 2,
+          "total_s": 0.245415,
+          "objective_rms": 0.882038,
+          "residuals": 260948
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 101842.1,
+          "iterations": 2,
+          "total_s": 0.240612,
+          "objective_rms": 0.882038,
+          "residuals": 260948
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 101842.1,
+          "iterations": 2,
+          "total_s": 0.244943,
+          "objective_rms": 0.882038,
+          "residuals": 260948
+        }
+      ],
+      "median_ms": 244.94299999999998,
+      "min_ms": 240.612,
+      "max_ms": 245.415,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000226",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000226/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 115864.8,
+          "iterations": 3,
+          "total_s": 0.356342,
+          "objective_rms": 0.887762,
+          "residuals": 292792
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 115864.8,
+          "iterations": 3,
+          "total_s": 0.356945,
+          "objective_rms": 0.887762,
+          "residuals": 292792
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 115864.8,
+          "iterations": 3,
+          "total_s": 0.352921,
+          "objective_rms": 0.887762,
+          "residuals": 292792
+        }
+      ],
+      "median_ms": 356.342,
+      "min_ms": 352.921,
+      "max_ms": 356.945,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000255",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000255/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 145964.4,
+          "iterations": 20,
+          "total_s": 2.017158,
+          "objective_rms": 0.926933,
+          "residuals": 329732
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 145964.4,
+          "iterations": 20,
+          "total_s": 2.004305,
+          "objective_rms": 0.926933,
+          "residuals": 329732
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 145964.4,
+          "iterations": 20,
+          "total_s": 2.105001,
+          "objective_rms": 0.926933,
+          "residuals": 329732
+        }
+      ],
+      "median_ms": 2017.1579999999997,
+      "min_ms": 2004.305,
+      "max_ms": 2105.001,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000277",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000277/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 138108.8,
+          "iterations": 3,
+          "total_s": 0.43112,
+          "objective_rms": 0.886632,
+          "residuals": 350798
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 138108.8,
+          "iterations": 3,
+          "total_s": 0.432796,
+          "objective_rms": 0.886632,
+          "residuals": 350798
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 138108.8,
+          "iterations": 3,
+          "total_s": 0.434892,
+          "objective_rms": 0.886632,
+          "residuals": 350798
+        }
+      ],
+      "median_ms": 432.796,
+      "min_ms": 431.12,
+      "max_ms": 434.892,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000313",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000313/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 186904.2,
+          "iterations": 6,
+          "total_s": 0.953429,
+          "objective_rms": 0.904331,
+          "residuals": 457000
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 186904.2,
+          "iterations": 6,
+          "total_s": 0.958935,
+          "objective_rms": 0.904331,
+          "residuals": 457000
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 186904.2,
+          "iterations": 6,
+          "total_s": 0.966537,
+          "objective_rms": 0.904331,
+          "residuals": 457000
+        }
+      ],
+      "median_ms": 958.935,
+      "min_ms": 953.429,
+      "max_ms": 966.537,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000350",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000350/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 208506.0,
+          "iterations": 1,
+          "total_s": 0.383398,
+          "objective_rms": 0.864458,
+          "residuals": 558034
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 208506.0,
+          "iterations": 1,
+          "total_s": 0.378521,
+          "objective_rms": 0.864458,
+          "residuals": 558034
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 208506.0,
+          "iterations": 1,
+          "total_s": 0.381559,
+          "objective_rms": 0.864458,
+          "residuals": 558034
+        }
+      ],
+      "median_ms": 381.55899999999997,
+      "min_ms": 378.521,
+      "max_ms": 383.398,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000346",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000346/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 210760.9,
+          "iterations": 3,
+          "total_s": 0.730253,
+          "objective_rms": 0.865606,
+          "residuals": 558142
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 210760.9,
+          "iterations": 3,
+          "total_s": 0.701282,
+          "objective_rms": 0.865606,
+          "residuals": 558142
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 210760.9,
+          "iterations": 3,
+          "total_s": 0.700759,
+          "objective_rms": 0.865606,
+          "residuals": 558142
+        }
+      ],
+      "median_ms": 701.2819999999999,
+      "min_ms": 700.759,
+      "max_ms": 730.253,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000389",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000389/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 250123.9,
+          "iterations": 1,
+          "total_s": 0.457914,
+          "objective_rms": 0.866667,
+          "residuals": 666010
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 250123.9,
+          "iterations": 1,
+          "total_s": 0.452373,
+          "objective_rms": 0.866667,
+          "residuals": 666010
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 250123.9,
+          "iterations": 1,
+          "total_s": 0.451839,
+          "objective_rms": 0.866667,
+          "residuals": 666010
+        }
+      ],
+      "median_ms": 452.37300000000005,
+      "min_ms": 451.839,
+      "max_ms": 457.914,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000385",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000385/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 254688.1,
+          "iterations": 3,
+          "total_s": 0.845969,
+          "objective_rms": 0.868474,
+          "residuals": 666210
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 254688.1,
+          "iterations": 3,
+          "total_s": 0.843293,
+          "objective_rms": 0.868474,
+          "residuals": 666210
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 254688.1,
+          "iterations": 3,
+          "total_s": 0.865661,
+          "objective_rms": 0.868474,
+          "residuals": 666210
+        }
+      ],
+      "median_ms": 845.9689999999999,
+      "min_ms": 843.293,
+      "max_ms": 865.6610000000001,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000409",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000409/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 264515.8,
+          "iterations": 2,
+          "total_s": 0.686581,
+          "objective_rms": 0.869349,
+          "residuals": 699766
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 264515.8,
+          "iterations": 2,
+          "total_s": 0.678519,
+          "objective_rms": 0.869349,
+          "residuals": 699766
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 264515.8,
+          "iterations": 2,
+          "total_s": 0.702333,
+          "objective_rms": 0.869349,
+          "residuals": 699766
+        }
+      ],
+      "median_ms": 686.581,
+      "min_ms": 678.519,
+      "max_ms": 702.333,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000408",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000408/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 267187.6,
+          "iterations": 3,
+          "total_s": 0.893748,
+          "objective_rms": 0.869945,
+          "residuals": 699830
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 267187.6,
+          "iterations": 3,
+          "total_s": 0.888389,
+          "objective_rms": 0.869945,
+          "residuals": 699830
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 267187.6,
+          "iterations": 3,
+          "total_s": 0.887887,
+          "objective_rms": 0.869945,
+          "residuals": 699830
+        }
+      ],
+      "median_ms": 888.389,
+      "min_ms": 887.887,
+      "max_ms": 893.7479999999999,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000415",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000415/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 263963.7,
+          "iterations": 2,
+          "total_s": 0.683093,
+          "objective_rms": 0.867574,
+          "residuals": 701252
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 263963.7,
+          "iterations": 2,
+          "total_s": 0.681826,
+          "objective_rms": 0.867574,
+          "residuals": 701252
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 263963.7,
+          "iterations": 2,
+          "total_s": 0.682791,
+          "objective_rms": 0.867574,
+          "residuals": 701252
+        }
+      ],
+      "median_ms": 682.791,
+      "min_ms": 681.826,
+      "max_ms": 683.093,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000412",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000412/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 264679.3,
+          "iterations": 3,
+          "total_s": 0.880845,
+          "objective_rms": 0.867751,
+          "residuals": 701292
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 264679.3,
+          "iterations": 3,
+          "total_s": 0.89291,
+          "objective_rms": 0.867751,
+          "residuals": 701292
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 264679.3,
+          "iterations": 3,
+          "total_s": 0.885646,
+          "objective_rms": 0.867751,
+          "residuals": 701292
+        }
+      ],
+      "median_ms": 885.6460000000001,
+      "min_ms": 880.845,
+      "max_ms": 892.91,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000407",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000407/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 330827.9,
+          "iterations": 21,
+          "total_s": 4.565108,
+          "objective_rms": 0.93999,
+          "residuals": 704140
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 330827.9,
+          "iterations": 21,
+          "total_s": 4.554634,
+          "objective_rms": 0.93999,
+          "residuals": 704140
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 330827.9,
+          "iterations": 21,
+          "total_s": 4.585732,
+          "objective_rms": 0.93999,
+          "residuals": 704140
+        }
+      ],
+      "median_ms": 4565.108,
+      "min_ms": 4554.634,
+      "max_ms": 4585.732,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000414",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000414/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 289665.8,
+          "iterations": 24,
+          "total_s": 5.23211,
+          "objective_rms": 0.902868,
+          "residuals": 703648
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 289665.8,
+          "iterations": 24,
+          "total_s": 5.108465,
+          "objective_rms": 0.902868,
+          "residuals": 703648
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 289665.8,
+          "iterations": 24,
+          "total_s": 5.131387,
+          "objective_rms": 0.902868,
+          "residuals": 703648
+        }
+      ],
+      "median_ms": 5131.387,
+      "min_ms": 5108.465,
+      "max_ms": 5232.11,
+      "status": "passed"
+    },
+    {
+      "id": "ba_000411",
+      "run_id": "run_20261129_095516_54481",
+      "kind": "global",
+      "file": "benchmarks/data/209town/ba_snapshot/run_20261129_095516_54481/ba_000411/problem.isat_ba",
+      "samples": [
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 295978.9,
+          "iterations": 24,
+          "total_s": 5.173618,
+          "objective_rms": 0.910302,
+          "residuals": 704020
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 295978.9,
+          "iterations": 24,
+          "total_s": 5.213723,
+          "objective_rms": 0.910302,
+          "residuals": 704020
+        },
+        {
+          "ceres_version": "2.3.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse-cuda-(12080)-cudss-(0.7.1)",
+          "library": "CUDA_SPARSE",
+          "linear_ordering": "AMD",
+          "linear_solver": "SPARSE_SCHUR",
+          "threads": 24,
+          "initial_cost": 295978.9,
+          "iterations": 24,
+          "total_s": 5.151249,
+          "objective_rms": 0.910302,
+          "residuals": 704020
+        }
+      ],
+      "median_ms": 5173.618,
+      "min_ms": 5151.249,
+      "max_ms": 5213.723,
+      "status": "passed"
+    }
+  ],
+  "selected_ids": [
+    "ba_000009",
+    "ba_000016",
+    "ba_000030",
+    "ba_000042",
+    "ba_000059",
+    "ba_000070",
+    "ba_000086",
+    "ba_000106",
+    "ba_000138",
+    "ba_000189",
+    "ba_000226",
+    "ba_000255",
+    "ba_000277",
+    "ba_000313",
+    "ba_000346",
+    "ba_000350",
+    "ba_000385",
+    "ba_000389",
+    "ba_000407",
+    "ba_000408",
+    "ba_000409",
+    "ba_000411",
+    "ba_000412",
+    "ba_000414",
+    "ba_000415"
+  ],
+  "required_backend": "SPARSE_SCHUR:CUDA_SPARSE"
+}
