@@ -6,6 +6,7 @@
 #include <cuda_runtime.h>
 #include <math_constants.h>
 #include <algorithm>
+#include <array>
 #include <climits>
 #include <cstddef>
 #include <optional>
@@ -24,6 +25,8 @@ constexpr int kPartialStride = IntrinsicCount;
 constexpr int kGramStride = triangularSize(IntrinsicCount);
 constexpr int kCameraColumns = 6 + IntrinsicCount;
 constexpr int kGaugeWidth = 5;
+constexpr int kPointPackWidth = 32;
+constexpr int kPointPackMaxDegree = 32;
 
 struct Block {
     int offset, width, first_column, tile_begin, tile_count;
@@ -238,6 +241,51 @@ struct Adjacency {
             if (a.point != b.point || a.cluster < b.cluster ||
                 a.end > int(coarse_observations.size()) || b.end > int(coarse_observations.size()))
                 throw std::runtime_error("invalid coarse point-run adjacency");
+        }
+    }
+};
+
+// Point elimination keeps one thread per point and visits that point's original
+// observation order. Group threads with similar degrees and interleave their
+// rows so a warp reads contiguous Jacobians instead of gathering them by camera.
+struct PointPack {
+    std::vector<int> points, group_start, observations;
+    std::vector<uint8_t> degrees;
+
+    explicit PointPack(const Adjacency& adjacency) {
+        const auto& ranges = adjacency.point_ranges;
+        const int count = int(ranges.size()) - 1;
+        if (ranges.back() - ranges.front() > INT_MAX - 2 * kPointPackWidth * kPointPackMaxDegree)
+            return;
+        std::array<int, kPointPackMaxDegree + 2> offsets{};
+        for (int i = 0; i < count; ++i) {
+            const int degree = ranges[i + 1] - ranges[i];
+            if (degree > kPointPackMaxDegree) return;
+            ++offsets[degree + 1];
+        }
+        for (size_t i = 1; i < offsets.size(); ++i) offsets[i] += offsets[i - 1];
+
+        points.resize(count);
+        degrees.resize(count);
+        for (int i = 0; i < count; ++i) {
+            const int degree = ranges[i + 1] - ranges[i];
+            const int slot = offsets[degree]++;
+            points[slot] = i;
+            degrees[slot] = static_cast<uint8_t>(degree);
+        }
+        group_start.reserve((count + kPointPackWidth - 1) / kPointPackWidth);
+        observations.reserve(ranges.back() - ranges.front());
+        for (int first = 0; first < count; first += kPointPackWidth) {
+            const int end = std::min(first + kPointPackWidth, count);
+            const auto start = observations.size();
+            group_start.push_back(int(start));
+            observations.resize(start + kPointPackWidth * degrees[end - 1], -1);
+            for (int lane = 0; first + lane < end; ++lane) {
+                const int row = first + lane;
+                const int begin = ranges[points[row]];
+                for (int j = 0; j < degrees[row]; ++j)
+                    observations[start + j * kPointPackWidth + lane] = adjacency.observations[begin + j];
+            }
         }
     }
 };
@@ -1057,35 +1105,78 @@ __global__ void coarseProlong(const double* basis, const CameraSlot* camera, int
     }
 }
 
+template<class Real>
+struct PackedPointJacobian {
+    const int* points;
+    const int* group_start;
+    const uint8_t* degree;
+    const int* observations;
+    Real* values;
+    int count;
+
+    __device__ Real x(int slot, int col) const { return values[size_t(col) * count + slot]; }
+    __device__ Real y(int slot, int col) const { return values[size_t(3 + col) * count + slot]; }
+};
+
+template<class Real>
+__global__ void packPointJacobian(DeviceJacobian<Real> jac, PackedPointJacobian<Real> packed) {
+    const int slot = blockIdx.x * blockDim.x + threadIdx.x;
+    if (slot >= packed.count) return;
+    const int obs = packed.observations[slot];
+    if (obs < 0) return;
+#pragma unroll
+    for (int col = 0; col < 3; ++col) {
+        packed.values[size_t(col) * packed.count + slot] = jac.pointX(obs, col);
+        packed.values[size_t(3 + col) * packed.count + slot] = jac.pointY(obs, col);
+    }
+}
+
 // Each thread owns a point's observations, so the forward transform can alias its input.
-template<bool BackSubstitute, class Real>
+template<bool BackSubstitute, bool Packed, class Real>
 __global__ void eliminatePoints(int npoints, const int* ranges, const int* edges,
-                                DeviceJacobian<Real> jac, const double* point_factors,
+                                DeviceJacobian<Real> jac, PackedPointJacobian<Real> packed,
+                                const double* point_factors,
                                 const Pixel<Real>* input, const Pixel<Real>* residual,
                                 Pixel<Real>* output, Real* point_step) {
-    const int point = blockIdx.x * blockDim.x + threadIdx.x;
-    if (point >= npoints) return;
+    const int row = blockIdx.x * blockDim.x + threadIdx.x;
+    if (row >= npoints) return;
+    int point = row, begin, end;
+    constexpr int stride = Packed ? kPointPackWidth : 1;
+    if constexpr (Packed) {
+        point = packed.points[row];
+        begin = packed.group_start[row / kPointPackWidth] + row % kPointPackWidth;
+        end = begin + stride * packed.degree[row];
+        edges = packed.observations;
+    } else {
+        begin = ranges[point];
+        end = ranges[point + 1];
+    }
     double v[3]{};
-    for (int i = ranges[point]; i < ranges[point + 1]; ++i) {
+    for (int i = begin; i < end; i += stride) {
         const int obs = edges[i];
         Pixel<Real> u = input[obs];
         if constexpr (BackSubstitute) {
             u.x += residual[obs].x;
             u.y += residual[obs].y;
         }
-        for (int c = 0; c < 3; ++c)
-            v[c] += double(jac.pointX(obs, c)) * u.x + double(jac.pointY(obs, c)) * u.y;
+        for (int c = 0; c < 3; ++c) {
+            const Real jx = Packed ? packed.x(i, c) : jac.pointX(obs, c);
+            const Real jy = Packed ? packed.y(i, c) : jac.pointY(obs, c);
+            v[c] += double(jx) * u.x + double(jy) * u.y;
+        }
     }
     solvePointBlock(point_factors + size_t(point) * kPointGram, v);
     if constexpr (BackSubstitute) {
         for (int c = 0; c < 3; ++c) point_step[3 * point + c] = -v[c];
     } else {
-        for (int i = ranges[point]; i < ranges[point + 1]; ++i) {
+        for (int i = begin; i < end; i += stride) {
             const int obs = edges[i];
             Pixel<Real> u = input[obs];
             for (int c = 0; c < 3; ++c) {
-                u.x -= jac.pointX(obs, c) * v[c];
-                u.y -= jac.pointY(obs, c) * v[c];
+                const Real jx = Packed ? packed.x(i, c) : jac.pointX(obs, c);
+                const Real jy = Packed ? packed.y(i, c) : jac.pointY(obs, c);
+                u.x -= jx * v[c];
+                u.y -= jy * v[c];
             }
             output[obs] = u;
         }
@@ -1672,12 +1763,41 @@ void solve(Problem& problem, const Options& opt, const HostLayout& host_layout, 
         CgGraph cg_graph;
         if (opt.cg_control == CgControl::DeviceGraph) graph_workspace.allocate(4 * 1024 * 1024);
 #endif
+        std::optional<PointPack> point_pack;
+        if (schur && npts >= 65536 && nobs >= 512 * 1024)
+            point_pack.emplace(adjacency);
+        size_t free_bytes = 0, total_bytes = 0;
+        if (point_pack && !point_pack->observations.empty()) {
+            const size_t bytes = point_pack->observations.size() * (sizeof(int) + 6 * sizeof(Real)) +
+                point_pack->points.size() * (sizeof(int) + sizeof(uint8_t)) +
+                point_pack->group_start.size() * sizeof(int);
+            if (cudaMemGetInfo(&free_bytes, &total_bytes) != cudaSuccess || bytes > free_bytes / 2)
+                point_pack.reset();
+        }
+        const bool use_point_pack = point_pack && !point_pack->observations.empty();
+        Buffer<int> packed_points(queue, use_point_pack ? point_pack->points.size() : 0);
+        Buffer<int> packed_starts(queue, use_point_pack ? point_pack->group_start.size() : 0);
+        Buffer<int> packed_observations(queue, use_point_pack ? point_pack->observations.size() : 0);
+        Buffer<uint8_t> packed_degrees(queue, use_point_pack ? point_pack->degrees.size() : 0);
+        Buffer<Real> packed_jacobian(queue, 6 * packed_observations.size());
+        if (use_point_pack) {
+            packed_points.upload(point_pack->points);
+            packed_starts.upload(point_pack->group_start);
+            packed_observations.upload(point_pack->observations);
+            packed_degrees.upload(point_pack->degrees);
+            summary.host_to_device_bytes += bufferBytes(packed_points, packed_starts,
+                                                        packed_observations, packed_degrees);
+        }
+        const PackedPointJacobian<Real> packed{ptr(packed_points), ptr(packed_starts),
+            ptr(packed_degrees), ptr(packed_observations), ptr(packed_jacobian),
+            int(packed_observations.size())};
         int coarse_lwork = 0;
         auto updateBufferSummary = [&] {
             summary.device_buffer_bytes = bufferBytes(a.poses, a.calibrations, a.points,
             b.poses, b.calibrations, b.points, obs, camera_slots, point_slots, group_slots,
             observation_camera, observation_point, bounds, active_bounds, priors, prior_jac,
-            blocks, tiles, edges, point_ranges,
+            blocks, tiles, edges, point_ranges, packed_points, packed_starts, packed_degrees,
+            packed_observations, packed_jacobian,
             camera_x, camera_y, point_x, point_y, tile_partial, gram_partial,
             resid, jv, cost, gram, lower, damp, gradient, x, r, z, p, ap, cg, coarse_runs,
             coarse_edges, coarse_pairs, coarse_basis, coarse_g, coarse_wg, coarse_h, coarse_matrix,
@@ -1734,20 +1854,29 @@ void solve(Problem& problem, const Options& opt, const HostLayout& host_layout, 
         };
         // The linear operator only uses each pose's immutable calibration index.
         const Inputs linear_input = view(a);
+        auto eliminate = [&](auto back_substitute, const Pixel<Real>* input,
+                             const Pixel<Real>* residual, Pixel<Real>* output, Real* step) {
+            constexpr bool back = decltype(back_substitute)::value;
+            const double* factors = ptr(lower) + adjacency.point_gram_offset;
+            if (use_point_pack)
+                eliminatePoints<back, true><<<grid(npts), kThreads, 0, stream>>>(
+                    npts, ptr(point_ranges), ptr(edges), jac, packed, factors,
+                    input, residual, output, step);
+            else
+                eliminatePoints<back, false><<<grid(npts), kThreads, 0, stream>>>(
+                    npts, ptr(point_ranges), ptr(edges), jac, packed, factors,
+                    input, residual, output, step);
+        };
         // Observations of fixed points pass through elimination unchanged.
         auto projectPoints = [&](Buffer<Pixel<Real>>& y) {
             if (&y != &jv && npts < all_points)
                 check(cudaMemcpyAsync(ptr(jv), ptr(y), sizeof(Pixel<Real>) * nobs,
                                       cudaMemcpyDeviceToDevice, stream));
-            eliminatePoints<false, Real><<<grid(npts), kThreads, 0, stream>>>(
-                npts, ptr(point_ranges), ptr(edges), jac, ptr(lower) + adjacency.point_gram_offset,
-                ptr(y), nullptr, ptr(jv), nullptr);
+            eliminate(std::false_type{}, ptr(y), nullptr, ptr(jv), nullptr);
         };
         auto backSubstitute = [&] {
             forward<false><<<grid(nobs), kThreads, 0, stream>>>(view(a), jac, ptr(x), ptr(jv));
-            eliminatePoints<true, Real><<<grid(npts), kThreads, 0, stream>>>(
-                npts, ptr(point_ranges), ptr(edges), jac, ptr(lower) + adjacency.point_gram_offset,
-                ptr(jv), ptr(resid), nullptr, ptr(x) + nsolve);
+            eliminate(std::true_type{}, ptr(jv), ptr(resid), nullptr, ptr(x) + nsolve);
         };
         auto coarseApply = [&](Buffer<Real>& residual) {
             coarseRestrict<<<grid(coarse_dim), kThreads, 0, stream>>>(ptr(coarse_basis), ptr(camera_slots),
@@ -1774,6 +1903,8 @@ void solve(Problem& problem, const Options& opt, const HostLayout& host_layout, 
             ++summary.attempted_steps;
             if (relinearize) {
                 evaluateState(a, true);
+                if (use_point_pack)
+                    packPointJacobian<<<grid(packed.count), kThreads, 0, stream>>>(jac, packed);
                 if (!schur) {
                     adjoint(resid, gradient);
                     addPriors(nullptr, gradient);
